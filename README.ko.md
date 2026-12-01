@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>CONNECT AI LAB</b> · 모두를 위한 AI 교육 · AI education for everyone<br>
-  <a href="docs/textbook/index.html"><b>4강 교재</b></a> · <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube: CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com/vibecoding">강의: 비주얼 바이브코딩</a> · <a href="README.md">English</a>
+  <a href="https://wonseokjung.github.io/connect-ai-slides-web/textbook/"><b>4강 교재</b></a> · <a href="https://wonseokjung.github.io/connect-ai-slides-web/"><b>라이브 카탈로그</b></a> · <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube: CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com/vibecoding">강의: 비주얼 바이브코딩</a> · <a href="README.md">English</a>
 </p>
 
 # connect-ai-slides-web
@@ -89,7 +89,7 @@ npx github:wonseokjung/connect-ai-slides-web install-skill
 | 장 넘김 | 부드럽게 페이드로 넘어가요 |
 | Google Slides | `--google` 을 붙이면 영상 대신 멈춘 그림을 깐 파일이 하나 더 나와요 |
 
-파일 안은 `inspect` 로 확인했고, 화면은 맥의 훑어보기(Quick Look)로 열어서 봤어요. 파워포인트 앱에서 직접 틀어 보는 건 아직이라, 발표하실 컴퓨터에서 한 번 열어 보세요. [한국어 deck.pptx](docs/demo/ko/deck.pptx) · [영어 deck.pptx](docs/demo/en/deck.pptx). 블록 114개는 [카탈로그 페이지](docs/index.html)에서 볼 수 있어요.
+파일 안은 `inspect` 로 확인했고, 화면은 맥의 훑어보기(Quick Look)로 열어서 봤어요. 파워포인트 앱에서 직접 틀어 보는 건 아직이라, 발표하실 컴퓨터에서 한 번 열어 보세요. [한국어 deck.pptx](docs/demo/ko/deck.pptx) · [영어 deck.pptx](docs/demo/en/deck.pptx). 블록 114개는 [카탈로그 페이지](https://wonseokjung.github.io/connect-ai-slides-web/)에서 볼 수 있어요.
 
 <!-- team:start -->
 ## CONNECT AI LAB의 AI 에이전트 팀 (14) · ELDO 브라우저
