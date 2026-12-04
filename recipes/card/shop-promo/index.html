@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop promo carousel</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  .mp-stage { width: 1080px; height: 1350px; }
+  .glow { position: absolute; inset: 0; background: radial-gradient(60% 42% at 50% 44%, rgba(214,137,42,0.10), transparent 72%); }
+  .look-white .glow { background: radial-gradient(60% 42% at 50% 44%, rgba(214,137,42,0.07), transparent 72%); }
+  .frame { position: absolute; inset: 40px; border: 1px solid var(--line); pointer-events: none; z-index: 20; }
+
+  /* chrome on every slide: shop name, slide number, dots */
+  .shop { position: absolute; left: 96px; top: 92px; z-index: 30; }
+  .shop b { display: block; font: 600 28px/1.2 var(--sans); color: var(--ink); letter-spacing: -0.01em; }
+  .shop i { display: block; margin-top: 10px; font: 500 20px/1 var(--sans); font-style: normal; letter-spacing: 0.32em; color: var(--dim); }
+  .count { position: absolute; right: 96px; top: 96px; height: 28px; overflow: hidden; z-index: 30; font: 500 22px/28px var(--mono); letter-spacing: 0.12em; color: var(--dim); display: flex; gap: 10px; }
+  .count .roll { position: relative; width: 30px; height: 28px; }
+  .count .roll span { position: absolute; left: 0; top: 0; color: var(--gold); }
+  .dots { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); display: flex; gap: 14px; align-items: center; z-index: 30; }
+  .dots i { display: block; width: 10px; height: 10px; border-radius: 5px; background: var(--gold); opacity: 0.28; }
+
+  .slide { position: absolute; inset: 0; z-index: 10; }
+  .kicker { font: 500 24px/1 var(--sans); letter-spacing: 0.42em; color: var(--gold); }
+  .mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
+  .mask > span { display: inline-block; }
+
+  /* 1 hook */
+  #s1 .kicker { position: absolute; left: 96px; top: 330px; }
+  #s1 .top { position: absolute; left: 96px; top: 392px; font: 300 64px/1.15 var(--sans); color: var(--ivory); letter-spacing: -0.02em; }
+  #s1 .big { position: absolute; left: 88px; right: 96px; top: 478px; font: 700 200px/1.06 var(--sans); letter-spacing: -0.05em; color: var(--ink); }
+  #s1 .rule { position: absolute; left: 96px; top: 966px; width: 140px; height: 3px; background: var(--gold); transform-origin: 0 50%; }
+  #s1 .sub { position: absolute; left: 96px; right: 96px; top: 1008px; font: 400 38px/1.4 var(--sans); color: var(--dim); }
+  #s1 .swipe { position: absolute; right: 96px; bottom: 176px; display: flex; align-items: center; gap: 18px; font: 500 20px/1 var(--sans); letter-spacing: 0.4em; color: var(--dim); }
+  #s1 .swipe svg { width: 96px; height: 20px; overflow: visible; }
+  #s1 .swipe path { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* 2 product */
+  #s2 .kicker { position: absolute; left: 0; right: 0; top: 250px; text-align: center; }
+  #s2 .plate { position: absolute; left: 50%; top: 600px; width: 640px; height: 640px; margin: -320px 0 0 -320px; border-radius: 50%; border: 1px solid var(--line); }
+  #s2 .plate2 { position: absolute; left: 50%; top: 600px; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; background: radial-gradient(circle, rgba(214,137,42,0.13), transparent 70%); }
+  #s2 svg.hero { position: absolute; left: 50%; top: 600px; width: 840px; height: 546px; margin: -300px 0 0 -420px; overflow: visible; }
+  .hero path { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .hero path.d { fill: none; stroke-width: 2.4; }
+  .hero path.g { fill: none; stroke: var(--line); stroke-width: 2; }
+  #s2 .name { position: absolute; left: 0; right: 0; top: 960px; text-align: center; font: 600 76px/1.1 var(--sans); letter-spacing: -0.03em; color: var(--ink); }
+  #s2 .line { position: absolute; left: 96px; right: 96px; top: 1068px; text-align: center; font: 400 38px/1.4 var(--sans); color: var(--dim); }
+
+  /* 3 offer */
+  #s3 .kicker { position: absolute; left: 96px; top: 300px; }
+  #s3 .item { position: absolute; left: 96px; top: 530px; font: 500 40px/1.2 var(--sans); color: var(--ivory); }
+  #s3 .was { position: absolute; left: 96px; top: 606px; font: 400 60px/1 var(--serif); color: var(--dim); }
+  #s3 .was em { font: 400 34px/1 var(--sans); font-style: normal; margin-left: 6px; }
+  #s3 .strike { position: absolute; left: -8px; right: -8px; top: 52%; height: 3px; background: var(--gold); transform-origin: 0 50%; }
+  #s3 .now { position: absolute; left: 84px; top: 690px; display: flex; align-items: baseline; gap: 14px; }
+  #s3 .now b { font: 400 250px/1 var(--serif); letter-spacing: -0.03em; color: var(--ink); }
+  #s3 .now em { font: 500 64px/1 var(--sans); font-style: normal; color: var(--ink); }
+  #s3 .note { position: absolute; left: 96px; right: 96px; top: 1000px; font: 400 36px/1.4 var(--sans); color: var(--dim); padding-top: 34px; }
+  #s3 .note::before { content: ""; position: absolute; left: 0; top: 0; width: 140px; height: 1px; background: var(--line); }
+  #s3 .stamp { position: absolute; left: 650px; top: 236px; width: 340px; height: 340px; }
+  #s3 .stamp svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #s3 .stamp circle { fill: none; stroke: var(--gold); }
+  #s3 .stamp .tk line { stroke: var(--gold); stroke-width: 2; stroke-linecap: round; }
+  #s3 .stamp .in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #s3 .stamp .pct { font: 400 104px/1 var(--serif); color: var(--gold); letter-spacing: -0.02em; }
+  #s3 .stamp .off { margin-top: 10px; font: 600 26px/1 var(--sans); letter-spacing: 0.5em; padding-left: 0.5em; color: var(--ink); }
+
+  /* 4 visit */
+  #s4 .kicker { position: absolute; left: 96px; top: 300px; }
+  #s4 .title { position: absolute; left: 96px; right: 96px; top: 356px; font: 600 76px/1.15 var(--sans); letter-spacing: -0.03em; color: var(--ink); }
+  #s4 .rows { position: absolute; left: 96px; right: 96px; top: 580px; }
+  #s4 .row { position: relative; display: flex; align-items: baseline; padding: 30px 0; }
+  #s4 .row::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); transform-origin: 0 50%; transform: scaleX(var(--ln, 1)); }
+  #s4 .row .k { width: 190px; flex: none; font: 500 22px/1 var(--sans); letter-spacing: 0.32em; color: var(--gold); }
+  #s4 .row .v { font: 500 42px/1.3 var(--sans); color: var(--ivory); }
+  #s4 .cta { position: absolute; left: 96px; top: 1034px; height: 104px; padding: 0 44px 0 48px; display: flex; align-items: center; gap: 26px; }
+  #s4 .cta svg.box { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #s4 .cta svg.box rect { fill: none; stroke: var(--gold); stroke-width: 2; }
+  #s4 .cta span { position: relative; font: 600 40px/1 var(--sans); color: var(--ink); letter-spacing: -0.01em; }
+  #s4 .cta svg.ar { position: relative; width: 52px; height: 22px; overflow: visible; }
+  #s4 .cta svg.ar path { fill: none; stroke: var(--gold); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body class="mp-fixed">
+<div class="mp-stage mp-grain" id="stage">
+  <div class="glow"></div>
+  <div class="frame"></div>
+  <div class="shop"><b id="shop"></b><i id="shopEn"></i></div>
+  <div class="count num"><div class="roll" id="roll"></div><span>/</span><span id="total"></span></div>
+  <div class="dots" id="dots"></div>
+
+  <section class="slide" id="s1">
+    <div class="kicker" id="h-kicker"></div>
+    <div class="top"><span class="mask"><span id="h-top"></span></span></div>
+    <div class="big" id="h-big"></div>
+    <div class="rule" id="h-rule"></div>
+    <div class="sub" id="h-sub"></div>
+    <div class="swipe" id="h-swipe"><span id="h-swipet"></span><svg viewBox="0 0 96 20"><path id="h-arrow" pathLength="1" d="M2 10 H92 M80 2 L92 10 L80 18"/></svg></div>
+  </section>
+
+  <section class="slide" id="s2">
+    <div class="kicker" id="p-kicker"></div>
+    <div class="plate2" id="p-plate2"></div>
+    <div class="plate" id="p-plate"></div>
+    <svg class="hero" id="p-hero" viewBox="0 0 800 520"></svg>
+    <div class="name" id="p-name"></div>
+    <div class="line" id="p-line"></div>
+  </section>
+
+  <section class="slide" id="s3">
+    <div class="kicker" id="o-kicker"></div>
+    <div class="stamp" id="o-stamp">
+      <svg viewBox="0 0 340 340"><g id="o-ring"><circle id="o-c1" cx="170" cy="170" r="164" stroke-width="2.5" pathLength="1"/><circle cx="170" cy="170" r="128" stroke-width="1" opacity="0.5"/><g class="tk" id="o-ticks"></g></g></svg>
+      <div class="in"><div class="pct" id="o-pct"></div><div class="off" id="o-off"></div></div>
+    </div>
+    <div class="item" id="o-item"></div>
+    <div class="was num" id="o-was"><span id="o-wasn"></span><em id="o-wasu"></em><div class="strike" id="o-strike"></div></div>
+    <div class="now num" id="o-now"><b id="o-nown"></b><em id="o-nowu"></em></div>
+    <div class="note" id="o-note"></div>
+  </section>
+
+  <section class="slide" id="s4">
+    <div class="kicker" id="v-kicker"></div>
+    <div class="title" id="v-title"></div>
+    <div class="rows" id="v-rows"></div>
+    <div class="cta" id="v-cta"><svg class="box" id="v-box" preserveAspectRatio="none"><rect id="v-rect" x="1" y="1" rx="51" ry="51" pathLength="1"/></svg><span id="v-ctat"></span><svg class="ar" viewBox="0 0 52 22"><path id="v-arrow" pathLength="1" d="M2 11 H48 M38 3 L48 11 L38 19"/></svg></div>
+  </section>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+  var D = window.DATA, MP = window.MotionPage, $ = function (id) { return document.getElementById(id); };
+  var H = D.hook || {}, P = D.product || {}, O = D.offer || {}, V = D.visit || {};
+  if (D.look === 'white') document.body.classList.add('look-white');
+  var words = function (s) { return String(s || '').split(' ').map(function (w) { return '<span class="mask" style="display:inline-block"><span class="w">' + MP.esc(w) + '</span></span>'; }).join(' '); };
+
+  // chrome
+  $('shop').textContent = D.shop || ''; $('shopEn').textContent = D.shopEn || '';
+  var N = 4; $('total').textContent = '0' + N;
+  $('roll').innerHTML = [1, 2, 3, 4].map(function (i) { return '<span id="n' + i + '">0' + i + '</span>'; }).join('');
+  $('dots').innerHTML = [1, 2, 3, 4].map(function (i) { return '<i id="d' + i + '"></i>'; }).join('');
+
+  // 1 hook
+  $('h-kicker').textContent = H.kicker || ''; $('h-top').textContent = H.top || '';
+  $('h-big').innerHTML = words(H.big); $('h-sub').innerHTML = words(H.sub); $('h-swipet').textContent = H.swipe || '';
+  if (!H.swipe) $('h-swipe').style.display = 'none';
+
+  // 2 product: simple line art, drawn back to front (the fill hides the lines behind)
+  var ART = {
+    croissant: null,   // drawn below from a few numbers (a crescent of 7 rolled layers)
+    cup: [
+      'M176 420 C176 446 624 446 624 420 M176 420 C176 405 240 399 306 397 M494 397 C560 399 624 405 624 420',
+      'M536 236 C616 228 622 334 528 334',
+      'M262 196 L538 196 C538 330 498 404 400 404 C302 404 262 330 262 196 Z',
+      'd:M262 196 C262 176 538 176 538 196', 'd:M366 150 C346 124 384 106 364 76', 'd:M436 150 C416 124 454 106 434 76',
+      'g:M220 482 Q400 494 580 482'
+    ],
+    bag: [
+      'M330 196 C330 104 470 104 470 196',
+      'M250 196 L550 196 L578 440 L222 440 Z',
+      'd:M300 196 L300 226 M500 196 L500 226', 'd:M340 320 L460 320',
+      'g:M220 470 Q400 484 580 470'
+    ]
+  };
+  ART.croissant = (function () {
+    // a spine arc; each layer bulges a little on the outside, thick in the middle, thin at the tips
+    var cx = 400, cy = 500, R = 250, a0 = 168, a1 = 12, n = 7, out = [], inn = [], div = [];
+    var P = function (deg, r) { var a = deg * Math.PI / 180; return [cx + Math.cos(a) * r, cy - Math.sin(a) * r]; };
+    var half = function (u) { return 10 + 104 * Math.pow(Math.sin(Math.PI * u), 1.15); };   // u 0..1 along the spine
+    var f = function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); };
+    var steps = 140;
+    for (var i = 0; i <= steps; i++) {
+      var u = i / steps, deg = a0 + (a1 - a0) * u, seg = u * n, loc = seg - Math.floor(seg);
+      var h = half(u), bump = 1 + 0.16 * Math.sin(Math.PI * loc);
+      out.push(P(deg, R + h * bump)); inn.unshift(P(deg, R - h * (1 + 0.05 * Math.sin(Math.PI * loc))));
+    }
+    var outline = 'M' + out.map(f).join(' L') + ' L' + inn.map(f).join(' L') + ' Z';
+    for (var k = 1; k < n; k++) {
+      var u = k / n, deg = a0 + (a1 - a0) * u, h = half(u), side = u < 0.5 ? 1 : -1;
+      var A = P(deg, R - h * 0.98), B = P(deg + side * 4, R), C = P(deg, R + h * 0.98);
+      div.push('d:M' + f(A) + ' Q' + f(B) + ' ' + f(C));
+    }
+    return [outline].concat(div, ['g:M220 492 Q400 504 580 492']);
+  })();
+  $('p-kicker').textContent = P.kicker || ''; $('p-name').innerHTML = words(P.name); $('p-line').innerHTML = words(P.line);
+  $('p-hero').innerHTML = (ART[P.draw] || ART.croissant).map(function (d) {
+    var cls = d.slice(0, 2) === 'd:' ? 'd' : d.slice(0, 2) === 'g:' ? 'g' : '';
+    return '<path class="' + cls + '" pathLength="1" d="' + (cls ? d.slice(2) : d) + '"/>';
+  }).join('');
+
+  // 3 offer
+  $('o-kicker').textContent = O.kicker || ''; $('o-item').textContent = O.item || '';
+  $('o-wasn').textContent = MP.fmt(O.was); $('o-wasu').textContent = O.unit || ''; $('o-nowu').textContent = O.unit || '';
+  $('o-nown').textContent = MP.fmt(O.was);
+  var stamp = O.stamp; if (!stamp || stamp === 'auto') { stamp = (O.was > 0 && O.now >= 0 && O.now < O.was) ? Math.round((1 - O.now / O.was) * 100) + '%' : ''; } $('o-pct').textContent = stamp; if (!stamp) $('o-stamp').style.display = 'none'; $('o-off').textContent = O.stampSub || ''; $('o-note').innerHTML = words(O.note);
+  var tk = ''; for (var i = 0; i < 72; i++) { var a = i / 72 * Math.PI * 2, r1 = 140, r2 = i % 6 ? 148 : 154; tk += '<line x1="' + (170 + Math.cos(a) * r1).toFixed(1) + '" y1="' + (170 + Math.sin(a) * r1).toFixed(1) + '" x2="' + (170 + Math.cos(a) * r2).toFixed(1) + '" y2="' + (170 + Math.sin(a) * r2).toFixed(1) + '"/>'; }
+  $('o-ticks').innerHTML = tk;
+
+  // 4 visit
+  $('v-kicker').textContent = V.kicker || ''; $('v-title').innerHTML = words(V.title); $('v-ctat').textContent = V.cta || '';
+  $('v-rows').innerHTML = (V.rows || []).map(function (r) { return '<div class="row"><div class="k">' + MP.esc(r.k) + '</div><div class="v">' + MP.esc(r.v) + '</div></div>'; }).join('');
+
+  if (D.sample) { var sm = document.createElement('div'); sm.className = 'mp-sample'; sm.textContent = 'SAMPLE'; $('stage').appendChild(sm); }
+
+  // the CTA outline is drawn around the measured pill
+  var cta = $('v-cta'), cw = cta.offsetWidth, ch = cta.offsetHeight;
+  $('v-box').setAttribute('viewBox', '0 0 ' + cw + ' ' + ch); $('v-rect').setAttribute('width', cw - 2); $('v-rect').setAttribute('height', ch - 2);
+
+  // ---- one timeline. Slide k is calm from its "in" until the next cut; stills are taken in that calm.
+  var T = [0, 3.4, 7.6, 11.9];           // when each slide starts (the cut into it)
+  var CUT = 0.85;                         // a cut takes this long
+  var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  gsap.set(['#s2', '#s3', '#s4'], { autoAlpha: 0 });
+  gsap.set(['#n2', '#n3', '#n4'], { yPercent: 100, autoAlpha: 0 });   // hidden numbers are faded too, so nothing sits under the shown one
+  gsap.set('#d1', { width: 40, opacity: 1 });
+  var dash = function (sel) { gsap.set(sel, { attr: { 'stroke-dasharray': '1 1', 'stroke-dashoffset': 1 } }); };
+  dash('#h-arrow'); dash('#p-hero path'); dash('#o-c1'); dash('#v-rect'); dash('#v-arrow');
+
+  function cut(k, kind) {
+    var from = '#s' + (k - 1), to = '#s' + k, t = T[k - 1];
+    if (kind === 'wipe') {   // a gold edge wipes the new slide in from the right, the old one drifts left
+      tl.set(to, { autoAlpha: 1, clipPath: 'inset(0% 0% 0% 100%)' }, t)
+        .to(to, { clipPath: 'inset(0% 0% 0% 0%)', duration: CUT, ease: 'expo.inOut' }, t)
+        .to(from, { x: -140, opacity: 0.2, duration: CUT, ease: 'expo.inOut' }, t);
+    } else if (kind === 'push') { // the new slide pushes the old one out
+      tl.set(to, { autoAlpha: 1, xPercent: 100 }, t)
+        .to(to, { xPercent: 0, duration: CUT, ease: 'expo.inOut' }, t)
+        .to(from, { xPercent: -100, duration: CUT, ease: 'expo.inOut' }, t);
+    } else {                     // rise: the new slide is revealed bottom to top
+      tl.set(to, { autoAlpha: 1, clipPath: 'inset(100% 0% 0% 0%)' }, t)
+        .to(to, { clipPath: 'inset(0% 0% 0% 0%)', duration: CUT, ease: 'expo.inOut' }, t)
+        .to(from, { y: -120, opacity: 0.2, duration: CUT, ease: 'expo.inOut' }, t);
+    }
+    tl.set(from, { autoAlpha: 0 }, t + CUT)
+      .to('#n' + (k - 1), { yPercent: -100, autoAlpha: 0, duration: 0.6, ease: 'expo.inOut' }, t + 0.15)
+      .to('#n' + k, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: 'expo.inOut' }, t + 0.15)
+      .to('#d' + (k - 1), { width: 10, opacity: 0.28, duration: 0.6, ease: 'expo.inOut' }, t + 0.15)
+      .to('#d' + k, { width: 40, opacity: 1, duration: 0.6, ease: 'expo.inOut' }, t + 0.15);
+  }
+
+  // slide 1
+  tl.from('#h-kicker', { opacity: 0, letterSpacing: '0.8em', duration: 1.1 }, 0.15)
+    .from('#h-top', { yPercent: 110, duration: 0.9, ease: 'expo.out' }, 0.35)
+    .from('#h-big .w', { yPercent: 110, duration: 1.0, stagger: 0.14, ease: 'expo.out' }, 0.55)
+    .from('#h-rule', { scaleX: 0, duration: 0.9, ease: 'expo.out' }, 1.2)
+    .from('#h-sub .w', { opacity: 0, y: 18, filter: 'blur(6px)', duration: 0.7, stagger: 0.05 }, 1.35)
+    .from('#h-swipet', { opacity: 0, x: -10, duration: 0.6 }, 1.9)
+    .to('#h-arrow', { attr: { 'stroke-dashoffset': 0 }, duration: 0.8, ease: 'power2.inOut' }, 1.95)
+    .to('#h-arrow', { x: 8, duration: 0.5, ease: 'power2.inOut', yoyo: true, repeat: 1 }, 2.7);
+
+  // slide 2: the line art draws itself
+  cut(2, 'wipe');
+  var t2 = T[1] + 0.35;
+  tl.from('#p-kicker', { opacity: 0, letterSpacing: '0.8em', duration: 1.0 }, t2)
+    .from('#p-plate', { scale: 0.7, opacity: 0, duration: 1.4, ease: 'expo.out' }, t2)
+    .from('#p-plate2', { scale: 0.5, opacity: 0, duration: 1.8, ease: 'power2.out' }, t2 + 0.3)
+    .to('#p-hero path', { attr: { 'stroke-dashoffset': 0 }, duration: 1.3, stagger: 0.12, ease: 'power2.inOut' }, t2 + 0.2)
+    .from('#p-name .w', { yPercent: 110, duration: 0.9, stagger: 0.1, ease: 'expo.out' }, t2 + 1.3)
+    .from('#p-line .w', { opacity: 0, y: 16, filter: 'blur(6px)', duration: 0.7, stagger: 0.05 }, t2 + 1.6);
+
+  // slide 3: the old price is struck, the price counts down, the stamp lands
+  cut(3, 'push');
+  var t3 = T[2] + 0.45;
+  tl.from('#o-kicker', { opacity: 0, letterSpacing: '0.8em', duration: 1.0 }, t3)
+    .from('#o-item', { opacity: 0, y: 20, duration: 0.7 }, t3 + 0.1)
+    .from('#o-was', { opacity: 0, y: 20, duration: 0.7 }, t3 + 0.2)
+    .from('#o-now', { opacity: 0, y: 30, filter: 'blur(10px)', duration: 0.8 }, t3 + 0.35)
+    .from('#o-strike', { scaleX: 0, duration: 0.6, ease: 'expo.inOut' }, t3 + 0.75)
+    .to('#o-was', { opacity: 0.55, duration: 0.5 }, t3 + 1.0)
+    .add(MP.count($('o-nown'), O.was, O.now, 1.3, { ease: 'expo.out' }), t3 + 0.9)
+    .to('#o-c1', { attr: { 'stroke-dashoffset': 0 }, duration: 1.0, ease: 'power2.inOut' }, t3 + 1.2)
+    .from('#o-stamp', { scale: 1.35, rotation: -24, opacity: 0, duration: 0.7, ease: 'expo.out' }, t3 + 1.3)
+    .from('#o-ticks', { opacity: 0, duration: 0.6 }, t3 + 1.6)
+    .to('#o-ring', { rotation: 30, svgOrigin: '170 170', duration: 3.2, ease: 'none' }, t3 + 1.3)
+    .from('#o-note .w', { opacity: 0, y: 16, filter: 'blur(6px)', duration: 0.7, stagger: 0.05 }, t3 + 1.8);
+
+  // slide 4: rows, then the booking line
+  cut(4, 'rise');
+  var t4 = T[3] + 0.4;
+  tl.from('#v-kicker', { opacity: 0, letterSpacing: '0.8em', duration: 1.0 }, t4)
+    .from('#v-title .w', { yPercent: 110, duration: 0.9, stagger: 0.08, ease: 'expo.out' }, t4 + 0.1)
+    .fromTo('#v-rows .row', { '--ln': 0 }, { '--ln': 1, duration: 0.9, stagger: 0.14, ease: 'expo.out' }, t4 + 0.5)
+    .from('#v-rows .k', { opacity: 0, x: -14, duration: 0.6, stagger: 0.14 }, t4 + 0.6)
+    .from('#v-rows .v', { opacity: 0, y: 16, duration: 0.7, stagger: 0.14 }, t4 + 0.7)
+    .to('#v-rect', { attr: { 'stroke-dashoffset': 0 }, duration: 1.1, ease: 'power2.inOut' }, t4 + 1.3)
+    .from('#v-ctat', { opacity: 0, x: -12, duration: 0.7 }, t4 + 1.6)
+    .to('#v-arrow', { attr: { 'stroke-dashoffset': 0 }, duration: 0.7, ease: 'power2.inOut' }, t4 + 1.9)
+    .to('#v-arrow', { x: 8, duration: 0.5, ease: 'power2.inOut', yoyo: true, repeat: 1 }, t4 + 2.7);
+
+  tl.to({}, { duration: 0.3 });
+  var end = tl.duration();
+  MP.ready({ timeline: tl, hold: 1.4, stills: [
+    { t: T[1] - 0.15, name: 'slide_1' }, { t: T[2] - 0.15, name: 'slide_2' }, { t: T[3] - 0.15, name: 'slide_3' }, { t: end + 1.2, name: 'slide_4' }
+  ] });
+</script>
+</body>
+</html>

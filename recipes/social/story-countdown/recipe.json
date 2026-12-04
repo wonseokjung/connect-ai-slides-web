@@ -1,0 +1,18 @@
+{
+  "id": "social/story-countdown",
+  "lane": "social-card",
+  "order": 6,
+  "title": "Story countdown (D-day teaser)",
+  "titleKo": "스토리 디데이 티저",
+  "what": "An Instagram or Threads story (1080x1920) that teases an opening or a launch: a split-flap card flips down to D-3 and lands with a gold glint, then the event name rises in, the date and place, one line, and a reminder pill that draws its own outline, rings its bell and gets a tap. The top 220 px and the bottom 300 px stay free for the story bars and the reply box.",
+  "whatKo": "오픈이나 출시를 미리 알리는 인스타, 스레드 스토리예요(1080x1920). 플립 카드가 D-3까지 넘어가며 금빛으로 멈추고, 행사 이름이 올라오고, 날짜와 장소, 한 줄, 알림 설정 버튼이 테두리를 그리며 종을 울려요. 위 220px와 아래 300px는 스토리 화면이 가리는 곳이라 비워 뒀어요.",
+  "size": [1080, 1920],
+  "outputs": ["mp4", "png"],
+  "say": "Make an Instagram story teaser for my shop's grand opening in 3 days: D-3 flip countdown, date, place and a reminder button.",
+  "sayKo": "우리 가게 오픈 3일 전 인스타 스토리 티저 만들어 줘. D-3 플립 카운트다운이랑 날짜, 장소, 알림 설정 버튼.",
+  "data": ["look", "brand", "kicker", "dday", "from", "dayWord", "countLabel", "event", "date", "place", "line", "cta", "sample"],
+  "tags": ["instagram story", "threads", "story", "countdown", "d-day", "dday", "teaser", "grand opening", "launch", "event", "flip clock", "split flap", "reminder", "9:16", "vertical", "pop-up store", "shop"],
+  "credits": [
+    {"who": "@brandbuilder_bb (Threads)", "what": "10 named text animations to ask for (3D Flip and Number Counter are the ones used here)", "url": "https://www.threads.com/@brandbuilder_bb/post/DgeMGcbFTvS", "licence": "idea"}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "signage/menu-board",
+  "lane": "signage-kiosk",
+  "order": 14,
+  "title": "Cafe menu board (TV sign)",
+  "titleKo": "카페 메뉴판 (매장 TV)",
+  "what": "A portrait screen for the TV on your shop wall (1080x1920, a 12 s loop): your shop name and a clock that ticks, a menu of 5 or 6 items with prices where a gold highlight walks from item to item with a Today's pick tag, a slow field of gold light behind, and a notice line at the bottom that changes. Open index.html full screen on the TV, or play the mp4 on a loop.",
+  "whatKo": "매장 벽 TV에 띄우는 세로 화면이에요(1080x1920, 12초 반복). 가게 이름과 째깍 가는 시계, 메뉴 5~6개와 가격, 금색 하이라이트가 메뉴를 하나씩 옮겨 다니며 오늘의 추천을 알려 줘요. 뒤에는 금빛 입자가 천천히 떠다니고, 맨 아래 안내 문구가 바뀌어요. TV에서 index.html을 전체 화면으로 열거나 mp4를 반복 재생하면 돼요.",
+  "size": [1080, 1920],
+  "outputs": ["mp4", "png", "html"],
+  "say": "Make a portrait menu board for the TV in my cafe: 6 items with prices, a clock, and a highlight on today's picks.",
+  "sayKo": "우리 카페 TV에 띄울 세로 메뉴판 만들어 줘. 메뉴 6개랑 가격, 시계, 오늘의 추천 하이라이트.",
+  "data": ["look", "shop", "shopEn", "time", "date", "menuKicker", "menuTitle", "pick", "items", "noticeLabel", "notices", "sample"],
+  "tags": ["signage", "digital signage", "menu board", "cafe", "restaurant", "shop", "tv", "screen", "wall", "kiosk", "portrait", "clock", "price list", "loop", "particles", "store display"],
+  "credits": [
+    {"who": "@fusehacks (X)", "what": "square wall panel with clock, weather and idle particle animation", "url": "https://x.com/fusehacks/status/2126723232782827772", "licence": "idea"}
+  ]
+}

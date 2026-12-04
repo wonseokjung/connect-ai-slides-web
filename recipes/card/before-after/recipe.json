@@ -1,0 +1,19 @@
+{
+  "id": "card/before-after",
+  "lane": "social-card",
+  "order": 5,
+  "title": "Before and after result card",
+  "titleKo": "전후 비교 결과 카드",
+  "what": "An Instagram 4:5 card for one business result, like order sorting time 6 hours to 20 minutes. The title rises in, the BEFORE number counts up, then a gold line wipes across: BEFORE dims, AFTER is uncovered behind the line and its number falls (or rises) to the new value, an arrow ring lands on the divider, the change in % counts, and 2 to 3 short lines say what else changed. Dark and white looks. Saved as an mp4 and 2 pngs (before, after).",
+  "whatKo": "가게나 회사의 결과 하나를 보여 주는 인스타 4:5 카드예요. 예를 들면 주문 정리 시간 6시간에서 20분. 제목이 올라오고 BEFORE 숫자가 올라간 다음, 금색 선이 가로질러 지나가요. BEFORE는 흐려지고, 선 뒤로 AFTER가 드러나면서 숫자가 새 값까지 내려가요(또는 올라가요). 가운데에 화살표 원이 그려지고, 몇 % 바뀌었는지 숫자가 올라가고, 달라진 점 2~3줄이 이어져요. 어두운 룩과 흰색 룩 모두 돼요. mp4 한 편과 png 2장(before, after)으로 저장돼요.",
+  "size": [1080, 1350],
+  "outputs": ["mp4", "png"],
+  "say": "Make a before and after card: our order sorting time went from 6 hours to 20 minutes a day with an AI agent.",
+  "sayKo": "AI 에이전트 쓰고 주문 정리 시간이 하루 6시간에서 20분으로 줄었어. 전후 비교 카드 만들어 줘.",
+  "data": ["look", "brand", "case", "kicker", "title", "sub", "before", "after", "change", "points", "source", "sample"],
+  "tags": ["before after", "before and after", "comparison", "result", "case study", "kpi", "metric", "time saved", "automation", "ai agent", "instagram", "card news", "4:5", "counter", "number animation", "wipe", "reveal", "small business", "testimonial"],
+  "credits": [
+    {"who": "@brandbuilder_bb (Threads)", "what": "named text animations to ask for: number counter, marker highlight, blur reveal", "url": "https://www.threads.com/@brandbuilder_bb/post/DgeMGcbFTvS", "licence": "idea"},
+    {"who": "@jane_nbrix (Threads)", "what": "card news steps in Claude Design: topic, audience, ratio, style", "url": "https://www.threads.com/@jane_nbrix/post/DgLxnmTCf6X", "licence": "idea"}
+  ]
+}

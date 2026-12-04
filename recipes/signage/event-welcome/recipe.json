@@ -1,0 +1,19 @@
+{
+  "id": "signage/event-welcome",
+  "lane": "signage-kiosk",
+  "order": 15,
+  "title": "Event welcome screen (seminar waiting screen)",
+  "titleKo": "세미나 대기 화면",
+  "what": "A 16:9 waiting screen for the projector or TV before a seminar, a class or a live stream (a clean loop): the event title with a line that changes every 5 s, a big clock that counts down to the start with digits that roll each second and 60 gold ticks that go out one by one, today's agenda with the current item lit and a tag, the Wi-Fi name and password, and the host. Open index.html full screen (live: true counts down to the real start time), or play the mp4 on a loop.",
+  "whatKo": "세미나, 강의, 라이브 시작 전에 프로젝터나 TV에 띄우는 16:9 대기 화면이에요(깔끔하게 반복돼요). 행사 제목과 5초마다 바뀌는 안내 한 줄, 시작까지 남은 시간이 1초마다 굴러가며 줄어드는 큰 시계와 하나씩 꺼지는 금색 눈금 60개, 지금 순서에 불이 들어온 오늘의 순서표, 와이파이 이름과 비밀번호, 진행자 이름이 들어가요. index.html을 전체 화면으로 열거나(live: true면 실제 시작 시각까지 세요) mp4를 반복 재생하면 돼요.",
+  "size": [1920, 1080],
+  "outputs": ["mp4", "png", "html"],
+  "say": "Make a waiting screen for my seminar: a 10 minute countdown to the start, today's 4-part agenda with the first part lit, the Wi-Fi and the host's name.",
+  "sayKo": "우리 세미나 대기 화면 만들어 줘. 시작까지 10분 카운트다운, 오늘 순서 4개에 첫 순서 불 켜 주고, 와이파이랑 진행자 이름.",
+  "data": ["look", "kicker", "date", "title", "notes", "startsLabel", "startsIn", "startAt", "live", "agendaKicker", "agendaTitle", "agenda", "current", "currentTag", "wifiLabel", "wifi", "wifiPass", "hostLabel", "host", "sample"],
+  "tags": ["signage", "waiting screen", "seminar", "event", "conference", "class", "lecture", "workshop", "live stream", "starting soon", "countdown", "timer", "agenda", "schedule", "wifi", "projector", "tv", "16:9", "loop", "welcome screen"],
+  "credits": [
+    {"who": "@fusehacks (X)", "what": "wall panel prompt: a fullscreen clock with an idle particle animation", "url": "https://x.com/fusehacks/status/2126723232782827772", "licence": "idea"},
+    {"who": "@fusehacks (X)", "what": "agent deck prompt: a fullscreen screen that shows what is working, waiting or done at a glance", "url": "https://x.com/fusehacks/status/2127449540668059906", "licence": "idea"}
+  ]
+}

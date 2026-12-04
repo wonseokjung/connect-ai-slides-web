@@ -16,7 +16,9 @@ import {banner, gold, dimmed} from '../lib/banner.mjs';
 const argv = process.argv.slice(2);
 // npx connect-ai-slides-web my-talk.md  ==  npx connect-ai-slides-web ppt my-talk.md
 if (argv[0] && /\.(md|markdown|txt|pptx)$/i.test(argv[0])) argv.unshift('ppt');
-const cmd = argv[0] && !argv[0].startsWith('-') ? argv.shift() : argv.includes('--version') || argv.includes('-v') ? 'version' : argv.includes('--help') || argv.includes('-h') ? 'help' : '';
+let cmd = argv[0] && !argv[0].startsWith('-') ? argv.shift() : argv.includes('--version') || argv.includes('-v') ? 'version' : argv.includes('--help') || argv.includes('-h') ? 'help' : '';
+if (cmd === 'install') cmd = 'install-skill';
+if (cmd === 'uninstall') cmd = 'remove-skill';
 const has = (n) => { const i = argv.indexOf(n); if (i < 0) return false; argv.splice(i, 1); return true; };
 const val = (n, d = null) => { const i = argv.indexOf(n); if (i < 0) return d; const v = argv[i + 1]; argv.splice(i, 2); return v == null || v.startsWith('--') ? d : v; };
 const say = (...a) => console.log(...a);
@@ -55,6 +57,15 @@ One story, a deck and a website. Motion from GSAP, Motion, anime.js, Lottie, CSS
                                             teach your AI agent this kit (Claude Code, Codex, Antigravity, Cursor)
   npx ${NAME} remove-skill                  take it out again
   npx ${NAME} doctor                        is this computer ready?
+
+Motion beyond video (recipes: cards, carousels, banners, signs, dashboards, UI motion, landing pages)
+  npx ${NAME} recipes [--lane x] [--json]                every recipe: what it makes, its size, what to say
+  npx ${NAME} make <recipe> <folder> [--look dark|white] a recipe -> your folder (index.html + data.js to change)
+  npx ${NAME} shot <folder> [--gif] [--phone] [--fps 30] record it: out/*.mp4, out/*.png, out/sheet.jpg (--gif: email banner)
+  npx ${NAME} shot <folder> --at 0.5,2,4 [--phone]       quick look: png stills at those seconds only (no video)
+  npx ${NAME} check <folder>                             measure it on the real screen (works for recipes and stories)
+  npx ${NAME} find "<what you want>" [--lane x] [--json] the closest recipes + community works (X, Threads, GitHub), with credit
+  npx ${NAME} library [--lane x] [--json]                the community library: who made it, licence, reuse or idea only
 
 A project is a folder with story.json (and media/). Docs: README.md, docs/BLOCKS.md (write your own block).`;
 
@@ -105,10 +116,10 @@ const STARTER = (name) => ({
   ],
 });
 
-const BANNER_CMDS = new Set(['', 'help', 'demo', 'ppt', 'pptx', 'deck', 'doctor', 'install-skill', 'catalog', 'new']);
+const BANNER_CMDS = new Set(['', 'help', 'demo', 'ppt', 'pptx', 'deck', 'doctor', 'install-skill', 'catalog', 'new', 'recipes', 'make', 'find', 'library']);
 function hello() {
   say(banner());
-  say('  ' + 'Your slides, made by your AI agent. ' + gold('Words you can edit, motion that plays, a check on the real screen.') + dimmed('  내 발표자료, AI 에이전트가 만들어요'));
+  say('  ' + 'Motion graphics beyond video, made by your AI agent. ' + gold('Decks, pages, cards, banners, signs, dashboards.') + dimmed('  영상 밖으로 나온 모션그래픽, AI 에이전트가 만들어요'));
   say('');
 }
 
@@ -173,6 +184,82 @@ async function main() {
     }
     if (open) { openFile(b.deck.index); openFile(b.site.index); } else say(`Open them: double click the two index.html files, or run this again with --open.`);
     say(`Now change ${rel(path.join(dir, 'story.json'))}, or ask your coding agent to (${RUN} install-skill).`);
+    return;
+  }
+
+  if (cmd === 'recipes') {
+    const {listRecipes} = await import('../lib/recipes.mjs');
+    const lane = val('--lane'), json = has('--json');
+    let rs = listRecipes(); if (lane) rs = rs.filter((r) => r.lane === lane);
+    if (json) return say(JSON.stringify(rs.map(({dir, ...r}) => r), null, 2));
+    say(`${rs.length} recipes, plus the PowerPoint deck (ppt). Make one: ${RUN} make <recipe> <folder>, change data.js, then shot <folder>.\n`);
+    for (const r of rs) {
+      say(`  ${r.id.padEnd(26)} ${String(r.lane).padEnd(14)} ${(r.size || []).join('x').padEnd(10)} ${(r.outputs || []).join(' ').padEnd(16)} ${r.title}  ${r.titleKo || ''}`);
+      say(`      ${r.what}`);
+      if (r.whatKo) say(`      ${r.whatKo}`);
+      if (r.say) say(`      say: "${r.say}"  /  "${r.sayKo || ''}"`);
+    }
+    return;
+  }
+  if (cmd === 'make') {
+    const look = val('--look'), force = has('--force');
+    const [id, p] = argv.filter((a) => !a.startsWith('-'));
+    if (!id) throw new Error(`Which recipe? ${RUN} recipes lists them. Then: ${RUN} make card/milestone my-card`);
+    const {make} = await import('../lib/recipes.mjs');
+    const dir = path.resolve(p || id.split('/').pop());
+    const r = make(id, dir, {look, force});
+    say(`Made ${rel(dir)}/ from ${r.id} (${r.title}, ${(r.size || []).join('x')}).`);
+    say(`  ${rel(path.join(dir, 'data.js'))}   change the words and numbers here (only real ones)`);
+    say(`  ${rel(path.join(dir, 'index.html'))}  double click to watch it`);
+    say(`Next: ${RUN} shot ${rel(dir)}${(r.outputs || []).includes('gif') ? ' --gif' : ''}   then   ${RUN} check ${rel(dir)}`);
+    return;
+  }
+  if (cmd === 'shot' || (cmd === 'record' && argv[0] && fs.existsSync(path.join(path.resolve(argv[0]), 'recipe.json')))) {
+    const gif = has('--gif'), phone = has('--phone'), fpsRaw = val('--fps', '30'), fps = Number(fpsRaw), sz = val('--size'), atv = val('--at'), stillsOnly = has('--stills');
+    const p = argv.find((a) => !a.startsWith('-'));
+    if (!p) throw new Error(`Which folder? ${RUN} shot my-card`);
+    if (!(fps >= 1 && fps <= 120)) throw new Error(`--fps is a number from 1 to 120 (you gave ${fpsRaw}).`);
+    if (sz && !/^\d{2,5}x\d{2,5}$/.test(sz)) throw new Error(`--size is width x height, like 1080x1350 (you gave ${sz}).`);
+    if (atv && !atv.split(',').every((x) => x.trim() !== '' && Number(x) >= 0)) throw new Error(`--at is seconds with commas, like 0.5,2,4 (you gave ${atv}).`);
+    if (gif && stillsOnly) throw new Error('--gif needs the video: leave out --stills.');
+    const {shot} = await import('../lib/recipes.mjs');
+    const t0 = Date.now();
+    const r = await shot(p, {gif, phone, fps, mp4: !stillsOnly && !atv, at: atv ? atv.split(',').map(Number) : null, size: sz ? sz.split('x').map(Number) : null, onProgress: (n, a, b) => process.stdout.write(`\r  recording ${n}: ${a}/${b} frames   `)});
+    process.stdout.write('\r' + ' '.repeat(50) + '\r');
+    for (const f of [...r.files, ...r.stills]) say(`  ${rel(f)}`);
+    if (r.sheet) say(`  ${rel(r.sheet)}   (six moments on one sheet)`);
+    for (const x of r.problems) say(`  ! ${x}`);
+    say(`shot: ${r.seconds.toFixed(1)} s of motion, done in ${((Date.now() - t0) / 1000).toFixed(0)} s.`);
+    if (r.problems.length) { say(`The page reported ${r.problems.length} problem(s) above. Fix them, then shot again.`); process.exitCode = 1; }
+    return;
+  }
+  if (cmd === 'check' && argv[0] && fs.existsSync(path.join(path.resolve(argv.find((a) => !a.startsWith('-')) || '.'), 'recipe.json'))) {
+    const {checkPage} = await import('../lib/recipes.mjs');
+    const r = await checkPage(argv.find((a) => !a.startsWith('-')), {phone: !has('--no-phone')});
+    say(r.report);
+    process.exitCode = r.errors ? 1 : 0;
+    return;
+  }
+  if (cmd === 'find' || cmd === 'library') {
+    const {findWorks, loadLibrary} = await import('../lib/library.mjs');
+    const lane = val('--lane'), json = has('--json'), k = Number(val('--k', '8'));
+    if (cmd === 'library') {
+      let L = loadLibrary(); if (lane) L = L.filter((w) => w.lane === lane);
+      if (json) return say(JSON.stringify(L, null, 2));
+      say(`${L.length} community works (reuse = licence lets us adapt the code, with credit; idea = we credit it and make our own; prompt = the author shared the prompt).\n`);
+      for (const w of L) say(`  ${String(w.id).padEnd(6)} ${String(w.lane).padEnd(14)} ${String(w.verdict).padEnd(7)} ${w.author.padEnd(22)} ${w.title}\n         ${w.url}`);
+      return;
+    }
+    const q = argv.filter((a) => !a.startsWith('-')).join(' ');
+    if (!q) throw new Error(`Say what you want: ${RUN} find "shop promo card for instagram"`);
+    const r = findWorks(q, {lane, k});
+    if (json) return say(JSON.stringify(r, null, 2));
+    say(`For: ${q}\n\nStart from a recipe (ours, MIT):`);
+    for (const x of r.recipes) say(`  ${x.id.padEnd(26)} ${x.title}  ${x.titleKo || ''}   score ${x.score}`);
+    say(`\nCommunity works that fit (credit them; reuse only where it says reuse):`);
+    if (!r.works.length) say('  (nothing in the library fits these words: try other words, or look on X and Threads)');
+    for (const w of r.works) say(`  ${String(w.id).padEnd(6)} ${String(w.verdict).padEnd(7)} ${w.author}  ${w.title}\n         ${w.source} ${w.date || ''} · ${w.source === 'github' ? w.numbers : (w.likes ? w.likes.toLocaleString('en-US') + ' likes' : '') + (w.views ? ', ' + w.views.toLocaleString('en-US') + ' views' : '')} (recorded ${w.recorded})${(w.repos || []).length ? '\n         code: ' + w.repos.map((x) => x.repo.replace('https://github.com/', '') + ' ' + x.licence + (x.reuse ? ' reuse' : ' idea only')).join(' · ') : ''}\n         ${w.url}${w.prompt ? '\n         prompt shared: yes (library --json)' : ''}`);
+    say(`\nFresh finds: ask your agent to look on X and Threads through your own browser (ELDO or Ego Lite), read only.`);
     return;
   }
 
@@ -353,8 +440,11 @@ async function main() {
       if (list.some((t) => t.done)) {
         say('');
         say('  ' + gold('Done.') + ' Open a new chat with your agent and say:');
-        say('    "make a presentation about <your topic> with connect-ai-slides-web, as a PowerPoint file"');
+        say('    "make a 4-slide Instagram carousel for my shop sale with connect-ai-slides-web"');
+        say('    "make a landing page for my product launch that moves with the scroll"');
+        say(dimmed('    "connect-ai-slides-web 로 우리 가게 할인 카드뉴스 만들어 줘"'));
         say(dimmed('    "connect-ai-slides-web 로 <주제> 발표자료 PPT 만들어 줘"'));
+        say(dimmed('    every recipe: ' + RUN + ' recipes'));
       }
     }
     return;

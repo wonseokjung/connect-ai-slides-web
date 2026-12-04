@@ -1,0 +1,20 @@
+{
+  "id": "card/quote",
+  "lane": "social-card",
+  "order": 2,
+  "title": "Quote card (kinetic type)",
+  "titleKo": "한 줄 명언 카드 (키네틱 타이포)",
+  "what": "A 4:5 card (1080x1350) for Threads and Instagram with one line in big type that moves. Pick one of 4 named text animations with style: split (letters rise out of their line), mask (lines wipe up), type (a typewriter with a gold caret) or blur (words sharpen into focus). Then one word turns gold with a fine line under it, the author and role come in, and a small brand mark with your handle. Saved as an mp4 and as one png named after the style.",
+  "whatKo": "스레드와 인스타용 4:5 카드예요(1080x1350). 한 줄을 큰 글씨로 움직여요. style로 이름 붙은 텍스트 애니메이션 4가지 중 하나를 골라요. split(글자가 한 자씩 솟아요), mask(줄이 아래에서 밀려 올라와요), type(금색 커서가 있는 타자기), blur(흐린 단어가 또렷해져요). 마지막에 한 단어가 금색으로 바뀌며 밑줄이 그어지고, 말한 사람과 소개, 작은 브랜드 표시와 계정이 들어와요. mp4와 스타일 이름이 붙은 png 한 장으로 저장돼요.",
+  "size": [1080, 1350],
+  "outputs": ["mp4", "png"],
+  "say": "Make a Threads quote card with this line, letters rising one by one, and make the word brand gold.",
+  "sayKo": "이 한 줄로 스레드 명언 카드 만들어 줘. 글자가 한 자씩 솟아오르게, 브랜드라는 단어는 금색으로.",
+  "data": ["look", "style", "kicker", "issue", "quote", "highlight", "author", "role", "brand", "handle", "sample"],
+  "tags": ["quote card", "quote", "kinetic typography", "text animation", "typewriter", "split text", "split letters", "mask reveal", "blur reveal", "threads", "instagram", "4:5", "daily quote", "motivation", "one line", "personal brand", "social post"],
+  "credits": [
+    {"who": "@brandbuilder_bb (Threads)", "what": "10 named text animations to ask for (Typewriter, Split Letters, Blur Reveal and more)", "url": "https://www.threads.com/@brandbuilder_bb/post/DgeMGcbFTvS", "licence": "idea"},
+    {"who": "@stef__builds (Threads)", "what": "10 text animations Claude can code in one prompt", "url": "https://www.threads.com/@stef__builds/post/DgbPaGbkoP0", "licence": "idea"},
+    {"who": "@Voxyz_ai (X)", "what": "name the motions in your prompt: split text, typewriter, line animation", "url": "https://x.com/Voxyz_ai/status/2127145576324055501", "licence": "idea"}
+  ]
+}

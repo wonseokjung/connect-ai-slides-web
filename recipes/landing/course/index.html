@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online course</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  html, body { background: var(--bg); }
+  body { overflow-x: hidden; }
+  section, header, footer { position: relative; overflow-x: clip; }
+  .wrap { width: min(1180px, calc(100% - 96px)); margin: 0 auto; }
+  .k { font: 600 14px/1 var(--sans); letter-spacing: 0.4em; color: var(--gold); text-transform: uppercase; }
+  .h2 { margin: 22px 0 0; font: 600 clamp(36px, 4.2vw, 56px)/1.2 var(--sans); letter-spacing: -0.03em; color: var(--ink); }
+  .bar { position: fixed; left: 0; top: 0; height: 3px; width: 100%; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); z-index: 20; }
+
+  /* hero */
+  .hero { min-height: 100vh; display: flex; align-items: center; }
+  .hero .glow { position: absolute; inset: 0; background: radial-gradient(40% 55% at 78% 50%, rgba(214,137,42,0.10), transparent 70%); }
+  .look-dark .hero .glow { background: radial-gradient(40% 55% at 78% 50%, rgba(214,137,42,0.18), transparent 70%); }
+  .nav { position: absolute; top: 34px; left: 0; right: 0; }
+  .nav .wrap { display: flex; justify-content: space-between; align-items: center; }
+  .brand { font: 700 15px/1 var(--sans); letter-spacing: 0.3em; color: var(--ink); }
+  .navr { font: 500 15px/1 var(--sans); color: var(--dim); }
+  .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; align-items: center; gap: 40px; padding: 130px 0 90px; }
+  .title { margin: 28px 0 0; font: 600 clamp(48px, 6vw, 92px)/1.12 var(--sans); letter-spacing: -0.04em; color: var(--ink); }
+  .title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.06em; }
+  .title .w > span { display: inline-block; }
+  .gline { width: 168px; height: 3px; margin-top: 38px; background: var(--gold); transform-origin: 0 50%; }
+  .line { margin: 30px 0 0; font: 400 24px/1.55 var(--sans); color: var(--ivory); max-width: 600px; }
+  .who { display: flex; align-items: center; gap: 16px; margin-top: 40px; }
+  .mono { width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid var(--gold); display: grid; place-items: center; font: 600 22px/1 var(--sans); color: var(--gold); }
+  .who b { display: block; font: 700 21px/1.2 var(--sans); color: var(--ink); }
+  .who span { display: block; margin-top: 4px; font: 400 17px/1.2 var(--sans); color: var(--dim); }
+  .heroart { position: relative; height: min(56vh, 460px); }
+  .heroart svg { position: absolute; left: 50%; top: 50%; height: 100%; transform: translate(-50%, -50%); overflow: visible; }
+  .heroart .ring { fill: none; stroke: var(--gold); stroke-width: 1.5; }
+  .heroart .ring2 { fill: none; stroke: var(--line); stroke-width: 1; }
+  .heroart .tick { fill: var(--gold); }
+  .heroart .tickl { stroke: var(--gold); stroke-width: 1.5; }
+
+  /* curriculum: the spine draws as you scroll, each lesson lights up */
+  .cur { padding: 140px 0 120px; }
+  .cur-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 60px; align-items: start; }
+  .cur-head { position: sticky; top: 120px; }
+  .cur-head p { margin: 22px 0 0; font: 400 20px/1.6 var(--sans); color: var(--dim); }
+  .list { position: relative; padding-left: 74px; }
+  .spine { position: absolute; left: 22px; top: 12px; bottom: 30px; width: 2px; background: var(--faint); }
+  .spine i { position: absolute; inset: 0; background: var(--gold); transform-origin: 50% 0; transform: scaleY(0); }
+  .lesson { position: relative; padding: 0 0 46px; }
+  .lesson .node { position: absolute; left: -61px; top: 6px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); }
+  .lesson .node i { position: absolute; inset: 3px; border-radius: 50%; background: var(--gold); transform: scale(0); }
+  .lesson .ix { font: 500 15px/1 var(--mono); letter-spacing: 0.18em; color: var(--gold); }
+  .lesson h3 { margin: 12px 0 0; font: 700 28px/1.3 var(--sans); letter-spacing: -0.02em; color: var(--ink); }
+  .lesson p { margin: 8px 0 0; font: 400 19px/1.5 var(--sans); color: var(--dim); }
+
+  /* outcomes: three cards that tilt in */
+  .out { padding: 120px 0 120px; background: var(--bg2); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; perspective: 1200px; }
+  .card { padding: 40px 36px 44px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg); transform-origin: 50% 100%; }
+  .look-white .card { box-shadow: 0 24px 60px -32px rgba(30, 20, 5, 0.28); }
+  .card svg { width: 64px; height: 64px; overflow: visible; }
+  .card svg * { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { margin: 30px 0 0; font: 700 26px/1.3 var(--sans); letter-spacing: -0.02em; color: var(--ink); }
+  .card p { margin: 10px 0 0; font: 400 19px/1.5 var(--sans); color: var(--dim); }
+
+  /* numbers */
+  .nums { padding: 110px 0 100px; }
+  .nums .row { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .n { padding: 40px 30px 0 0; }
+  .n + .n { padding-left: 34px; border-left: 1px solid var(--line); }
+  .n .v { font-family: var(--serif); font-size: clamp(64px, 7vw, 104px); line-height: 1; color: var(--ink); }
+  .n .v small { font-family: var(--sans); font-size: 0.26em; font-weight: 600; color: var(--gold); margin-left: 0.16em; }
+  .n .lb { margin-top: 16px; font: 400 19px/1.4 var(--sans); color: var(--dim); }
+
+  /* faq: plain and readable */
+  .faq { padding: 100px 0 110px; }
+  .faq-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 60px; }
+  .qa { padding: 30px 0; border-top: 1px solid var(--line); }
+  .qa:last-child { border-bottom: 1px solid var(--line); }
+  .qa h4 { margin: 0; font: 700 23px/1.4 var(--sans); color: var(--ink); display: flex; gap: 16px; }
+  .qa h4::before { content: ""; flex: none; width: 18px; height: 2px; margin-top: 0.7em; background: var(--gold); }
+  .qa p { margin: 10px 0 0 34px; font: 400 19px/1.6 var(--sans); color: var(--dim); }
+
+  /* cta */
+  .end { padding: 130px 0 140px; text-align: center; background: var(--bg2); min-height: 100vh; min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+  /* the last screen shows only the closing line, the button and the footer */
+  .end h2 { margin: 0; font: 700 clamp(40px, 5vw, 72px)/1.2 var(--sans); letter-spacing: -0.035em; color: var(--ink); }
+  .end .gl { width: 120px; height: 3px; margin: 36px auto 0; background: var(--gold); transform-origin: 50% 50%; }
+  .end .s { margin-top: 26px; font: 400 19px/1.5 var(--sans); color: var(--dim); }
+  .cta { position: relative; display: inline-block; overflow: hidden; margin-top: 40px; padding: 24px 60px; border-radius: 999px; background: var(--ink); color: var(--bg); font: 700 20px/1 var(--sans); letter-spacing: 0.02em; text-decoration: none; }
+  .cta .shine { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(242,180,90,0.5), transparent); }
+  .cta span { position: relative; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0 40px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; font: 400 16px/1.4 var(--sans); color: var(--dim); }
+  footer b { font-weight: 700; letter-spacing: 0.28em; color: var(--ink); font-size: 14px; }
+  .mp-sample { position: fixed; }
+
+  @media (max-width: 760px) {
+    .wrap { width: calc(100% - 48px); }
+    .nav { top: 24px; }
+    .brand { font-size: 12px; letter-spacing: 0.22em; }
+    .navr { font-size: 13px; }
+    .k { font-size: 12px; letter-spacing: 0.32em; }
+    .hero { min-height: 100svh; align-items: flex-start; }
+    .hero-grid { grid-template-columns: 1fr; gap: 0; padding: 104px 0 50px; }
+    .title { margin-top: 20px; font-size: 44px; }
+    .gline { width: 110px; margin-top: 28px; }
+    .line { margin-top: 22px; font-size: 19px; }
+    .who { margin-top: 28px; }
+    .mono { width: 46px; height: 46px; font-size: 19px; }
+    .who b { font-size: 18px; } .who span { font-size: 15px; }
+    .heroart { height: 210px; margin-top: 34px; }
+    .hero .glow, .look-dark .hero .glow { background: radial-gradient(60% 30% at 50% 74%, rgba(214,137,42,0.14), transparent 70%); }
+    .h2 { font-size: 32px; }
+    .cur { padding: 90px 0 70px; }
+    .cur-grid, .faq-grid { grid-template-columns: 1fr; gap: 40px; }
+    .cur-head { position: static; }
+    .cur-head p { font-size: 17px; }
+    .list { padding-left: 52px; }
+    .spine { left: 13px; }
+    .lesson { padding-bottom: 34px; }
+    .lesson .node { left: -48px; width: 18px; height: 18px; }
+    .lesson .ix { font-size: 13px; }
+    .lesson h3 { margin-top: 8px; font-size: 22px; }
+    .lesson p { font-size: 16px; }
+    .out { padding: 80px 0; }
+    .cards { grid-template-columns: 1fr; gap: 18px; margin-top: 36px; }
+    .card { padding: 28px 26px 30px; display: grid; grid-template-columns: 56px 1fr; column-gap: 18px; align-items: start; }
+    .card svg { width: 48px; height: 48px; grid-row: span 2; }
+    .card h3 { margin: 0; font-size: 21px; }
+    .card p { margin-top: 6px; font-size: 16px; }
+    .nums { padding: 70px 0; }
+    .nums .row { grid-template-columns: 1fr; }
+    .n, .n + .n { padding: 24px 0 22px; border-left: 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+    .n .v { font-size: 60px; }
+    .n .lb { margin: 0; font-size: 16px; text-align: right; }
+    .faq { padding: 70px 0 80px; }
+    .qa { padding: 22px 0; }
+    .qa h4 { font-size: 18px; gap: 12px; }
+    .qa h4::before { width: 14px; }
+    .qa p { margin-left: 26px; font-size: 16px; }
+    .end { padding: 90px 0 100px; }
+    .end h2 { font-size: 36px; }
+    .end .s { font-size: 16px; }
+    .cta { padding: 20px 44px; font-size: 18px; }
+    footer .wrap { flex-direction: column; gap: 10px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<header class="hero" id="hero">
+  <div class="glow" id="glow"></div>
+  <nav class="nav"><div class="wrap"><b class="brand" id="brand"></b><span class="navr" id="navr"></span></div></nav>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="k" id="kicker"></div>
+      <h1 class="title" id="title"></h1>
+      <div class="gline" id="gline"></div>
+      <p class="line" id="line"></p>
+      <div class="who" id="who"><div class="mono" id="mono"></div><div><b id="iname"></b><span id="irole"></span></div></div>
+    </div>
+    <div class="heroart"><svg id="art" viewBox="-260 -260 520 520"></svg></div>
+  </div>
+</header>
+
+<section class="cur" id="cur"><div class="wrap cur-grid">
+  <div class="cur-head"><div class="k" id="ck"></div><h2 class="h2" id="ct"></h2><p id="cs"></p></div>
+  <div class="list" id="list"><div class="spine"><i id="spine"></i></div></div>
+</div></section>
+
+<section class="out" id="out"><div class="wrap">
+  <div class="k" id="ok"></div><h2 class="h2" id="ot"></h2>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="nums" id="nums"><div class="wrap"><div class="row" id="numRow"></div></div></section>
+
+<section class="faq" id="faq"><div class="wrap faq-grid">
+  <div><div class="k" id="fk"></div><h2 class="h2" id="ft"></h2></div>
+  <div id="qas"></div>
+</div></section>
+
+<section class="end" id="end"><div class="wrap">
+  <h2 id="et"></h2><div class="gl" id="egl"></div><div class="s" id="es"></div>
+  <a class="cta" id="cta"><i class="shine" id="shine"></i><span id="ctaT"></span></a>
+</div></section>
+<footer><div class="wrap"><b id="fbrand"></b><span id="foot"></span></div></footer>
+
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+  var D = window.DATA, MP = window.MotionPage, esc = MP.esc, $ = function (id) { return document.getElementById(id); };
+  gsap.registerPlugin(ScrollTrigger);
+  document.body.classList.add(D.look === 'dark' ? 'look-dark' : 'look-white');
+  var L = (D.lessons || []).slice(0, 10), O = (D.outcomes || []).slice(0, 3), N = (D.numbers || []).slice(0, 3);
+  var two = function (i) { return ('0' + (i + 1)).slice(-2); };
+
+  // words from DATA
+  $('brand').textContent = D.brand; $('fbrand').textContent = D.brand; $('navr').textContent = D.start; $('kicker').textContent = D.kicker;
+  $('title').innerHTML = String(D.title).split(' ').map(function (w) { return '<span class="w"><span>' + esc(w) + '</span></span>'; }).join(' ');
+  $('line').textContent = D.line; $('mono').textContent = Array.from(String(D.instructor))[0] || ''; $('iname').textContent = D.instructor; $('irole').textContent = D.instructorRole;
+  $('ck').textContent = D.curriculumKicker; $('ct').textContent = D.curriculumTitle; $('cs').textContent = D.start;
+  $('list').insertAdjacentHTML('beforeend', L.map(function (l, i) { return '<div class="lesson"><div class="node"><i></i></div><div class="ix num">LESSON ' + two(i) + '</div><h3>' + esc(l.title) + '</h3><p>' + esc(l.note) + '</p></div>'; }).join(''));
+  $('ok').textContent = D.outcomesKicker; $('ot').textContent = D.outcomesTitle;
+  // simple line drawings (drawn here, no icon set): a site, a chart, a chat, a cube, a phone
+  var ICON = {
+    site: '<rect x="4" y="10" width="56" height="44" rx="5"/><path d="M4 20 H60"/><path d="M10 15 h.1 M16 15 h.1 M22 15 h.1"/><path d="M14 32 H40 M14 40 H32"/><rect x="42" y="30" width="10" height="14" rx="2"/>',
+    chart: '<path d="M8 6 V56 H60"/><path d="M14 46 L26 34 L36 40 L54 18"/><circle cx="54" cy="18" r="3"/><path d="M46 18 H54 V26"/>',
+    chat: '<path d="M8 12 H56 a4 4 0 0 1 4 4 V40 a4 4 0 0 1 -4 4 H26 L14 54 V44 H8 a4 4 0 0 1 -4 -4 V16 a4 4 0 0 1 4 -4 Z"/><path d="M16 24 H48 M16 32 H38"/>',
+    cube: '<path d="M32 6 L56 18 V46 L32 58 L8 46 V18 Z"/><path d="M8 18 L32 30 L56 18 M32 30 V58"/>',
+    phone: '<rect x="18" y="4" width="28" height="56" rx="6"/><path d="M28 52 H36"/><path d="M24 16 H40 M24 24 H36"/>'
+  };
+  $('cards').innerHTML = O.map(function (o) { return '<div class="card"><svg viewBox="0 0 64 64">' + (ICON[o.icon] || ICON.site) + '</svg><h3>' + esc(o.title) + '</h3><p>' + esc(o.text) + '</p></div>'; }).join('');
+  $('numRow').innerHTML = N.map(function (n, i) { return '<div class="n"><div class="v num"><span id="nv' + i + '">0</span><small>' + esc(n.suffix || '') + '</small></div><div class="lb">' + esc(n.label) + '</div></div>'; }).join('');
+  $('fk').textContent = D.faqKicker; $('ft').textContent = D.faqTitle;
+  $('qas').innerHTML = (D.faq || []).map(function (f) { return '<div class="qa"><h4>' + esc(f.q) + '</h4><p>' + esc(f.a) + '</p></div>'; }).join('');
+  $('et').textContent = D.ctaTitle; $('es').textContent = D.start; $('ctaT').textContent = D.cta; $('cta').setAttribute('href', D.ctaHref || '#'); $('foot').textContent = D.footer;
+  if (D.sample) { var sm = document.createElement('div'); sm.className = 'mp-sample'; sm.textContent = 'SAMPLE'; $('hero').appendChild(sm); }
+
+  // hero art: a thin gold ring with one tick per lesson (the course as one round trip)
+  var art = '<circle class="ring2" r="236"/><circle class="ring" id="ring" r="200" transform="rotate(-90)"/><circle class="ring2" r="150"/>';
+  L.forEach(function (l, i) { var a = -Math.PI / 2 + i / L.length * Math.PI * 2, x = Math.cos(a), y = Math.sin(a);
+    art += '<line class="tickl" x1="' + (x * 188).toFixed(1) + '" y1="' + (y * 188).toFixed(1) + '" x2="' + (x * 212).toFixed(1) + '" y2="' + (y * 212).toFixed(1) + '"/><circle class="tick" cx="' + (x * 236).toFixed(1) + '" cy="' + (y * 236).toFixed(1) + '" r="4"/>'; });
+  art += '<circle class="tick" id="orb" r="7"/>';
+  $('art').innerHTML = art;
+
+  document.fonts.ready.then(build);
+
+  function build() {
+    // 1. the intro (about 2.3 s): the title rises word by word, a gold line draws under it, the ring draws around the lessons
+    var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+    var ring = $('ring'), C = 2 * Math.PI * 200; ring.style.strokeDasharray = C; ring.style.strokeDashoffset = C;
+    var orb = { a: 0 }, orbEl = $('orb');
+    var placeOrb = function () { var a = -Math.PI / 2 + orb.a * Math.PI * 2; orbEl.setAttribute('cx', (Math.cos(a) * 200).toFixed(2)); orbEl.setAttribute('cy', (Math.sin(a) * 200).toFixed(2)); };
+    placeOrb();
+    tl.from('.nav .wrap > *', { opacity: 0, y: -10, duration: 0.8, stagger: 0.1 }, 0.1)
+      .from('#kicker', { opacity: 0, letterSpacing: '0.8em', duration: 1.0 }, 0.15)
+      .from('#title .w > span', { yPercent: 105, duration: 1.0, stagger: 0.09, ease: 'expo.out' }, 0.3)
+      .from('#gline', { scaleX: 0, duration: 1.1, ease: 'expo.inOut' }, 0.85)
+      .from('#line', { opacity: 0, y: 18, duration: 0.8 }, 1.25)
+      .from('#who', { opacity: 0, y: 16, duration: 0.8 }, 1.5)
+      .from('#mono', { scale: 0.6, duration: 0.8, ease: 'expo.out' }, 1.5)
+      .to(ring, { strokeDashoffset: 0, duration: 2.0, ease: 'power2.inOut' }, 0.3)
+      .to(orb, { a: 1, duration: 2.0, ease: 'power2.inOut', onUpdate: placeOrb }, 0.3)
+      .from('#art .tickl, #art circle.tick:not(#orb)', { opacity: 0, scale: 0, transformOrigin: '50% 50%', duration: 0.5, stagger: 0.08 }, 0.5)
+      .from('#art .ring2', { opacity: 0, duration: 1.2 }, 0.2);
+
+    // 2. scroll: a reading line, then the curriculum spine draws and each lesson lights up when the spine reaches it
+    gsap.to('#bar', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+    gsap.to('#spine', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#list', start: 'top 62%', end: 'bottom 62%', scrub: true } });
+    document.querySelectorAll('.lesson').forEach(function (el) {
+      var t = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 80%', end: 'top 60%', scrub: true } });
+      t.fromTo(el.querySelectorAll('.ix, h3, p'), { opacity: 0.12, x: 24 }, { opacity: 1, x: 0, stagger: 0.12, ease: 'power2.out' }, 0)
+       .fromTo(el.querySelector('.node i'), { scale: 0 }, { scale: 1, ease: 'back.out(2)' }, 0.1)
+       .fromTo(el.querySelector('.node'), { borderColor: 'rgba(0,0,0,0)' }, { borderColor: getComputedStyle(document.body).getPropertyValue('--gold'), ease: 'none' }, 0.1);
+    });
+    gsap.fromTo('.cur-head > *', { opacity: 0, y: 30 }, { opacity: 1, y: 0, stagger: 0.15, scrollTrigger: { trigger: '#cur', start: 'top 85%', end: 'top 45%', scrub: true } });
+
+    // 3. outcome cards tilt in, their drawings draw
+    gsap.fromTo('#out .k, #ot', { opacity: 0, y: 24 }, { opacity: 1, y: 0, stagger: 0.1, scrollTrigger: { trigger: '#out', start: 'top 85%', end: 'top 55%', scrub: true } });
+    document.querySelectorAll('.card').forEach(function (c, i) {
+      var t = gsap.timeline({ scrollTrigger: { trigger: c, start: 'top 98%', end: 'top 58%', scrub: true } });
+      t.fromTo(c, { opacity: 0, y: 70, rotationX: 22, rotationY: (i - 1) * -12, transformPerspective: 1100 }, { opacity: 1, y: 0, rotationX: 0, rotationY: 0, ease: 'power3.out', duration: 1 }, i * 0.12);
+      c.querySelectorAll('svg *').forEach(function (p) { var len = p.getTotalLength ? p.getTotalLength() : 100; t.fromTo(p, { strokeDasharray: len + 1, strokeDashoffset: len + 1 }, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, 0.25 + i * 0.12); });
+    });
+
+    // 4. numbers count up
+    N.forEach(function (n, i) {
+      var o = { v: 0 }, el = $('nv' + i), d = (String(n.number).split('.')[1] || '').length;
+      gsap.to(o, { v: n.number, ease: 'power2.out', onUpdate: function () { el.textContent = MP.fmt(o.v, d); }, scrollTrigger: { trigger: '#nums', start: 'top 85%', end: 'top 35%', scrub: true } });
+    });
+
+    // 5. FAQ stays plain (only a quiet line draws), the end line and button arrive
+    gsap.fromTo('.qa', { borderTopColor: 'rgba(214,137,42,0.9)' }, { borderTopColor: getComputedStyle(document.body).getPropertyValue('--line'), stagger: 0.2, ease: 'none', scrollTrigger: { trigger: '#qas', start: 'top 80%', end: 'bottom 60%', scrub: true } });
+    var et = gsap.timeline({ scrollTrigger: { trigger: '#end', start: 'top 85%', end: 'bottom bottom', scrub: true } });
+    et.fromTo('#et', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3 }, 0)
+      .fromTo('#egl', { scaleX: 0 }, { scaleX: 1, duration: 0.3 }, 0.2)
+      .fromTo('#es', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.3)
+      .fromTo('#cta', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2 }, 0.38)
+      .fromTo('#shine', { xPercent: -120 }, { xPercent: 300, duration: 0.35, ease: 'power2.inOut' }, 0.62);
+
+    var end = tl.duration();
+    MP.ready({ timeline: tl, hold: 1.2, scroll: { from: end + 0.2, to: end + 13.2 }, stills: [{ t: end, name: 'hero' }, { t: 99, name: 'end' }] });
+  }
+</script>
+</body>
+</html>

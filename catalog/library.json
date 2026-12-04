@@ -1,0 +1,3535 @@
+[
+ {
+  "id": "x01",
+  "source": "x",
+  "lane": "deck",
+  "author": "@fluxxrider",
+  "url": "https://x.com/fluxxrider/status/2125622238481371372",
+  "date": "2026-11-25",
+  "numbers": "1569 replies, 5696 reposts, 41597 likes, 60366 bookmarks, 12785219 views",
+  "recorded": "2026-12-04",
+  "likes": 41597,
+  "views": 12785219,
+  "title": "'The Last Boring Slide'",
+  "what": "'The Last Boring Slide': a Claude artifact talk on the intelligence explosion that starts as a dull default slide and then edits itself (keys, auto-play, full screen).",
+  "whatKo": "지루한 기본 슬라이드로 시작했다가 스스로 편집되며 변하는 클로드 아티팩트 발표 자료예요.",
+  "prompt": "make a presentation on the future of AI and basically the intelligence explosion. You can go full no anchor bias, like things are going to get crazy because they are. I want this presentation to be the most elaborately, insanely amazing presentation you've ever seen, with all sorts of graphics, transitions, whatever you want. I believe you can make it amazing because you have taste and you have the ability. Good luck, Claude.",
+  "promptWhere": "author self-reply https://x.com/fluxxrider/status/2125701190872915996 (Opus 5.6 xhigh, no other direction)",
+  "code": [
+   "https://claude.ai/artifact/Cy2d8Vn63CnzCtonA1LSah"
+  ],
+  "repos": [],
+  "verdict": "prompt",
+  "note": "Biggest post of the window (12.8M views). Artifact code has no licence: rebuild our own.",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "x02",
+  "source": "x",
+  "lane": "dashboard-data",
+  "author": "@karpathy",
+  "url": "https://x.com/karpathy/status/2125779541952246039",
+  "date": "2026-11-26",
+  "numbers": "1789 replies, 3548 reposts, 29573 likes, 16705 bookmarks, 3348574 views",
+  "recorded": "2026-12-04",
+  "likes": 29573,
+  "views": 3348574,
+  "title": "usaciv",
+  "what": "usaciv: the United States as a Civilization-style strategy map built from 31 public datasets, with 19 lenses, city view, advisors and a linked table + scatter explorer.",
+  "whatKo": "미국 공공 데이터 31종으로 만든 문명 게임 스타일 지도 대시보드예요. 렌즈, 도시 보기, 표와 산점도가 연결돼요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://karpathy.ai/usaciv/ (source zip linked from '?', licence not stated)"
+  ],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Opus 5.5, Claude Code desktop, ~7 h, 45K lines. Not downloaded.",
+  "recipe": "data/channel-dashboard"
+ },
+ {
+  "id": "x03",
+  "source": "x",
+  "lane": "landing",
+  "author": "@GaoShanZkk",
+  "url": "https://x.com/GaoShanZkk/status/2128040860269076676",
+  "date": "2026-12-02",
+  "numbers": "148 replies, 998 reposts, 9314 likes, 14823 bookmarks, 797186 views",
+  "recorded": "2026-12-04",
+  "likes": 9314,
+  "views": 797186,
+  "title": "Roundup of 10 design skills (anti-slop, UI/UX, taste, 3D scroll world...",
+  "what": "Roundup of 10 design skills (anti-slop, UI/UX, taste, 3D scroll world, slides, diagrams) to stop AI-built websites looking generic.",
+  "whatKo": "AI가 만든 웹사이트 티를 없애는 디자인 스킬 10개 모음이에요. 3D 스크롤, 슬라이드, 다이어그램까지 있어요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/Nutlope/hallmark",
+   "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "https://github.com/Leonxlnx/taste-skill",
+   "https://github.com/oso95/scroll-world",
+   "https://github.com/jakubkrehel/skills",
+   "https://github.com/zarazhangrui/frontend-slides",
+   "https://github.com/cathrynlavery/diagram-design",
+   "https://github.com/tt-a1i/archify",
+   "https://github.com/JCodesMore/ai-website-cloner-template",
+   "https://github.com/google-labs-code/stitch-skills"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/Nutlope/hallmark",
+    "licence": "Apache-2.0",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/Leonxlnx/taste-skill",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/oso95/scroll-world",
+    "licence": "Apache-2.0",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/jakubkrehel/skills",
+    "licence": "Apache-2.0",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/zarazhangrui/frontend-slides",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/cathrynlavery/diagram-design",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/tt-a1i/archify",
+    "licence": "Apache-2.0",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/JCodesMore/ai-website-cloner-template",
+    "licence": "Apache-2.0",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/google-labs-code/stitch-skills",
+    "licence": "Apache-2.0",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "All permissive. Do NOT use the website-cloner on other people's sites in class.",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x04",
+  "source": "x",
+  "lane": "deck",
+  "author": "@RitOnchain",
+  "url": "https://x.com/RitOnchain/status/2126360158188306656",
+  "date": "2026-11-27",
+  "numbers": "129 replies, 171 reposts, 3593 likes, 3867 bookmarks, 1320558 views",
+  "recorded": "2026-12-04",
+  "likes": 3593,
+  "views": 1320558,
+  "title": "Animated Claude artifact deck explaining how hedge funds work, from a...",
+  "what": "Animated Claude artifact deck explaining how hedge funds work, from a one-line prompt.",
+  "whatKo": "헤지펀드가 돌아가는 원리를 한 줄 프롬프트로 만든 애니메이션 발표 자료예요.",
+  "prompt": "create ppt showcasing how hedge funds work !",
+  "promptWhere": "author self-reply under the post",
+  "code": [
+   "https://claude.ai/artifact/GnH79QnZtpj469FGbFGbt7"
+  ],
+  "repos": [],
+  "verdict": "prompt",
+  "note": "",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "x06",
+  "source": "threads",
+  "lane": "ui-micro",
+  "author": "@mengto",
+  "url": "https://www.threads.com/@mengto/post/DgAp5VbOucf",
+  "date": "2026-11-21",
+  "numbers": "2900 likes, 17 replies, 446 reposts, 790 shares",
+  "recorded": "2026-12-04",
+  "likes": 2900,
+  "views": 0,
+  "title": "Meng To's list of motion skills for animating UI (Prompt Motion...",
+  "what": "Meng To's list of motion skills for animating UI (Prompt Motion, HyperFrames, Emil Kowalski skills, DesignBookmark Motion, Remotion, Motion, Motion Canvas).",
+  "whatKo": "UI 애니메이션에 쓰는 모션 스킬 목록이에요. 웹 UI 전환과 스프링 동작에 강해요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/heygen-com/hyperframes",
+   "https://github.com/motiondivision/motion",
+   "https://github.com/motion-canvas/motion-canvas",
+   "https://github.com/remotion-dev/skills"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/heygen-com/hyperframes",
+    "licence": "Apache-2.0",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/motiondivision/motion",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/motion-canvas/motion-canvas",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/remotion-dev/skills",
+    "licence": "none on GitHub",
+    "reuse": false
+   }
+  ],
+  "verdict": "mixed",
+  "note": "",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "x61",
+  "source": "threads",
+  "lane": "docs",
+  "author": "@iwatpt",
+  "url": "https://www.threads.com/@iwatpt/post/DgWqMSkGKEr",
+  "date": "2026-11-30",
+  "numbers": "2300 likes, 203 replies, 395 reposts, 336 shares",
+  "recorded": "2026-12-04",
+  "likes": 2300,
+  "views": 0,
+  "title": "Teacher generates school official documents with Claude from topic...",
+  "what": "Teacher generates school official documents with Claude from topic, length and must-have content.",
+  "whatKo": "선생님이 주제와 분량만 넣고 공문서를 클로드로 뽑는 사례예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Static documents, little motion; only for the docs lane.",
+  "recipe": "docs/flow-diagram"
+ },
+ {
+  "id": "x08",
+  "source": "x",
+  "lane": "landing",
+  "author": "@viktoroddy",
+  "url": "https://x.com/viktoroddy/status/2124906320424014310",
+  "date": "2026-11-23",
+  "numbers": "24 replies, 228 reposts, 1864 likes, 2262 bookmarks, 77554 views",
+  "recorded": "2026-12-04",
+  "likes": 1864,
+  "views": 77554,
+  "title": "MotionSites",
+  "what": "MotionSites: 900+ prompts for 3D and scroll websites, 700+ animated hero backgrounds, and an MCP for Claude Code.",
+  "whatKo": "3D·스크롤 웹사이트 프롬프트 900개와 움직이는 배경 700개, 클로드 코드용 MCP를 소개해요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Commercial prompt library; no repo.",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x13",
+  "source": "x",
+  "lane": "landing",
+  "author": "@tobiadonadon_",
+  "url": "https://x.com/tobiadonadon_/status/2124272712910594151",
+  "date": "2026-11-21",
+  "numbers": "689 replies, 124 reposts, 1545 likes, 2875 bookmarks, 105998 views",
+  "recorded": "2026-12-04",
+  "likes": 1545,
+  "views": 105998,
+  "title": "Claims 2x SaaS conversions by giving Claude competitor research + a...",
+  "what": "Claims 2x SaaS conversions by giving Claude competitor research + a design-library MCP (223 hand-made designs).",
+  "whatKo": "경쟁사 조사와 디자인 라이브러리 MCP를 클로드에 줘서 전환율을 두 배로 올렸다는 글이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Library is DM-gated (comment to get).",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x09",
+  "source": "x",
+  "lane": "landing",
+  "author": "@viktoroddy",
+  "url": "https://x.com/viktoroddy/status/2127185310090219567",
+  "date": "2026-11-29",
+  "numbers": "29 replies, 139 reposts, 1535 likes, 2472 bookmarks, 77937 views",
+  "recorded": "2026-12-04",
+  "likes": 1535,
+  "views": 77937,
+  "title": "Five design sites for AI web building (MotionSites, MotionSites Studio...",
+  "what": "Five design sites for AI web building (MotionSites, MotionSites Studio, Godly, Land-book, Fontinlogo).",
+  "whatKo": "AI로 웹을 만들 때 볼 디자인 사이트 다섯 곳을 정리했어요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x05",
+  "source": "x",
+  "lane": "deck",
+  "author": "@jayypatel18",
+  "url": "https://x.com/jayypatel18/status/2127040634234286194",
+  "date": "2026-11-29",
+  "numbers": "62 replies, 135 reposts, 1257 likes, 2409 bookmarks, 410910 views",
+  "recorded": "2026-12-04",
+  "likes": 1257,
+  "views": 410910,
+  "title": "'The Longest Second'",
+  "what": "'The Longest Second': 14-scene interactive three.js presentation of one AI answer in 0.8 s, one HTML file, generated textures, shaders and WebAudio score.",
+  "whatKo": "AI 답 한 번이 나오는 0.8초를 14장면 3D 인터랙티브 발표로 만든 한 파일 HTML이에요.",
+  "prompt": "Build an interactive 3D film as a single HTML artifact. Title: \"The Longest Second\". One AI answer, slowed down. The whole film happens between pressing send and the first word appearing. The most beautiful interactive presentation anyone has seen this year.\n\nA clock in the top left is the spine. It reads 0.000 s and counts up, stopping at 0.8 s. Under it, a tiny location label (YOUR ROOM, THE AIR, THE SEA FLOOR, THE BUILDING, INSIDE THE CHIP).\n\n1. 3:07 AM. A dark bedroom, only a phone glowing. Someone types \"can't sleep. how do i tell my dad i quit my job?\" and taps send. The reply starts... and the entire film freezes. \"Stop. Let's slow this down.\"\n2. The tap becomes a radio wave that expands out of the phone, through the window, into the night. \"Your question leaves as a radio wave.\"\n3. A pulse of light racing through a glass thread on the dark ocean floor, then a dark globe laced with cables. \"About 200,000 km every second.\"\n4. A data center at night that glows like a city. Fly down an endless aisle of racks. \"It arrives in a building that hums like a city.\"\n5. The question shatters into tokens, each unfolds into a tall column of glowing numbers. \"First, your words become numbers.\"\n6. A galaxy of words where distance is meaning: \"dad\" near \"father\", \"quit\" near \"resign\". Drag to fly through it. \"In here, meaning is a place.\"\n7. Threads of light between the words. Tap a word to see what it attends to. \"Every word looks at every other word.\"\n8. The question falls through a hundred glass floors, a cathedral of layers. \"One big open model has 126 layers and 405 billion settings.\"\n9. A landscape of glowing bars, one per candidate next word, with odds. A temperature slider: push it up and absurd words win. One faint bar far in the tail says \"sand\" at 0.01%. \"It weighs its whole vocabulary and picks one word.\"\n10. The chosen word streams back through the building, the sea floor, the air, onto the phone. The clock stops at 0.8 s. \"That was one word.\" Small: \"Strictly, one token. Close enough.\"\n11. \"The answer is 212 words.\" Inside the chip the loop fires again and again, faster, hundreds of times, a storm of light, while the answer pours onto the phone. The music swells. This is the frame people screenshot.\n12. Pull back to night Earth, thousands of arcs of light at once. \"Right now it's doing this for about 29,000 people every second.\"\n13. 3:08 AM. A kind answer on the phone. The person exhales and puts it down.\n14. Black. \"It's still sand.\" Beat. \"But it stayed up with you.\" Then a hidden surprise for anyone who waits (do not announce it).\n\nCraft: real 3D in every scene (three.js) with bloom, film grain, vignette and custom shaders. One continuous camera, never a hard cut. A serif display line revealed word by word, a clean sans small line, mono for the clock. A generative WebAudio score that follows the story: bedroom hum, the freeze cuts it, deep ocean drone, data center hum, a rising build into the storm, a soft chord at 3:08, silence on black. Sound on by default. A loading screen people trust. Phones first: most people open it from X in portrait, so touch for everything and adaptive quality so it stays smooth. Every scene beautiful enough to screenshot.",
+  "promptWhere": "author self-reply https://x.com/jayypatel18/status/2127042943806841199 (Fable 5.2 in Claude Code, 5 agents, ~1 h 15 min)",
+  "code": [
+   "https://claude.ai/artifact/Nt5GbWMBecG8HA28Xw5qTD"
+  ],
+  "repos": [],
+  "verdict": "prompt",
+  "note": "",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "x22",
+  "source": "threads",
+  "lane": "landing",
+  "author": "@kevin.le128",
+  "url": "https://www.threads.com/@kevin.le128/post/DgSNKbsgzny",
+  "date": "2026-11-28",
+  "numbers": "1200 likes, 16 replies, 95 reposts, 397 shares",
+  "recorded": "2026-12-04",
+  "likes": 1200,
+  "views": 0,
+  "title": "'The paper rails'",
+  "what": "'The paper rails': papercraft pop-up three.js scene (Opus 5.5) using the papercraft skill.",
+  "whatKo": "종이 공예 팝업북 느낌의 three.js 장면이에요. papercraft 스킬로 만들었어요.",
+  "prompt": "npx skills add xikhar/papercraft",
+  "promptWhere": "author first reply (install line, not a design prompt)",
+  "code": [
+   "https://github.com/xikhar/papercraft"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/xikhar/papercraft",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x16",
+  "source": "x",
+  "lane": "landing",
+  "author": "@datetch",
+  "url": "https://x.com/datetch/status/2125703577218007425",
+  "date": "2026-11-25",
+  "numbers": "35 replies, 90 reposts, 1177 likes, 1584 bookmarks, 89979 views",
+  "recorded": "2026-12-04",
+  "likes": 1177,
+  "views": 89979,
+  "title": "One sentence to append so Claude Code/Codex self-reviews a site against...",
+  "what": "One sentence to append so Claude Code/Codex self-reviews a site against Awwwards/Webby/FWA quality.",
+  "whatKo": "웹사이트를 만들 때 끝에 붙이면 수상작 수준으로 스스로 검수하게 하는 한 문장이에요.",
+  "prompt": "Use award-winning quality at awwwards, the Webby Awards, and FWA as your benchmark. Check the screen yourself, fix anything that falls short of that benchmark, and check again. Keep repeating this improvement process until you meet the benchmark. Spacing, text readability, and the layout on mobile-width screens are also part of the review.",
+  "promptWhere": "in the post",
+  "code": [],
+  "repos": [],
+  "verdict": "prompt",
+  "note": "",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x15",
+  "source": "x",
+  "lane": "ui-micro",
+  "author": "@Jakubantalik",
+  "url": "https://x.com/Jakubantalik/status/2127062528018485509",
+  "date": "2026-11-29",
+  "numbers": "69 replies, 69 reposts, 1145 likes, 1822 bookmarks, 95938 views",
+  "recorded": "2026-12-04",
+  "likes": 1145,
+  "views": 95938,
+  "title": "Transitions.dev",
+  "what": "Transitions.dev: 48+ UI transitions packaged as a skill/library for Claude Code, Codex, Cursor.",
+  "whatKo": "UI 전환 효과 48개 이상을 코딩 에이전트용 스킬로 묶은 사이트예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "No GitHub licence found.",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "x17",
+  "source": "x",
+  "lane": "signage-kiosk",
+  "author": "@fusehacks",
+  "url": "https://x.com/fusehacks/status/2126723232782827772",
+  "date": "2026-11-28",
+  "numbers": "29 replies, 61 reposts, 1005 likes, 1038 bookmarks, 76158 views",
+  "recorded": "2026-12-04",
+  "likes": 1005,
+  "views": 76158,
+  "title": "Raspberry Pi square wall panel",
+  "what": "Raspberry Pi square wall panel: clock UI, weather, idle particle animation, Home Assistant control.",
+  "whatKo": "라즈베리파이 정사각 벽 패널이에요. 시계, 날씨, 대기 중 파티클 애니메이션이 떠요.",
+  "prompt": "\"build a fullscreen touch dashboard for a square screen with a clock, weather and an idle particle animation\"",
+  "promptWhere": "in the post (step 4)",
+  "code": [],
+  "repos": [],
+  "verdict": "prompt",
+  "note": "",
+  "recipe": "signage/menu-board"
+ },
+ {
+  "id": "x10",
+  "source": "x",
+  "lane": "landing",
+  "author": "@viktoroddy",
+  "url": "https://x.com/viktoroddy/status/2125553641956462678",
+  "date": "2026-11-25",
+  "numbers": "46 replies, 103 reposts, 906 likes, 1303 bookmarks, 66941 views",
+  "recorded": "2026-12-04",
+  "likes": 906,
+  "views": 66941,
+  "title": "Demo reel of real working animated websites built by Claude through the...",
+  "what": "Demo reel of real working animated websites built by Claude through the MotionSites MCP.",
+  "whatKo": "MotionSites MCP로 클로드가 실제 동작하는 모션 웹사이트를 만드는 모습이에요.",
+  "prompt": "1) Connect the MotionSites MCP to Claude 2) Tell Claude which design you want, or just describe the vibe 3) Claude pulls the full prompt and builds it right in your project",
+  "promptWhere": "author self-reply (workflow, not a design prompt)",
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x19",
+  "source": "x",
+  "lane": "landing",
+  "author": "@amananimates",
+  "url": "https://x.com/amananimates/status/2127377529132716525",
+  "date": "2026-11-30",
+  "numbers": "23 replies, 98 reposts, 878 likes, 1392 bookmarks, 88771 views",
+  "recorded": "2026-12-04",
+  "likes": 878,
+  "views": 88771,
+  "title": "'This whole page is code'",
+  "what": "'This whole page is code': scroll-driven cinematic landing page, with the skill open-sourced.",
+  "whatKo": "전부 코드로 만든 스크롤 시네마틱 랜딩페이지예요. 만든 스킬을 공개했어요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/scrolltide/ai-studio-skill"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/scrolltide/ai-studio-skill",
+    "licence": "MIT (skill) + proprietary library builds/assets",
+    "reuse": false
+   }
+  ],
+  "verdict": "idea",
+  "note": "Skill MIT, but its library builds/assets are all-rights-reserved (no redistribution).",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x24",
+  "source": "x",
+  "lane": "deck",
+  "author": "@twi1526304",
+  "url": "https://x.com/twi1526304/status/2127085076328722569",
+  "date": "2026-11-29",
+  "numbers": "4 replies, 337 reposts, 808 likes, 2988 bookmarks, 99473 views",
+  "recorded": "2026-12-04",
+  "likes": 808,
+  "views": 99473,
+  "title": "Korean roundup of PPT repos",
+  "what": "Korean roundup of PPT repos: planning (pyramid principle, academic, board decks) and design (high-quality-slides, frontend-slides, guizang magazine style, anti-slop).",
+  "whatKo": "PPT를 AI로 만드는 레포를 기획 계열과 디자인 계열로 정리한 글이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/andyqiu847-ai/high-quality-slides",
+   "https://github.com/tyroneross/pyramid-principle",
+   "https://github.com/zengguohao1996-alt/academic-pptx-skill",
+   "https://github.com/andreworia/claude-powerpoint-skills",
+   "https://github.com/zarazhangrui/frontend-slides",
+   "https://github.com/op7418/guizang-ppt-skill"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/andyqiu847-ai/high-quality-slides",
+    "licence": "AGPL-3.0",
+    "reuse": false
+   },
+   {
+    "repo": "https://github.com/tyroneross/pyramid-principle",
+    "licence": "AGPL-3.0",
+    "reuse": false
+   },
+   {
+    "repo": "https://github.com/zengguohao1996-alt/academic-pptx-skill",
+    "licence": "AGPL-3.0",
+    "reuse": false
+   },
+   {
+    "repo": "https://github.com/andreworia/claude-powerpoint-skills",
+    "licence": "AGPL-3.0",
+    "reuse": false
+   },
+   {
+    "repo": "https://github.com/zarazhangrui/frontend-slides",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/op7418/guizang-ppt-skill",
+    "licence": "AGPL-3.0",
+    "reuse": false
+   }
+  ],
+  "verdict": "mixed",
+  "note": "guizang-ppt-skill is AGPL-3.0: idea-only.",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "x07",
+  "source": "x",
+  "lane": "ui-micro",
+  "author": "@MengTo",
+  "url": "https://x.com/MengTo/status/2124195058408980677",
+  "date": "2026-11-21",
+  "numbers": "46 replies, 81 reposts, 789 likes, 1396 bookmarks, 46583 views",
+  "recorded": "2026-12-04",
+  "likes": 789,
+  "views": 46583,
+  "title": "Same motion-for-UI list on X with GitHub links.",
+  "what": "Same motion-for-UI list on X with GitHub links.",
+  "whatKo": "같은 UI 모션 스킬 목록의 X 버전이에요. 깃허브 링크가 붙어 있어요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/heygen-com/hyperframes",
+   "https://github.com/motiondivision/motion",
+   "https://github.com/motion-canvas/motion-canvas",
+   "https://github.com/remotion-dev/skills",
+   "https://github.com/EL4CTEO/blender-skills"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/heygen-com/hyperframes",
+    "licence": "Apache-2.0",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/motiondivision/motion",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/motion-canvas/motion-canvas",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/remotion-dev/skills",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/EL4CTEO/blender-skills",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "mixed",
+  "note": "",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "x27",
+  "source": "threads",
+  "lane": "product-page",
+  "author": "@filatov.design",
+  "url": "https://www.threads.com/@filatov.design/post/DgfctGUAPmC",
+  "date": "2026-12-03",
+  "numbers": "681 likes, 15 replies, 32 reposts, 54 shares",
+  "recorded": "2026-12-04",
+  "likes": 681,
+  "views": 0,
+  "title": "Interactive skate-deck shop page",
+  "what": "Interactive skate-deck shop page: flick the three.js board and it does the trick; custom deck designs.",
+  "whatKo": "스케이트보드를 튕기면 기술을 하는 three.js 인터랙티브 판매 페이지예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Prompt + source on filatov.design (PRO / paid).",
+  "recipe": "product-page/detail"
+ },
+ {
+  "id": "x23",
+  "source": "x",
+  "lane": "landing",
+  "author": "@0xCodila",
+  "url": "https://x.com/0xCodila/status/2128583831670383051",
+  "date": "2026-12-03",
+  "numbers": "10 replies, 71 reposts, 623 likes, 1015 bookmarks, 37847 views",
+  "recorded": "2026-12-04",
+  "likes": 623,
+  "views": 37847,
+  "title": "Google's DESIGN.md spec + 10 Google design skills (frontend design...",
+  "what": "Google's DESIGN.md spec + 10 Google design skills (frontend design, extract/enhance prompt, modern web guidance with view transitions and scroll-driven animation).",
+  "whatKo": "구글 DESIGN.md 규격과 구글 디자인 스킬 10개 모음이에요. 스크롤 애니메이션 가이드도 있어요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/google-labs-code/design.md",
+   "https://github.com/google-gemini/demolab",
+   "https://github.com/google-labs-code/stitch-skills",
+   "https://github.com/GoogleChrome/modern-web-guidance"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/google-labs-code/design.md",
+    "licence": "Apache-2.0",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/google-gemini/demolab",
+    "licence": "Apache-2.0",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/google-labs-code/stitch-skills",
+    "licence": "Apache-2.0",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/GoogleChrome/modern-web-guidance",
+    "licence": "Apache-2.0",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x34",
+  "source": "threads",
+  "lane": "dashboard-data",
+  "author": "@adrien.ninet",
+  "url": "https://www.threads.com/@adrien.ninet/post/DgKR8loxd34",
+  "date": "2026-11-25",
+  "numbers": "619 likes, 38 replies, 36 reposts, 143 shares",
+  "recorded": "2026-12-04",
+  "likes": 619,
+  "views": 0,
+  "title": "'Unslopped a vibecoded dashboard in 15 seconds' with a free Claude...",
+  "what": "'Unslopped a vibecoded dashboard in 15 seconds' with a free Claude skill (landing, dashboard, marketing, app UIs).",
+  "whatKo": "바이브코딩 대시보드의 AI 티를 15초 만에 지우는 무료 스킬이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/Logiaweb/limora-unslop"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/Logiaweb/limora-unslop",
+    "licence": "NOASSERTION",
+    "reuse": false
+   }
+  ],
+  "verdict": "reuse",
+  "note": "Icons/banner drawn by Limora AI image gen (helper, label it).",
+  "recipe": "data/channel-dashboard"
+ },
+ {
+  "id": "x26",
+  "source": "threads",
+  "lane": "dashboard-data",
+  "author": "@yaksp00n",
+  "url": "https://www.threads.com/@yaksp00n/post/DgerydRAVXX",
+  "date": "2026-12-03",
+  "numbers": "605 likes, 93 replies, 59 reposts, 172 shares",
+  "recorded": "2026-12-04",
+  "likes": 605,
+  "views": 0,
+  "title": "Pharmacist had Claude pull POS exports and build a web page for stock...",
+  "what": "Pharmacist had Claude pull POS exports and build a web page for stock, expiry and margin.",
+  "whatKo": "약사가 포스 자료를 모아 재고·유효기간·마진 대시보드 페이지를 클로드로 만들었어요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Commenters remind to password-protect; good business story for 8강.",
+  "recipe": "data/channel-dashboard"
+ },
+ {
+  "id": "x31",
+  "source": "threads",
+  "lane": "ui-micro",
+  "author": "@sou.design",
+  "url": "https://www.threads.com/@sou.design/post/DgDqL1cjvfM",
+  "date": "2026-11-22",
+  "numbers": "508 likes, 16 replies, 34 reposts, 95 shares",
+  "recorded": "2026-12-04",
+  "likes": 508,
+  "views": 0,
+  "title": "Two playful components by Opus 5.5",
+  "what": "Two playful components by Opus 5.5: 'Dusk' dark-mode switch that sets the sun, 'Crumbs' cookie banner you can eat.",
+  "whatKo": "해가 지는 다크모드 스위치와 먹을 수 있는 쿠키 배너 컴포넌트예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Repo not shared.",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "x21",
+  "source": "x",
+  "lane": "landing",
+  "author": "@himanshubuildss",
+  "url": "https://x.com/himanshubuildss/status/2125126954785591700",
+  "date": "2026-11-24",
+  "numbers": "11 replies, 47 reposts, 493 likes, 560 bookmarks, 21587 views",
+  "recorded": "2026-12-04",
+  "likes": 493,
+  "views": 21587,
+  "title": "Scrolltide skill demo",
+  "what": "Scrolltide skill demo: a scroll-animated site Claude/Cursor can build once taught the patterns.",
+  "whatKo": "스크롤 애니메이션 사이트를 만드는 Scrolltide 스킬 시연이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/scrolltide/ai-studio-skill"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/scrolltide/ai-studio-skill",
+    "licence": "MIT (skill) + proprietary library builds/assets",
+    "reuse": false
+   }
+  ],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x14",
+  "source": "x",
+  "lane": "ui-micro",
+  "author": "@tobiadonadon_",
+  "url": "https://x.com/tobiadonadon_/status/2124633199443595342",
+  "date": "2026-11-22",
+  "numbers": "186 replies, 35 reposts, 419 likes, 763 bookmarks, 30172 views",
+  "recorded": "2026-12-04",
+  "likes": 419,
+  "views": 30172,
+  "title": "Skill that fixes app 'feel'",
+  "what": "Skill that fixes app 'feel': press states, sheets, page changes and drag, tested frame by frame in a browser.",
+  "whatKo": "앱의 손맛(누름, 시트, 페이지 전환, 드래그)을 고쳐 주는 스킬이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "DM-gated.",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "x28",
+  "source": "x",
+  "lane": "landing",
+  "author": "@dopamine_crypto",
+  "url": "https://x.com/dopamine_crypto/status/2125363842805088368",
+  "date": "2026-11-24",
+  "numbers": "5 replies, 88 reposts, 410 likes, 698 bookmarks, 28275 views",
+  "recorded": "2026-12-04",
+  "likes": 410,
+  "views": 28275,
+  "title": "Korean post on refactoring-ui-skill",
+  "what": "Korean post on refactoring-ui-skill: 151 design rules, a diagnose layer, tokens to Tailwind.",
+  "whatKo": "디자인 규칙 151개로 AI 웹페이지를 진단해 주는 refactoring-ui-skill 소개예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/edisonmbli/refactoring-ui-skill"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/edisonmbli/refactoring-ui-skill",
+    "licence": "MIT (unofficial derivative of the book Refactoring UI)",
+    "reuse": false
+   }
+  ],
+  "verdict": "idea",
+  "note": "MIT code but content is an unofficial derivative of a commercial book.",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x30",
+  "source": "threads",
+  "lane": "social-card",
+  "author": "@brandbuilder_bb",
+  "url": "https://www.threads.com/@brandbuilder_bb/post/DgeMGcbFTvS",
+  "date": "2026-12-03",
+  "numbers": "365 likes, 26 replies, 133 reposts, 285 shares",
+  "recorded": "2026-12-04",
+  "likes": 365,
+  "views": 0,
+  "title": "10 named text animations Claude can code (Typewriter, Split Letters...",
+  "what": "10 named text animations Claude can code (Typewriter, Split Letters, Gradient Sweep, Blur Reveal, Word Rotator, 3D Flip, Wave, Marker Highlight, Underline Draw, Number Counter).",
+  "whatKo": "클로드로 만드는 텍스트 애니메이션 10가지 이름을 정리했어요. 이름만 정확히 말하면 돼요.",
+  "prompt": "01 Typewriter / 02 Split Letters / 03 Gradient Sweep / 04 Blur Reveal / 05 Word Rotator / 06 3D Flip / 07 Wave / 08 Marker Highlight / 09 Underline Draw / 10 Number Counter",
+  "promptWhere": "in the post (effect names)",
+  "code": [],
+  "repos": [],
+  "verdict": "prompt",
+  "note": "",
+  "recipe": "card/shop-promo"
+ },
+ {
+  "id": "x38",
+  "source": "threads",
+  "lane": "deck",
+  "author": "@chemad_arbawi",
+  "url": "https://www.threads.com/@chemad_arbawi/post/DgeXvlEEYbk",
+  "date": "2026-12-03",
+  "numbers": "356 likes, 20 replies, 40 reposts, 41 shares",
+  "recorded": "2026-12-04",
+  "likes": 356,
+  "views": 0,
+  "title": "Styled slides made by Claude from a reference in under an hour.",
+  "what": "Styled slides made by Claude from a reference in under an hour.",
+  "whatKo": "레퍼런스를 주고 클로드가 한 시간 안에 만든 슬라이드예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "x20",
+  "source": "x",
+  "lane": "landing",
+  "author": "@amananimates",
+  "url": "https://x.com/amananimates/status/2124910398742905315",
+  "date": "2026-11-23",
+  "numbers": "18 replies, 28 reposts, 334 likes, 521 bookmarks, 22038 views",
+  "recorded": "2026-12-04",
+  "likes": 334,
+  "views": 22038,
+  "title": "Skill built from 600+ award-level website designs for cinematic...",
+  "what": "Skill built from 600+ award-level website designs for cinematic, animated sites.",
+  "whatKo": "수상작급 웹사이트 600개를 담은 디자인 스킬이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/scrolltide/ai-studio-skill"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/scrolltide/ai-studio-skill",
+    "licence": "MIT (skill) + proprietary library builds/assets",
+    "reuse": false
+   }
+  ],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x32",
+  "source": "threads",
+  "lane": "social-card",
+  "author": "@jane_nbrix",
+  "url": "https://www.threads.com/@jane_nbrix/post/DgLxnmTCf6X",
+  "date": "2026-11-26",
+  "numbers": "306 likes, 7 replies, 152 reposts, 182 shares",
+  "recorded": "2026-12-04",
+  "likes": 306,
+  "views": 0,
+  "title": "Card-news (Instagram carousel) automation steps in Claude Design",
+  "what": "Card-news (Instagram carousel) automation steps in Claude Design: topic, audience/channel, length/ratio, style refs, fonts.",
+  "whatKo": "클로드 디자인으로 카드뉴스를 자동으로 만드는 순서를 알려 줘요.",
+  "prompt": "1. 클로드 디자인 버전 들어가기 2. 아래 4가지 작성하기 - 주제 - 대상과 채널 - 분량과 비율 3. 디자인 스타일 요청하기 - 분위기나 톤앤매너 직접 입력 (신뢰감 있게, 캐주얼하게) - 더 확실한건 레퍼런스 찾아서 '이것과 유사하게 해줘' - 원하는 폰트 있다면 클로드에 파일 첨부 - 원하는 배경 이미지 있다면 역시 파일 첨부",
+  "promptWhere": "in the post (steps)",
+  "code": [],
+  "repos": [],
+  "verdict": "prompt",
+  "note": "",
+  "recipe": "card/shop-promo"
+ },
+ {
+  "id": "x29",
+  "source": "x",
+  "lane": "landing",
+  "author": "@mongarde_",
+  "url": "https://x.com/mongarde_/status/2126700982310506683",
+  "date": "2026-11-28",
+  "numbers": "27 replies, 18 reposts, 273 likes, 334 bookmarks, 15382 views",
+  "recorded": "2026-12-04",
+  "likes": 273,
+  "views": 15382,
+  "title": "pagecraft",
+  "what": "pagecraft: visual landing-page editor inside Claude Code/Codex, 248 sections, 42 effects and a motion engine, saved as plain HTML.",
+  "whatKo": "클로드 코드 안에서 마우스로 랜딩페이지를 고치는 무료 편집기예요. 모션 효과 42개가 들어 있어요.",
+  "prompt": "/pagecraft index.html",
+  "promptWhere": "in the post (command)",
+  "code": [
+   "https://github.com/matheusmongarde/pagecraft"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/matheusmongarde/pagecraft",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x11",
+  "source": "x",
+  "lane": "product-page",
+  "author": "@viktoroddy",
+  "url": "https://x.com/viktoroddy/status/2127929442224033916",
+  "date": "2026-12-02",
+  "numbers": "10 replies, 23 reposts, 259 likes, 282 bookmarks, 12624 views",
+  "recorded": "2026-12-04",
+  "likes": 259,
+  "views": 12624,
+  "title": "Street Drop",
+  "what": "Street Drop: a streetwear drop store page with a scroll-scrubbed hero film; swap [BRAND] and product photos.",
+  "whatKo": "스크롤에 맞춰 영상이 움직이는 스트리트웨어 판매 페이지 템플릿이에요. 브랜드와 사진만 바꾸면 돼요.",
+  "prompt": "\"Read https://github.com/Motionsites-AI/street-drop/blob/v1.0.0/PROMPT.md and follow it\"",
+  "promptWhere": "in the post",
+  "code": [
+   "https://github.com/Motionsites-AI/street-drop"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/Motionsites-AI/street-drop",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "Code MIT; demo photos and hero film are demo-only, use our own.",
+  "recipe": "product-page/detail"
+ },
+ {
+  "id": "x35",
+  "source": "threads",
+  "lane": "ui-micro",
+  "author": "@nono_ai_archive",
+  "url": "https://www.threads.com/@nono_ai_archive/post/DgXFnnTkdgL",
+  "date": "2026-11-30",
+  "numbers": "251 likes, 18 replies, 32 reposts, 42 shares",
+  "recorded": "2026-12-04",
+  "likes": 251,
+  "views": 0,
+  "title": "Opus 5.5 turned leftover design assets into a mobile UI with...",
+  "what": "Opus 5.5 turned leftover design assets into a mobile UI with interactions and a 'design process' layout video.",
+  "whatKo": "남는 디자인 소스로 클로드가 모바일 UI 인터랙션을 만들어 줬어요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "x57",
+  "source": "x",
+  "lane": "ui-micro",
+  "author": "@BenjaminUIX",
+  "url": "https://x.com/BenjaminUIX/status/2126306513270821165",
+  "date": "2026-11-27",
+  "numbers": "8 replies, 18 reposts, 236 likes, 275 bookmarks, 8743 views",
+  "recorded": "2026-12-04",
+  "likes": 236,
+  "views": 8743,
+  "title": "Anti-slop UI stack",
+  "what": "Anti-slop UI stack: micro-interactions + UI sounds, springy components, effects, marketing sections.",
+  "whatKo": "마이크로 인터랙션과 UI 소리, 스프링 컴포넌트 등 8개 사이트 목록이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "x33",
+  "source": "threads",
+  "lane": "landing",
+  "author": "@sapjil.mole",
+  "url": "https://www.threads.com/@sapjil.mole/post/DgeaNtpkVZn",
+  "date": "2026-12-03",
+  "numbers": "216 likes, 10 replies, 78 reposts, 145 shares",
+  "recorded": "2026-12-04",
+  "likes": 216,
+  "views": 0,
+  "title": "Oil UI skill",
+  "what": "Oil UI skill: shows 3 different design drafts side by side, screenshots and self-reviews, plus a motion-effect skill.",
+  "whatKo": "시안 3개를 나란히 띄우고 스스로 검수하는 Oil UI 스킬 소개예요. 모션 효과 스킬도 있어요.",
+  "prompt": "npx skills add oil-oil/oil-ui / npx skills add oil-oil/oil-ui --full-depth --skill oil-motion-effect",
+  "promptWhere": "author first reply (install lines)",
+  "code": [
+   "https://github.com/oil-oil/oil-ui"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/oil-oil/oil-ui",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x58",
+  "source": "x",
+  "lane": "ui-micro",
+  "author": "@SubhanHQ",
+  "url": "https://x.com/SubhanHQ/status/2127104533625176367",
+  "date": "2026-11-29",
+  "numbers": "3 replies, 4 reposts, 165 likes, 412 bookmarks, 23351 views",
+  "recorded": "2026-12-04",
+  "likes": 165,
+  "views": 23351,
+  "title": "Amicro.dev",
+  "what": "Amicro.dev: micro-UI library for Claude.",
+  "whatKo": "클로드용 마이크로 UI 라이브러리 Amicro.dev 소개예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "x12",
+  "source": "x",
+  "lane": "product-page",
+  "author": "@viktoroddy",
+  "url": "https://x.com/viktoroddy/status/2126649060807610606",
+  "date": "2026-11-28",
+  "numbers": "26 replies, 8 reposts, 149 likes, 154 bookmarks, 12103 views",
+  "recorded": "2026-12-04",
+  "likes": 149,
+  "views": 12103,
+  "title": "3D e-commerce store",
+  "what": "3D e-commerce store: spin the product, pull it apart on scroll, change material live (15-min build video).",
+  "whatKo": "제품을 돌리고 스크롤로 분해하고 재질을 바꾸는 3D 쇼핑몰 페이지예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "product-page/detail"
+ },
+ {
+  "id": "x62",
+  "source": "threads",
+  "lane": "social-card",
+  "author": "@stef__builds",
+  "url": "https://www.threads.com/@stef__builds/post/DgbPaGbkoP0",
+  "date": "2026-12-02",
+  "numbers": "133 likes, 48 replies, 19 reposts, 61 shares",
+  "recorded": "2026-12-04",
+  "likes": 133,
+  "views": 0,
+  "title": "10 text animations Claude can code in one prompt for landing pages...",
+  "what": "10 text animations Claude can code in one prompt for landing pages (prompts DM-gated).",
+  "whatKo": "랜딩페이지용 텍스트 애니메이션 10가지예요. 프롬프트는 DM으로만 줘요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "card/shop-promo"
+ },
+ {
+  "id": "x36",
+  "source": "x",
+  "lane": "landing",
+  "author": "@theozguratillay",
+  "url": "https://x.com/theozguratillay/status/2127311675111993388",
+  "date": "2026-11-30",
+  "numbers": "9 replies, 7 reposts, 117 likes, 176 bookmarks, 8401 views",
+  "recorded": "2026-12-04",
+  "likes": 117,
+  "views": 8401,
+  "title": "8 repos that give Codex/Claude design taste (Taste, Impeccable, UI UX...",
+  "what": "8 repos that give Codex/Claude design taste (Taste, Impeccable, UI UX Pro Max, Better Interface, Frontend Design, Magic MCP, Onlook, AI design skills).",
+  "whatKo": "AI 인터페이스가 다 똑같아 보이는 문제를 고치는 레포 8개예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/Leonxlnx/taste-skill",
+   "https://github.com/pbakaus/impeccable",
+   "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "https://github.com/jakubkrehel/skills",
+   "https://github.com/anthropics/skills",
+   "https://github.com/21st-dev/magic-mcp",
+   "https://github.com/onlook-dev/onlook",
+   "https://github.com/elayadesign/ai-design-skills"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/Leonxlnx/taste-skill",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/pbakaus/impeccable",
+    "licence": "Apache-2.0",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/jakubkrehel/skills",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/anthropics/skills",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/21st-dev/magic-mcp",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/onlook-dev/onlook",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/elayadesign/ai-design-skills",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "mixed",
+  "note": "",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x45",
+  "source": "x",
+  "lane": "dashboard-data",
+  "author": "@drrobcincotta",
+  "url": "https://x.com/drrobcincotta/status/2126459047822102586",
+  "date": "2026-11-27",
+  "numbers": "18 replies, 15 reposts, 111 likes, 171 bookmarks, 23300 views",
+  "recorded": "2026-12-04",
+  "likes": 111,
+  "views": 23300,
+  "title": "Doctor's one-page journal dashboard (20 journals, PubMed searches...",
+  "what": "Doctor's one-page journal dashboard (20 journals, PubMed searches, notes) built as a Claude Code artifact in 30 min.",
+  "whatKo": "의사가 저널 20개를 한 화면에 모은 대시보드를 30분 만에 만들었어요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "data/channel-dashboard"
+ },
+ {
+  "id": "x42",
+  "source": "x",
+  "lane": "landing",
+  "author": "@Voxyz_ai",
+  "url": "https://x.com/Voxyz_ai/status/2127145576324055501",
+  "date": "2026-11-29",
+  "numbers": "11 replies, 10 reposts, 107 likes, 176 bookmarks, 7083 views",
+  "recorded": "2026-12-04",
+  "likes": 107,
+  "views": 7083,
+  "title": "Name the motions",
+  "what": "Name the motions: 12 effect names (stagger, parallax, marquee, split text, typewriter, shine, sticky header, reading bar, Ken Burns, accordion, slider, line animation) to drop into a landing-page prompt.",
+  "whatKo": "랜딩페이지 프롬프트에 넣을 모션 이름 12개예요. 이름을 말해야 AI 티가 안 나요.",
+  "prompt": "1. stagger 2. parallax 3. marquee 4. split text 5. typewriter 6. shine 7. sticky header 8. reading bar 9. Ken Burns 10. accordion 11. slider 12. line animation",
+  "promptWhere": "in the post",
+  "code": [],
+  "repos": [],
+  "verdict": "prompt",
+  "note": "",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x51",
+  "source": "x",
+  "lane": "docs",
+  "author": "@chanelluuh",
+  "url": "https://x.com/chanelluuh/status/2127495612195311769",
+  "date": "2026-11-30",
+  "numbers": "9 replies, 8 reposts, 101 likes, 41 bookmarks, 5281 views",
+  "recorded": "2026-12-04",
+  "likes": 101,
+  "views": 5281,
+  "title": "Gemini API docs design details",
+  "what": "Gemini API docs design details: model preview overview page, hover reveal for long text, clock-roll animation on the copy button.",
+  "whatKo": "제미나이 API 문서의 작은 모션 디테일(호버, 복사 버튼 애니메이션)이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Human-designed production site; inspiration for the docs lane.",
+  "recipe": "docs/flow-diagram"
+ },
+ {
+  "id": "x59",
+  "source": "threads",
+  "lane": "landing",
+  "author": "@snap.dsgn",
+  "url": "https://www.threads.com/@snap.dsgn/post/DgKLsMSAXsN",
+  "date": "2026-11-25",
+  "numbers": "96 likes, 8 replies, 21 reposts, 32 shares",
+  "recorded": "2026-12-04",
+  "likes": 96,
+  "views": 0,
+  "title": "Korean designer's 3D website built with Claude.",
+  "what": "Korean designer's 3D website built with Claude.",
+  "whatKo": "클로드로 만든 3D 웹사이트 작업이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x37",
+  "source": "threads",
+  "lane": "deck",
+  "author": "@slamslam__",
+  "url": "https://www.threads.com/@slamslam__/post/DgXlTakGL0g",
+  "date": "2026-11-30",
+  "numbers": "77 likes, 34 replies, 9 reposts, 6 shares",
+  "recorded": "2026-12-04",
+  "likes": 77,
+  "views": 0,
+  "title": "Event talk deck made in 30 minutes with a Claude PPT skill ('공냥이 PPT...",
+  "what": "Event talk deck made in 30 minutes with a Claude PPT skill ('공냥이 PPT 스킬'), shared with script.",
+  "whatKo": "PPT 스킬로 30분 만에 만든 행사 발표 자료예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "x41",
+  "source": "x",
+  "lane": "deck",
+  "author": "@zazzygfx",
+  "url": "https://x.com/zazzygfx/status/2128058659028545942",
+  "date": "2026-12-02",
+  "numbers": "3 replies, 2 reposts, 76 likes, 19 bookmarks, 1609 views",
+  "recorded": "2026-12-04",
+  "likes": 76,
+  "views": 1609,
+  "title": "Cohort brand visual",
+  "what": "Cohort brand visual: motion slides designed in Figma and animated by Claude inside Figma.",
+  "whatKo": "피그마에서 디자인하고 클로드가 피그마 안에서 움직임을 넣은 브랜드 슬라이드예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Final pixels via Figma, borderline for the code rule.",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "x50",
+  "source": "x",
+  "lane": "docs",
+  "author": "@heymireia",
+  "url": "https://x.com/heymireia/status/2126254721791078483",
+  "date": "2026-11-27",
+  "numbers": "8 replies, 2 reposts, 74 likes, 7 bookmarks, 8350 views",
+  "recorded": "2026-12-04",
+  "likes": 74,
+  "views": 8350,
+  "title": "diagram-design",
+  "what": "diagram-design: 52 diagram types as HTML files that copy your site's colours and fonts.",
+  "whatKo": "내 사이트 색과 글꼴로 다이어그램을 HTML로 그려 주는 diagram-design이에요.",
+  "prompt": "\"make me a diagram of my app's architecture\"",
+  "promptWhere": "in the post",
+  "code": [
+   "https://github.com/cathrynlavery/diagram-design"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/cathrynlavery/diagram-design",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "",
+  "recipe": "docs/flow-diagram"
+ },
+ {
+  "id": "x48",
+  "source": "threads",
+  "lane": "dashboard-data",
+  "author": "@tedabubakar",
+  "url": "https://www.threads.com/@tedabubakar/post/DgfcgqOoyo2",
+  "date": "2026-12-03",
+  "numbers": "65 likes, 3 replies, 15 reposts, 6 shares",
+  "recorded": "2026-12-04",
+  "likes": 65,
+  "views": 0,
+  "title": "Daily-use personal dashboards built with Claude (Google Drive...",
+  "what": "Daily-use personal dashboards built with Claude (Google Drive connector).",
+  "whatKo": "클로드로 만든 대시보드를 매일 밤 확인하고 새로 고친다는 글이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "data/channel-dashboard"
+ },
+ {
+  "id": "x56",
+  "source": "threads",
+  "lane": "ui-micro",
+  "author": "@9to5_dad",
+  "url": "https://www.threads.com/@9to5_dad/post/Dge0v6hDfiS",
+  "date": "2026-12-03",
+  "numbers": "61 likes, 7 replies, 8 reposts, 35 shares",
+  "recorded": "2026-12-04",
+  "likes": 61,
+  "views": 0,
+  "title": "7 skills that measure UI bugs in a real browser (layout shift on click...",
+  "what": "7 skills that measure UI bugs in a real browser (layout shift on click, laggy drags, dark-mode white flash) and fix until zero.",
+  "whatKo": "버튼 흔들림, 느린 드래그, 다크모드 깜빡임을 브라우저에서 재서 고치는 스킬 7개예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Site says MIT markdown skills (hairlineui.com); no GitHub repo to verify.",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "x18",
+  "source": "x",
+  "lane": "signage-kiosk",
+  "author": "@fusehacks",
+  "url": "https://x.com/fusehacks/status/2127449540668059906",
+  "date": "2026-11-30",
+  "numbers": "2 replies, 1 repost, 58 likes, 33 bookmarks, 3541 views",
+  "recorded": "2026-12-04",
+  "likes": 58,
+  "views": 3541,
+  "title": "PoE square touchscreen 'agent deck' showing every running Claude Code...",
+  "what": "PoE square touchscreen 'agent deck' showing every running Claude Code session as a tile.",
+  "whatKo": "돌아가는 클로드 코드 세션을 타일로 보여 주는 작은 터치 화면 기기예요.",
+  "prompt": "\"build a fullscreen grid dashboard for a square touchscreen that shows every running Claude Code session and whether it's working, waiting for me or done\"",
+  "promptWhere": "in the post (step 4)",
+  "code": [],
+  "repos": [],
+  "verdict": "prompt",
+  "note": "",
+  "recipe": "signage/menu-board"
+ },
+ {
+  "id": "x52",
+  "source": "x",
+  "lane": "ui-micro",
+  "author": "@dextune",
+  "url": "https://x.com/dextune/status/2125582778796490880",
+  "date": "2026-11-25",
+  "numbers": "3 replies, 11 reposts, 53 likes, 54 bookmarks, 2418 views",
+  "recorded": "2026-12-04",
+  "likes": 53,
+  "views": 2418,
+  "title": "line-art-animation",
+  "what": "line-art-animation: animated SVG figures that walk, react to pointer, day/night village scenes.",
+  "whatKo": "포인터에 반응하며 걷는 선 그림 SVG 애니메이션 스킬이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/JDhruv14/line-art-animation"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/JDhruv14/line-art-animation",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "x60",
+  "source": "x",
+  "lane": "social-card",
+  "author": "@0xNeuroBlue",
+  "url": "https://x.com/0xNeuroBlue/status/2126418050228347389",
+  "date": "2026-11-27",
+  "numbers": "3 replies, 1 repost, 53 likes, 36 bookmarks, 4747 views",
+  "recorded": "2026-12-04",
+  "likes": 53,
+  "views": 4747,
+  "title": "Claude Code auto-built every product carousel for a TikTok Shop...",
+  "what": "Claude Code auto-built every product carousel for a TikTok Shop affiliate listing set.",
+  "whatKo": "틱톡샵 상품 캐러셀 이미지를 클로드 코드가 한꺼번에 만들었다는 사례예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Method not shown (could be image gen); claims unverified.",
+  "recipe": "card/shop-promo"
+ },
+ {
+  "id": "x39",
+  "source": "threads",
+  "lane": "deck",
+  "author": "@bysu.ppt",
+  "url": "https://www.threads.com/@bysu.ppt/post/DgZpXFWktfE",
+  "date": "2026-12-01",
+  "numbers": "49 likes, 9 replies, 3 reposts, 5 shares",
+  "recorded": "2026-12-04",
+  "likes": 49,
+  "views": 0,
+  "title": "Stats/graph report slides made by applying a dashboard design skill to...",
+  "what": "Stats/graph report slides made by applying a dashboard design skill to PPT (fictional data).",
+  "whatKo": "대시보드 디자인 스킬을 PPT에 써서 만든 통계·그래프 장표예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "x46",
+  "source": "threads",
+  "lane": "dashboard-data",
+  "author": "@teamjang.kim",
+  "url": "https://www.threads.com/@teamjang.kim/post/DgH4eA_o0CL",
+  "date": "2026-11-24",
+  "numbers": "45 likes, 16 replies, 12 reposts, 7 shares",
+  "recorded": "2026-12-04",
+  "likes": 45,
+  "views": 0,
+  "title": "Korean real-estate dashboards with Claude Code",
+  "what": "Korean real-estate dashboards with Claude Code: prices, trends, new highs, complex reports from MOLIT data.",
+  "whatKo": "국토부 실거래가로 만든 부동산 대시보드 8개 탭이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "data/channel-dashboard"
+ },
+ {
+  "id": "x54",
+  "source": "x",
+  "lane": "ui-micro",
+  "author": "@madewithgsap",
+  "url": "https://x.com/madewithgsap/status/2127766894774292913",
+  "date": "2026-12-01",
+  "numbers": "4 replies, 3 reposts, 44 likes, 29 bookmarks, 1455 views",
+  "recorded": "2026-12-04",
+  "likes": 44,
+  "views": 1455,
+  "title": "Effect 129",
+  "what": "Effect 129: words unfold letter by letter on scroll, GSAP, no WebGL, mobile friendly.",
+  "whatKo": "스크롤하면 글자가 한 자씩 펼쳐지는 GSAP 효과예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Paid effect library.",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "x44",
+  "source": "x",
+  "lane": "landing",
+  "author": "@awp_Akira",
+  "url": "https://x.com/awp_Akira/status/2126318986186883159",
+  "date": "2026-11-27",
+  "numbers": "2 replies, 1 repost, 39 likes, 10 bookmarks, 1215 views",
+  "recorded": "2026-12-04",
+  "likes": 39,
+  "views": 1215,
+  "title": "Technique for a 'heavy, expensive' motion site",
+  "what": "Technique for a 'heavy, expensive' motion site: lerp target/current in rAF (0.08), frame-rate-independent factor, real z-depth three.js camera, Lenis.",
+  "whatKo": "비싸 보이는 모션 사이트의 비결인 lerp 값, three.js 카메라 깊이, Lenis 설정을 알려 줘요.",
+  "prompt": "current += (target - current) * 0.08 ; factor = 1 - Math.pow(0.001, delta) ; move the camera in a three.js scene at real z values ; Lenis smooth scroll",
+  "promptWhere": "in the post (technique)",
+  "code": [],
+  "repos": [],
+  "verdict": "prompt",
+  "note": "",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x43",
+  "source": "x",
+  "lane": "landing",
+  "author": "@0xForce_",
+  "url": "https://x.com/0xForce_/status/2127948547597250968",
+  "date": "2026-12-02",
+  "numbers": "3 replies, 3 reposts, 36 likes, 11 bookmarks, 1131 views",
+  "recorded": "2026-12-04",
+  "likes": 36,
+  "views": 1131,
+  "title": "10 effect names for premium website animation (magnetic button, cursor...",
+  "what": "10 effect names for premium website animation (magnetic button, cursor spotlight, tilt card, scroll reveal, sticky nav, ...), credited to Nick Saraev.",
+  "whatKo": "고급 웹 애니메이션을 만드는 효과 이름 10개예요. 마그네틱 버튼, 커서 스포트라이트 등이에요.",
+  "prompt": "magnetic button; cursor spotlight; tilt card; scroll reveal; sticky nav; hover feedback; dropdown menus; custom cursor; smooth scrolling; back-to-top button",
+  "promptWhere": "in the post",
+  "code": [],
+  "repos": [],
+  "verdict": "prompt",
+  "note": "",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x53",
+  "source": "x",
+  "lane": "landing",
+  "author": "@dextune",
+  "url": "https://x.com/dextune/status/2126216958853226574",
+  "date": "2026-11-27",
+  "numbers": "4 reposts, 36 likes, 39 bookmarks, 1833 views",
+  "recorded": "2026-12-04",
+  "likes": 36,
+  "views": 1833,
+  "title": "Dioramas",
+  "what": "Dioramas: interactive 3D landing page from a brief; 20 example sites with prompts; three.js lighting and scroll camera.",
+  "whatKo": "한 줄 요청으로 3D 디오라마 랜딩페이지를 만드는 프레임워크예요. 예시 20개와 프롬프트가 있어요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/blendi-remade/dioramas"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/blendi-remade/dioramas",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "Pipeline uses image/3D generation as helpers (label).",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "x55",
+  "source": "x",
+  "lane": "ui-micro",
+  "author": "@cryptowluha",
+  "url": "https://x.com/cryptowluha/status/2126438593631596921",
+  "date": "2026-11-27",
+  "numbers": "4 reposts, 34 likes, 48 bookmarks, 3078 views",
+  "recorded": "2026-12-04",
+  "likes": 34,
+  "views": 3078,
+  "title": "16 repos to make websites 'move like Apple' (springs, text, numbers...",
+  "what": "16 repos to make websites 'move like Apple' (springs, text, numbers, hover, particles, confetti).",
+  "whatKo": "웹사이트를 애플처럼 움직이게 하는 라이브러리 16개 목록이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/motiondivision/motion",
+   "https://github.com/juliangarnier/anime",
+   "https://github.com/pmndrs/react-spring",
+   "https://github.com/formkit/auto-animate",
+   "https://github.com/mattboldt/typed.js",
+   "https://github.com/rough-stuff/rough-notation",
+   "https://github.com/barvian/number-flow",
+   "https://github.com/DavidHDev/react-bits",
+   "https://github.com/magicuidesign/magicui",
+   "https://github.com/ibelick/motion-primitives",
+   "https://github.com/ingram-projects/animxyz",
+   "https://github.com/nolimits4web/atropos",
+   "https://github.com/tsparticles/tsparticles",
+   "https://github.com/catdad/canvas-confetti",
+   "https://github.com/theatre-js/theatre",
+   "https://github.com/remotion-dev/remotion"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/motiondivision/motion",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/juliangarnier/anime",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/pmndrs/react-spring",
+    "licence": "Remotion License (custom)",
+    "reuse": false
+   },
+   {
+    "repo": "https://github.com/formkit/auto-animate",
+    "licence": "Remotion License (custom)",
+    "reuse": false
+   },
+   {
+    "repo": "https://github.com/mattboldt/typed.js",
+    "licence": "Remotion License (custom)",
+    "reuse": false
+   },
+   {
+    "repo": "https://github.com/rough-stuff/rough-notation",
+    "licence": "Remotion License (custom)",
+    "reuse": false
+   },
+   {
+    "repo": "https://github.com/barvian/number-flow",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/DavidHDev/react-bits",
+    "licence": "Remotion License (custom)",
+    "reuse": false
+   },
+   {
+    "repo": "https://github.com/magicuidesign/magicui",
+    "licence": "Remotion License (custom)",
+    "reuse": false
+   },
+   {
+    "repo": "https://github.com/ibelick/motion-primitives",
+    "licence": "Remotion License (custom)",
+    "reuse": false
+   },
+   {
+    "repo": "https://github.com/ingram-projects/animxyz",
+    "licence": "Remotion License (custom)",
+    "reuse": false
+   },
+   {
+    "repo": "https://github.com/nolimits4web/atropos",
+    "licence": "Remotion License (custom)",
+    "reuse": false
+   },
+   {
+    "repo": "https://github.com/tsparticles/tsparticles",
+    "licence": "Remotion License (custom)",
+    "reuse": false
+   },
+   {
+    "repo": "https://github.com/catdad/canvas-confetti",
+    "licence": "ISC",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/theatre-js/theatre",
+    "licence": "Apache-2.0",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/remotion-dev/remotion",
+    "licence": "Remotion License (custom)",
+    "reuse": false
+   }
+  ],
+  "verdict": "mixed",
+  "note": "typed.js GPL-3.0, react-bits Commons Clause, Remotion custom: idea-only; rest permissive.",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "x40",
+  "source": "x",
+  "lane": "deck",
+  "author": "@oluwamuyiwa04",
+  "url": "https://x.com/oluwamuyiwa04/status/2126591064903499801",
+  "date": "2026-11-28",
+  "numbers": "17 replies, 11 reposts, 29 likes, 4 bookmarks, 880 views",
+  "recorded": "2026-12-04",
+  "likes": 29,
+  "views": 880,
+  "title": "Method",
+  "what": "Method: audition 3-slide HTML previews from reference images first, then have the AI build a native editable .pptx.",
+  "whatKo": "HTML 미리보기 3장으로 스타일을 먼저 고른 다음 편집 가능한 pptx로 만드는 방법이에요.",
+  "prompt": "6-step thread: PDF to page-by-page layout spec; review outline; audition 3-slide HTML prototypes from reference images; then build native .pptx once layout rules are locked",
+  "promptWhere": "author thread (summary, steps 1-3 read)",
+  "code": [],
+  "repos": [],
+  "verdict": "prompt",
+  "note": "",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "x25",
+  "source": "x",
+  "lane": "deck",
+  "author": "@X1Kafadzhy",
+  "url": "https://x.com/X1Kafadzhy/status/2126017269792698380",
+  "date": "2026-11-26",
+  "numbers": "1 reply, 2 reposts, 25 likes, 17 bookmarks, 1471 views",
+  "recorded": "2026-12-04",
+  "likes": 25,
+  "views": 1471,
+  "title": "12 skills for decks",
+  "what": "12 skills for decks: pptx, frontend-slides, PPTAgent, theme-factory, presenton, motion (Remotion, Motion Canvas, GSAP), charts (Mermaid, Excalidraw, Manim).",
+  "whatKo": "발표 자료용 스킬 12개를 만들기, 디자인, 모션, 차트로 나눴어요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/anthropics/skills",
+   "https://github.com/zarazhangrui/frontend-slides",
+   "https://github.com/icip-cas/PPTAgent",
+   "https://github.com/presenton/presenton",
+   "https://github.com/remotion-dev/skills",
+   "https://github.com/motion-canvas/motion-canvas",
+   "https://github.com/greensock/GSAP",
+   "https://github.com/mermaid-js/mermaid",
+   "https://github.com/excalidraw/excalidraw",
+   "https://github.com/ManimCommunity/manim"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/anthropics/skills",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/zarazhangrui/frontend-slides",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/icip-cas/PPTAgent",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/presenton/presenton",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/remotion-dev/skills",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/motion-canvas/motion-canvas",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/greensock/GSAP",
+    "licence": "NONE",
+    "reuse": false
+   },
+   {
+    "repo": "https://github.com/mermaid-js/mermaid",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/excalidraw/excalidraw",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/ManimCommunity/manim",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "mixed",
+  "note": "",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "x47",
+  "source": "x",
+  "lane": "dashboard-data",
+  "author": "@visualexplr",
+  "url": "https://x.com/visualexplr/status/2127131846223777878",
+  "date": "2026-11-29",
+  "numbers": "24 likes, 23 bookmarks, 985 views",
+  "recorded": "2026-12-04",
+  "likes": 24,
+  "views": 985,
+  "title": "Archive pick",
+  "what": "Archive pick: minimal dashboard built by Claude Code (by @jamesc_alpha).",
+  "whatKo": "클로드 코드로 만든 미니멀 대시보드 사례예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "data/channel-dashboard"
+ },
+ {
+  "id": "x49",
+  "source": "x",
+  "lane": "docs",
+  "author": "@vic_ai_ade",
+  "url": "https://x.com/vic_ai_ade/status/2128512027501187233",
+  "date": "2026-12-03",
+  "numbers": "4 replies, 2 likes, 2 bookmarks, 255 views",
+  "recorded": "2026-12-04",
+  "likes": 2,
+  "views": 255,
+  "title": "5 skills that turn content into self-contained HTML/SVG diagrams...",
+  "what": "5 skills that turn content into self-contained HTML/SVG diagrams, infographics and explainer pages (some animate, export PNG/GIF/MP4).",
+  "whatKo": "내용을 다이어그램, 인포그래픽, 설명 페이지로 그려 주는 스킬 5개예요.",
+  "prompt": "Make me an architecture diagram of my app: frontend, backend, database, Redis cache.",
+  "promptWhere": "in the post (diagram-design example line)",
+  "code": [
+   "https://github.com/cathrynlavery/diagram-design",
+   "https://github.com/yizhiyanhua-ai/fireworks-tech-graph",
+   "https://github.com/nicobailon/visual-explainer",
+   "https://github.com/OrRon/EpicInfographics",
+   "https://github.com/alchaincyf/huashu-design"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/cathrynlavery/diagram-design",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/yizhiyanhua-ai/fireworks-tech-graph",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/nicobailon/visual-explainer",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/OrRon/EpicInfographics",
+    "licence": "MIT",
+    "reuse": true
+   },
+   {
+    "repo": "https://github.com/alchaincyf/huashu-design",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "",
+  "recipe": "docs/flow-diagram"
+ },
+ {
+  "id": "y01",
+  "source": "x",
+  "lane": "social-card",
+  "author": "@maanuhsea",
+  "url": "https://x.com/maanuhsea/status/2128185307581325624",
+  "date": "2026-12-02",
+  "numbers": "38 replies, 20 reposts, 709 likes, 561 bookmarks, 35285 views",
+  "recorded": "2026-12-04",
+  "likes": 709,
+  "views": 35285,
+  "title": "'Claude Code Wrapped'",
+  "what": "'Claude Code Wrapped': a Spotify-Wrapped-style story recap (14 to 17 slides) of her own month with Claude Code, one self-contained interactive HTML file she screen-recorded and posted.",
+  "whatKo": "스포티파이 랩드처럼 내 클로드 코드 한 달 기록을 14~17장 스토리 카드로 보여 주는 HTML 파일 한 개예요.",
+  "prompt": "Build me a \"Claude Code Wrapped\": a Spotify-Wrapped-style recap of my own Claude Code usage, as one self-contained interactive HTML file I can screen-record and post. Before you build, ask me four things in one go: the tone (funny roast, wholesome, or flex), which projects to leave out, whether it is for public posting, and which fonts I have a licence for. Then show me the stats you found and the slide list, and wait for my OK.",
+  "promptWhere": "author self-replies https://x.com/maanuhsea/status/2128198341033148463 (+ two more replies: Data, Privacy/Story with 14-17 slide arc; truncated behind Show more)",
+  "code": [],
+  "repos": [],
+  "verdict": "prompt",
+  "note": "Biggest post in the new social-card lane. Prompt has a privacy block (no emails, no paths, no raw prompts): good model for any public stats card.",
+  "recipe": "card/shop-promo"
+ },
+ {
+  "id": "y02",
+  "source": "x",
+  "lane": "docs",
+  "author": "@Saboo_Shubham_",
+  "url": "https://x.com/Saboo_Shubham_/status/2127146950957167067",
+  "date": "2026-11-29",
+  "numbers": "64 replies, 61 reposts, 558 likes, 633 bookmarks, 50567 views",
+  "recorded": "2026-12-04",
+  "likes": 558,
+  "views": 50567,
+  "title": "Excaliflow as an MCP App",
+  "what": "Excaliflow as an MCP App: an animated hand-drawn diagram is drawn step by step right inside the chat of Claude Code, Codex or Antigravity.",
+  "whatKo": "클로드 코드 채팅 안에서 손그림 다이어그램이 차례로 그려지는 오픈소스 앱이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/advanced_llm_apps/excaliflow"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/advanced_llm_apps/excaliflow",
+    "licence": "Apache-2.0",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "Built with Gemini in Antigravity by the author; code is in the Apache-2.0 awesome-llm-apps repo.",
+  "recipe": "docs/flow-diagram"
+ },
+ {
+  "id": "y03",
+  "source": "x",
+  "lane": "dashboard-data",
+  "author": "@aiedge_",
+  "url": "https://x.com/aiedge_/status/2128156237938495688",
+  "date": "2026-12-02",
+  "numbers": "3 replies, 14 reposts, 129 likes, 422 bookmarks, 63925 views",
+  "recorded": "2026-12-04",
+  "likes": 129,
+  "views": 63925,
+  "title": "Guide to 9 new Claude features; item 9 is a full prompt for an...",
+  "what": "Guide to 9 new Claude features; item 9 is a full prompt for an installable YouTube outlier-scanner app (outlier score, filters, shortlist, refresh, flags missing metrics).",
+  "whatKo": "유튜브에서 평소보다 잘 터진 영상을 찾아 주는 대시보드 앱 프롬프트예요. 앱으로 설치까지 돼요.",
+  "prompt": "Build an interactive YouTube research app as an installable Claude Artifact. Use my connected YouTube data source to find recent videos outperforming the typical views of channels in [niche]. Include: video title, thumbnail, views, publication date, and original link; an outlier score based on each channel's typical performance, accounting for how recently the video was published; filters for topic, channel, publication date, and outlier score; a shortlist where I can save interesting videos, add notes, and develop original content ideas. Add a refresh button to retrieve updated data. Show me when the data was last refreshed. Flag unavailable metrics instead of inventing them.",
+  "promptWhere": "X article body, section 9",
+  "code": [],
+  "repos": [],
+  "verdict": "prompt",
+  "note": "Article is a feature roundup; only section 9 is ours.",
+  "recipe": "data/channel-dashboard"
+ },
+ {
+  "id": "y04",
+  "source": "x",
+  "lane": "product-page",
+  "author": "@somnote_",
+  "url": "https://x.com/somnote_/status/2124075574348107909",
+  "date": "2026-11-21",
+  "numbers": "1 reply, 6 reposts, 124 likes, 99 bookmarks, 8834 views",
+  "recorded": "2026-12-04",
+  "likes": 124,
+  "views": 8834,
+  "title": "Korean seller rebuilt her product detail page (상세페이지) with Claude Code...",
+  "what": "Korean seller rebuilt her product detail page (상세페이지) with Claude Code as HTML, exported to PNG/GIF; Claude also makes the widget-usage GIFs from mock data instead of screen recordings.",
+  "whatKo": "상세페이지를 클로드 코드로 HTML로 다시 만들고 PNG·GIF로 뽑았어요. 사용 화면 GIF도 가상 데이터로 클로드가 만들어요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Author reply: html first, then png/gif; no Figma/Canva.",
+  "recipe": "product-page/detail"
+ },
+ {
+  "id": "y05",
+  "source": "threads",
+  "lane": "deck",
+  "author": "@_letscoding_",
+  "url": "https://www.threads.com/@_letscoding_/post/DgVQG_bkxuR",
+  "date": "2026-11-29",
+  "numbers": "99 likes, 51 replies, 39 reposts, 48 shares",
+  "recorded": "2026-12-04",
+  "likes": 99,
+  "views": 0,
+  "title": "HTML-to-PowerPoint converter so an animated HTML deck (transitions...",
+  "what": "HTML-to-PowerPoint converter so an animated HTML deck (transitions, HyperFrames) can still be shown on an offline venue PC as .pptx.",
+  "whatKo": "애니메이션 넣은 HTML 발표 자료를 오프라인 발표장에서도 쓸 수 있게 파워포인트로 바꾸는 도구예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/quirinal36/html-to-pptx"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/quirinal36/html-to-pptx",
+    "licence": "Apache-2.0",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "Made after a venue PC had no internet and he fell back to a flat PDF.",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "y06",
+  "source": "x",
+  "lane": "dashboard-data",
+  "author": "@double_burger_2",
+  "url": "https://x.com/double_burger_2/status/2127773365272543239",
+  "date": "2026-12-01",
+  "numbers": "3 replies, 14 reposts, 96 likes, 128 bookmarks, 7809 views",
+  "recorded": "2026-12-04",
+  "likes": 96,
+  "views": 7809,
+  "title": "20 named chart and number animations for dashboards (KPI count-up...",
+  "what": "20 named chart and number animations for dashboards (KPI count-up, split-flap odometer, bar chart race, waterfall bridge, donut arc fill, conversion funnel...) as a copy-paste list for Claude Code / Codex.",
+  "whatKo": "대시보드 숫자·차트 애니메이션 20가지 이름표 목록이에요. 이름만 넣으면 클로드가 그 움직임을 만들어요.",
+  "prompt": "01 KPI Count-Up: Make the revenue card a KPI count-up, with the number easing up to its target value within 0.8 seconds, then popping in a period-over-period growth badge once it settles. ... 08 Bar Chart Race: Use a bar chart race for rankings, with horizontal bars lengthening as the data changes and smoothly swapping positions up and down, with the first-place bar highlighted. ... 19 Conversion Funnel: Make the growth path a conversion funnel, with trapezoidal steps unfolding and narrowing from top to bottom and conversion rates labeled directly on the right. (20 items in post)",
+  "promptWhere": "post body (Chinese, X translation); one image lists all 20",
+  "code": [],
+  "repos": [],
+  "verdict": "prompt",
+  "note": "Best single prompt for the dashboard lane; covers bar chart race too.",
+  "recipe": "data/channel-dashboard"
+ },
+ {
+  "id": "y07",
+  "source": "threads",
+  "lane": "social-card",
+  "author": "@ohtt_anyway",
+  "url": "https://www.threads.com/@ohtt_anyway/post/DgerLsmkRyI",
+  "date": "2026-12-03",
+  "numbers": "88 likes, 47 replies, 14 reposts, 19 shares",
+  "recorded": "2026-12-04",
+  "likes": 88,
+  "views": 0,
+  "title": "Nemong for Mac",
+  "what": "Nemong for Mac: write what you want in Claude chat, the app (via MCP) lays out a full card-news set; you only fix the cards you dislike in the editor.",
+  "whatKo": "채팅에 내용만 쓰면 MCP로 카드뉴스가 만들어지고, 마음에 안 드는 장만 네몽에서 고치는 맥 앱이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://nemong.ohttne.com/mac/"
+  ],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Commercial app, not open source; Korean card news demand is high (47 replies).",
+  "recipe": "card/shop-promo"
+ },
+ {
+  "id": "y08",
+  "source": "x",
+  "lane": "social-card",
+  "author": "@yanliudesign",
+  "url": "https://x.com/yanliudesign/status/2127596767403540910",
+  "date": "2026-12-01",
+  "numbers": "7 replies, 3 reposts, 72 likes, 29 bookmarks, 2210 views",
+  "recorded": "2026-12-04",
+  "likes": 72,
+  "views": 2210,
+  "title": "Tiny holiday house, three floors with three moods, built with Claude...",
+  "what": "Tiny holiday house, three floors with three moods, built with Claude only (no skills, no 3D tools) to celebrate December.",
+  "whatKo": "3층짜리 작은 크리스마스 집을 클로드만으로 만든 시즌 인사 장면이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "card/shop-promo"
+ },
+ {
+  "id": "y09",
+  "source": "x",
+  "lane": "social-card",
+  "author": "@janm_uiux",
+  "url": "https://x.com/janm_uiux/status/2125790947179159610",
+  "date": "2026-11-26",
+  "numbers": "3 replies, 7 reposts, 70 likes, 51 bookmarks, 4019 views",
+  "recorded": "2026-12-04",
+  "likes": 70,
+  "views": 4019,
+  "title": "Text motion samples from a one-line prompt where you name the animation...",
+  "what": "Text motion samples from a one-line prompt where you name the animation type.",
+  "whatKo": "애니메이션 이름만 바꿔 넣는 한 줄 프롬프트로 만든 글자 모션 샘플이에요.",
+  "prompt": "Apply a smooth [animation type] effect to the text with natural easing, refined timing, and fluid transitions.",
+  "promptWhere": "post body",
+  "code": [],
+  "repos": [],
+  "verdict": "prompt",
+  "note": "Author says \"Claude or Figma Motion\"; the clip does not say which made it. Use the prompt with Claude only.",
+  "recipe": "card/shop-promo"
+ },
+ {
+  "id": "y10",
+  "source": "x",
+  "lane": "docs",
+  "author": "@nicholasachow",
+  "url": "https://x.com/nicholasachow/status/2125288682903273568",
+  "date": "2026-11-24",
+  "numbers": "28 replies, 16 reposts, 65 likes, 13 bookmarks, 6913 views",
+  "recorded": "2026-12-04",
+  "likes": 65,
+  "views": 6913,
+  "title": "JesterBench",
+  "what": "JesterBench: an interactive essay with a timeline of 79 annotated joke moments, frame breakdowns and a quiz the reader takes, comparing 10 AI models.",
+  "whatKo": "79개 장면 타임라인, 장면 해설, 독자 퀴즈가 들어간 인터랙티브 에세이예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://nicholasachow.com/jesterbench"
+  ],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Static copy on X, full interactive version on his site; licence not stated.",
+  "recipe": "docs/flow-diagram"
+ },
+ {
+  "id": "y11",
+  "source": "x",
+  "lane": "social-card",
+  "author": "@nateherk",
+  "url": "https://x.com/nateherk/status/2128131276787892225",
+  "date": "2026-12-02",
+  "numbers": "18 replies, 5 reposts, 41 likes, 32 bookmarks, 4327 views",
+  "recorded": "2026-12-04",
+  "likes": 41,
+  "views": 4327,
+  "title": "claude-wrapped skill",
+  "what": "claude-wrapped skill: /claude-wrapped reads local Claude Code history and opens a Spotify-Wrapped-style recap in the browser (first prompt, hours, top model, skills, 1 of 12 personalities).",
+  "whatKo": "/claude-wrapped 한 줄로 내 클로드 1년을 스포티파이 랩드처럼 보여 주는 스킬이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/nateherkai/claude-wrapped"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/nateherkai/claude-wrapped",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "Pair with maanuhsea prompt; this one is installable code.",
+  "recipe": "card/shop-promo"
+ },
+ {
+  "id": "y12",
+  "source": "threads",
+  "lane": "social-card",
+  "author": "@silqwer.dev",
+  "url": "https://www.threads.com/@silqwer.dev/post/DggJE65EzV3",
+  "date": "2026-12-03",
+  "numbers": "34 likes, 7 replies, 11 reposts, 19 shares",
+  "recorded": "2026-12-04",
+  "likes": 34,
+  "views": 0,
+  "title": "Papercraft skill test",
+  "what": "Papercraft skill test: a car repair shop alley as a pop-up paper diorama in three.js, no image generation; click folds the world, ?mood=dusk for evening light, ?size=1080x1920 for shorts ratio.",
+  "whatKo": "정비소 골목을 종이 팝업북처럼 만든 three.js 장면이에요. 주소 끝만 바꾸면 저녁 조명, 쇼츠 비율로 바뀌어요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/xikhar/papercraft",
+   "http://silqwer.github.io/ai.lab/papercraft/garage-street/"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/xikhar/papercraft",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "URL switches for mood and 9:16 size are a neat trick for story posts.",
+  "recipe": "card/shop-promo"
+ },
+ {
+  "id": "y13",
+  "source": "x",
+  "lane": "signage-kiosk",
+  "author": "@arvidkahl",
+  "url": "https://x.com/arvidkahl/status/2128545291347374109",
+  "date": "2026-12-03",
+  "numbers": "19 replies, 3 reposts, 30 likes, 9 bookmarks, 2473 views",
+  "recorded": "2026-12-04",
+  "likes": 30,
+  "views": 2473,
+  "title": "A \"calm\" overlay for always-on-screen ops dashboards",
+  "what": "A \"calm\" overlay for always-on-screen ops dashboards: slow ambient motion, and only unusual activity spikes light up brightly; click to see full logs.",
+  "whatKo": "항상 켜 두는 대시보드 화면에 평소엔 느리게, 이상할 때만 밝게 튀는 \"조용한\" 화면을 덮었어요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "",
+  "recipe": "signage/menu-board"
+ },
+ {
+  "id": "y14",
+  "source": "x",
+  "lane": "docs",
+  "author": "@theaievangelist",
+  "url": "https://x.com/theaievangelist/status/2128150491636842753",
+  "date": "2026-12-02",
+  "numbers": "27 replies, 7 reposts, 26 likes, 21 bookmarks, 1527 views",
+  "recorded": "2026-12-04",
+  "likes": 26,
+  "views": 1527,
+  "title": "Artifact-Driven Development",
+  "what": "Artifact-Driven Development: Claude publishes small HTML artifacts (preview, decision cards, launch check, one-off tools) that the team marks and Claude reads back.",
+  "whatKo": "계획을 글 대신 작은 HTML 화면(결정 카드, 출시 점검표)으로 만들어 팀이 표시하고 클로드가 다시 읽는 방식이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/saharmor/artifact-driven-development"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/saharmor/artifact-driven-development",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "Prompts for the four patterns are in the article and the repo.",
+  "recipe": "docs/flow-diagram"
+ },
+ {
+  "id": "y15",
+  "source": "x",
+  "lane": "dashboard-data",
+  "author": "@geo_tei",
+  "url": "https://x.com/geo_tei/status/2126286947299791209",
+  "date": "2026-11-27",
+  "numbers": "2 replies, 5 reposts, 23 likes, 12 bookmarks, 1290 views",
+  "recorded": "2026-12-04",
+  "likes": 23,
+  "views": 1290,
+  "title": "Animated D3.js flow map of hot beverage export flows (UN Comtrade data...",
+  "what": "Animated D3.js flow map of hot beverage export flows (UN Comtrade data pulled with Python, final visual prompted to Claude).",
+  "whatKo": "커피·차 수출 흐름을 D3.js로 움직이는 지도로 그렸어요. 데이터는 파이썬, 그림은 클로드가 만들었어요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Author reply: heavily used Claude for the D3 animation.",
+  "recipe": "data/channel-dashboard"
+ },
+ {
+  "id": "y16",
+  "source": "x",
+  "lane": "docs",
+  "author": "@josesilesdata",
+  "url": "https://x.com/josesilesdata/status/2126300255977152664",
+  "date": "2026-11-27",
+  "numbers": "15 replies, 9 reposts, 22 likes, 11 bookmarks, 6470 views",
+  "recorded": "2026-12-04",
+  "likes": 22,
+  "views": 6470,
+  "title": "One-page competitor report (pricing, launches, customer complaints)...",
+  "what": "One-page competitor report (pricing, launches, customer complaints) built by Claude Code in 90 seconds with web search/crawl tools.",
+  "whatKo": "경쟁사 가격, 신제품, 불만을 한 장짜리 보고서 페이지로 90초 만에 만들었어요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Sponsored post for a web data API (Decodo); the report format is the idea, not the tool.",
+  "recipe": "docs/flow-diagram"
+ },
+ {
+  "id": "y17",
+  "source": "threads",
+  "lane": "product-page",
+  "author": "@reveon_story",
+  "url": "https://www.threads.com/@reveon_story/post/DgfQDxpAMzh",
+  "date": "2026-12-03",
+  "numbers": "20 likes, 62 replies, 5 reposts, 6 shares",
+  "recorded": "2026-12-04",
+  "likes": 20,
+  "views": 0,
+  "title": "상세페이지 that moves in only 4 places",
+  "what": "상세페이지 that moves in only 4 places: key points appear in turn, how-to steps joined by a progress line, satisfaction number counts up, launch banner ribbon flows. All GIFs made with Claude.",
+  "whatKo": "상세페이지는 4곳만 움직이면 된다: 차례 등장, 진행선, 숫자 카운트업, 흐르는 띠 배너. 전부 클로드로 만든 움짤이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Prompt PDF only by DM (comment-to-get), so not public; we write our own.",
+  "recipe": "product-page/detail"
+ },
+ {
+  "id": "y18",
+  "source": "x",
+  "lane": "dashboard-data",
+  "author": "@Drewfromweb3",
+  "url": "https://x.com/Drewfromweb3/status/2127862567314104334",
+  "date": "2026-12-01",
+  "numbers": "3 replies, 20 likes, 5 bookmarks, 766 views",
+  "recorded": "2026-12-04",
+  "likes": 20,
+  "views": 766,
+  "title": "Personal content analytics dashboard built in Claude, installed as its...",
+  "what": "Personal content analytics dashboard built in Claude, installed as its own desktop app.",
+  "whatKo": "클로드로 만든 콘텐츠 분석 대시보드를 데스크톱 앱으로 설치했어요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Contents kept secret; comment-to-get guide.",
+  "recipe": "data/channel-dashboard"
+ },
+ {
+  "id": "y19",
+  "source": "x",
+  "lane": "docs",
+  "author": "@bielzinn",
+  "url": "https://x.com/bielzinn/status/2128593253851451414",
+  "date": "2026-12-03",
+  "numbers": "7 replies, 3 reposts, 19 likes, 5 bookmarks, 880 views",
+  "recorded": "2026-12-04",
+  "likes": 19,
+  "views": 880,
+  "title": "Claude with the Excalidraw connector draws a 6-section infographic...",
+  "what": "Claude with the Excalidraw connector draws a 6-section infographic (circuit, charts) on how quantum computing works, with each part animated onto the canvas.",
+  "whatKo": "엑스칼리드로 커넥터로 클로드가 6칸짜리 인포그래픽을 직접 그리고, 그려지는 과정이 애니메이션으로 보여요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/excalidraw/excalidraw"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/excalidraw/excalidraw",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "idea",
+  "note": "Excalidraw is MIT; the infographic itself is the idea.",
+  "recipe": "docs/flow-diagram"
+ },
+ {
+  "id": "y20",
+  "source": "threads",
+  "lane": "docs",
+  "author": "@ydmytro",
+  "url": "https://www.threads.com/@ydmytro/post/DgUP2bRCD-I",
+  "date": "2026-11-29",
+  "numbers": "19 likes, 5 replies, 1 repost, 2 shares",
+  "recorded": "2026-12-04",
+  "likes": 19,
+  "views": 0,
+  "title": "explain-skills",
+  "what": "explain-skills: Claude Code skills for reports a person reads alone and must trust: one idea per section, plain words, every claim with a link and verbatim quote; a script rejects quotes not in the source.",
+  "whatKo": "한 단락에 한 생각, 쉬운 말, 모든 주장에 근거를 붙이는 보고서 스킬이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/ydmitry/explain-skills"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/ydmitry/explain-skills",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "Text-first, little motion; use as the writing layer under a docs page.",
+  "recipe": "docs/flow-diagram"
+ },
+ {
+  "id": "y22",
+  "source": "x",
+  "lane": "product-page",
+  "author": "@sagarpatel124",
+  "url": "https://x.com/sagarpatel124/status/2124839636203954511",
+  "date": "2026-11-23",
+  "numbers": "9 replies, 1 repost, 13 likes, 3 bookmarks, 469 views",
+  "recorded": "2026-12-04",
+  "likes": 13,
+  "views": 469,
+  "title": "Five WooCommerce store designs, one Claude prompt each, then moved into...",
+  "what": "Five WooCommerce store designs, one Claude prompt each, then moved into WordPress; 70 prompts (31 stores) listed on a public page.",
+  "whatKo": "프롬프트 하나로 만든 쇼핑몰 디자인 5개예요. 프롬프트 70개가 공개돼 있어요.",
+  "prompt": null,
+  "promptWhere": "https://uichemy.com/ai-to-wordpress/ai-website-prompts/ (author self-reply)",
+  "code": [
+   "https://uichemy.com/ai-to-wordpress/ai-website-prompts/"
+  ],
+  "repos": [],
+  "verdict": "prompt",
+  "note": "Vendor post (UiChemy WordPress plugin); prompts are free to copy, licence not stated.",
+  "recipe": "product-page/detail"
+ },
+ {
+  "id": "y23",
+  "source": "x",
+  "lane": "docs",
+  "author": "@hgg1668",
+  "url": "https://x.com/hgg1668/status/2127881927478894713",
+  "date": "2026-12-01",
+  "numbers": "12 replies, 7 likes, 5 bookmarks, 666 views",
+  "recorded": "2026-12-04",
+  "likes": 7,
+  "views": 666,
+  "title": "AntV Infographic",
+  "what": "AntV Infographic: declarative infographic engine with ~200 templates; a short description renders an SVG infographic, streams as the AI types, installs as a skill for Claude Code / Codex.",
+  "whatKo": "한 줄 설명으로 SVG 인포그래픽을 그려 주는 앤트그룹 오픈소스예요. 템플릿이 200개쯤 있어요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/antvis/Infographic"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/antvis/Infographic",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "Low engagement post, strong repo (7.2k stars).",
+  "recipe": "docs/flow-diagram"
+ },
+ {
+  "id": "y24",
+  "source": "threads",
+  "lane": "social-card",
+  "author": "@365eco_jt",
+  "url": "https://www.threads.com/@365eco_jt/post/DgaIA4uEzgP",
+  "date": "2026-12-01",
+  "numbers": "7 likes, 2 replies, 3 reposts, 2 shares",
+  "recorded": "2026-12-04",
+  "likes": 7,
+  "views": 0,
+  "title": "One instruction to Claude in Ego Lite",
+  "what": "One instruction to Claude in Ego Lite: study 2 reference accounts, take facts only from a document, design 7 cards, upload to Instagram at 4:5 with caption, stop before Share.",
+  "whatKo": "참고 계정 2곳을 보고 문서 사실만으로 카드 7장을 디자인해 인스타 업로드 직전까지 해 줬어요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Uses Ego Lite; author keeps fact-check and the post button for herself.",
+  "recipe": "card/shop-promo"
+ },
+ {
+  "id": "y25",
+  "source": "threads",
+  "lane": "signage-kiosk",
+  "author": "@s.ha_min",
+  "url": "https://www.threads.com/@s.ha_min/post/DgCz5yhBHUH",
+  "date": "2026-11-22",
+  "numbers": "6 likes, 2 replies, 1 repost",
+  "recorded": "2026-12-04",
+  "likes": 6,
+  "views": 0,
+  "title": "PhoneBox",
+  "what": "PhoneBox: turn an old Android phone into a desk panel (126 widgets, 30 templates, drag layout editor) that also shows Claude/Codex limits and approve buttons.",
+  "whatKo": "서랍 속 안드로이드 폰을 위젯 126개짜리 책상 화면으로 살리는 오픈소스예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/ersinkoc/phonebox"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/ersinkoc/phonebox",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "Post demos the official live demo. Android only; Windows agent not yet code-signed.",
+  "recipe": "signage/menu-board"
+ },
+ {
+  "id": "y26",
+  "source": "threads",
+  "lane": "product-page",
+  "author": "@reveon_story",
+  "url": "https://www.threads.com/@reveon_story/post/Dgbz9AHk3x7",
+  "date": "2026-12-02",
+  "numbers": "3 likes, 16 replies, 1 repost",
+  "recorded": "2026-12-04",
+  "likes": 3,
+  "views": 0,
+  "title": "Unboxing motion from one product image",
+  "what": "Unboxing motion from one product image: a carton folds up from its net, a supplement pack opens like a drawer, a bojagi knot unties. Image from Gemini, motion by Claude.",
+  "whatKo": "사진 한 장으로 박스 조립, 서랍 열림, 보자기 풀림 언박싱 모션을 만들었어요. 이미지는 제미나이, 움직임은 클로드예요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [],
+  "repos": [],
+  "verdict": "idea",
+  "note": "Source image is AI-generated: label it, or use a real product photo.",
+  "recipe": "product-page/detail"
+ },
+ {
+  "id": "y27",
+  "source": "threads",
+  "lane": "social-card",
+  "author": "@gongosam.ai",
+  "url": "https://www.threads.com/@gongosam.ai/post/DgZKJ7Pk8Ub",
+  "date": "2026-12-01",
+  "numbers": "1 like, 4 replies",
+  "recorded": "2026-12-04",
+  "likes": 0,
+  "views": 0,
+  "title": "Interactive Greeting Card skill",
+  "what": "Interactive Greeting Card skill: photo + message -> a 3D card in one offline HTML file that opens, flips and catches light (paint, foil or print finish; snow, hearts, fireflies).",
+  "whatKo": "사진과 문구를 주면 열고 뒤집는 3D 카드를 HTML 파일 한 개로 만들어 주는 스킬이에요.",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/annnguyentt/interactive-greeting-card-skill"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/annnguyentt/interactive-greeting-card-skill",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "Korean how-to thread; the skill itself is by annnguyentt.",
+  "recipe": "card/shop-promo"
+ },
+ {
+  "id": "j01",
+  "source": "github",
+  "lane": "deck",
+  "lanes": [
+   "deck",
+   "landing",
+   "ui-micro",
+   "social-card"
+  ],
+  "author": "greensock",
+  "url": "https://github.com/greensock/GSAP",
+  "date": "2026-11-04",
+  "numbers": "GitHub stars 31777",
+  "recorded": "2026-12-04",
+  "likes": 3177,
+  "views": 0,
+  "title": "GSAP",
+  "what": "The timeline every recipe here plays on",
+  "whatKo": "모든 레시피가 쓰는 타임라인이에요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/greensock/GSAP"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/greensock/GSAP",
+    "licence": "NONE",
+    "reuse": false
+   }
+  ],
+  "verdict": "idea",
+  "note": "GSAP standard licence: free, also commercial; we ship its files with its licence",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "j02",
+  "source": "github",
+  "lane": "deck",
+  "lanes": [
+   "deck",
+   "social-card"
+  ],
+  "author": "heygen-com",
+  "url": "https://github.com/heygen-com/hyperframes",
+  "date": "2026-12-04",
+  "numbers": "GitHub stars 95438",
+  "recorded": "2026-12-04",
+  "likes": 9543,
+  "views": 0,
+  "title": "hyperframes",
+  "what": "HTML scenes rendered to video, a big block catalog",
+  "whatKo": "HTML 장면을 영상으로 만드는 블록 모음이에요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/heygen-com/hyperframes"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/heygen-com/hyperframes",
+    "licence": "Apache-2.0",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "j03",
+  "source": "github",
+  "lane": "ui-micro",
+  "lanes": [
+   "ui-micro",
+   "social-card"
+  ],
+  "author": "airbnb",
+  "url": "https://github.com/airbnb/lottie-web",
+  "date": "2025-09-01",
+  "numbers": "GitHub stars 32786",
+  "recorded": "2026-12-04",
+  "likes": 3278,
+  "views": 0,
+  "title": "lottie-web",
+  "what": "After Effects animations played on the web",
+  "whatKo": "애프터이펙트 애니메이션을 웹에서 틀어요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/airbnb/lottie-web"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/airbnb/lottie-web",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "j04",
+  "source": "github",
+  "lane": "ui-micro",
+  "lanes": [
+   "ui-micro"
+  ],
+  "author": "LottieFiles",
+  "url": "https://github.com/LottieFiles/dotlottie-web",
+  "date": "2026-12-03",
+  "numbers": "GitHub stars 968",
+  "recorded": "2026-12-04",
+  "likes": 96,
+  "views": 0,
+  "title": "dotlottie-web",
+  "what": "Fast Lottie player for the web",
+  "whatKo": "빠른 로티 플레이어예요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/LottieFiles/dotlottie-web"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/LottieFiles/dotlottie-web",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "j05",
+  "source": "github",
+  "lane": "deck",
+  "lanes": [
+   "deck",
+   "docs"
+  ],
+  "author": "motion-canvas",
+  "url": "https://github.com/motion-canvas/motion-canvas",
+  "date": "2026-07-02",
+  "numbers": "GitHub stars 20724",
+  "recorded": "2026-12-04",
+  "likes": 2072,
+  "views": 0,
+  "title": "motion-canvas",
+  "what": "Vector animation in TypeScript",
+  "whatKo": "타입스크립트로 만드는 벡터 애니메이션이에요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/motion-canvas/motion-canvas"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/motion-canvas/motion-canvas",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "j06",
+  "source": "github",
+  "lane": "landing",
+  "lanes": [
+   "landing"
+  ],
+  "author": "theatre-js",
+  "url": "https://github.com/theatre-js/theatre",
+  "date": "2024-08-14",
+  "numbers": "GitHub stars 13228",
+  "recorded": "2026-12-04",
+  "likes": 1322,
+  "views": 0,
+  "title": "theatre",
+  "what": "Keyframe editor for the web and three.js (core Apache-2.0, studio AGPL)",
+  "whatKo": "웹과 three.js 키프레임 편집기예요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/theatre-js/theatre"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/theatre-js/theatre",
+    "licence": "Apache-2.0",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "j07",
+  "source": "github",
+  "lane": "landing",
+  "lanes": [
+   "landing",
+   "social-card"
+  ],
+  "author": "shader-effects-inc",
+  "url": "https://github.com/shader-effects-inc/shaders",
+  "date": "2026-11-30",
+  "numbers": "GitHub stars 6123",
+  "recorded": "2026-12-04",
+  "likes": 612,
+  "views": 0,
+  "title": "shaders",
+  "what": "About 200 WebGPU shader effects as components",
+  "whatKo": "셰이더 효과 200여 개를 부품으로 써요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/shader-effects-inc/shaders"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/shader-effects-inc/shaders",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "j08",
+  "source": "github",
+  "lane": "docs",
+  "lanes": [
+   "docs",
+   "deck"
+  ],
+  "author": "maloyan",
+  "url": "https://github.com/maloyan/manim-web",
+  "date": "2026-11-22",
+  "numbers": "GitHub stars 531",
+  "recorded": "2026-12-04",
+  "likes": 53,
+  "views": 0,
+  "title": "manim-web",
+  "what": "Manim in TypeScript: maths animations in the browser",
+  "whatKo": "브라우저에서 도는 수학 애니메이션이에요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/maloyan/manim-web"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/maloyan/manim-web",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "docs/flow-diagram"
+ },
+ {
+  "id": "j09",
+  "source": "github",
+  "lane": "deck",
+  "lanes": [
+   "deck",
+   "social-card"
+  ],
+  "author": "Remocn",
+  "url": "https://github.com/Remocn/remocn",
+  "date": "2026-12-03",
+  "numbers": "GitHub stars 2082",
+  "recorded": "2026-12-04",
+  "likes": 208,
+  "views": 0,
+  "title": "remocn",
+  "what": "Transitions, backgrounds and scenes for Remotion",
+  "whatKo": "리모션용 전환, 배경, 장면 모음이에요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/Remocn/remocn"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/Remocn/remocn",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "j10",
+  "source": "github",
+  "lane": "ui-micro",
+  "lanes": [
+   "ui-micro",
+   "landing"
+  ],
+  "author": "iart-ai",
+  "url": "https://github.com/iart-ai/web-animation-skills",
+  "date": "2026-11-11",
+  "numbers": "GitHub stars 129",
+  "recorded": "2026-12-04",
+  "likes": 12,
+  "views": 0,
+  "title": "web-animation-skills",
+  "what": "Agent skills for GSAP, SVG, Lottie, page transitions",
+  "whatKo": "GSAP, SVG, 로티, 페이지 전환 스킬이에요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/iart-ai/web-animation-skills"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/iart-ai/web-animation-skills",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "j11",
+  "source": "github",
+  "lane": "landing",
+  "lanes": [
+   "landing",
+   "deck"
+  ],
+  "author": "Leonxlnx",
+  "url": "https://github.com/Leonxlnx/cinetic",
+  "date": "2026-11-29",
+  "numbers": "GitHub stars 1684",
+  "recorded": "2026-12-04",
+  "likes": 168,
+  "views": 0,
+  "title": "cinetic",
+  "what": "Directs a launch film like a short movie, copy first",
+  "whatKo": "런칭 영상을 짧은 영화처럼 연출해요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/Leonxlnx/cinetic"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/Leonxlnx/cinetic",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "j12",
+  "source": "github",
+  "lane": "deck",
+  "lanes": [
+   "deck",
+   "social-card"
+  ],
+  "author": "Tejashmakwana",
+  "url": "https://github.com/Tejashmakwana/motionmaxxing",
+  "date": "2026-10-06",
+  "numbers": "GitHub stars 1979",
+  "recorded": "2026-12-04",
+  "likes": 197,
+  "views": 0,
+  "title": "motionmaxxing",
+  "what": "Easing and spacing in numbers so motion looks designed",
+  "whatKo": "이징과 간격을 숫자로 정해 디자이너 손맛을 내요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/Tejashmakwana/motionmaxxing"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/Tejashmakwana/motionmaxxing",
+    "licence": "Apache-2.0",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "j13",
+  "source": "github",
+  "lane": "social-card",
+  "lanes": [
+   "social-card",
+   "deck"
+  ],
+  "author": "howseen-ai",
+  "url": "https://github.com/howseen-ai/claude-motion-design",
+  "date": "2026-10-04",
+  "numbers": "GitHub stars 924",
+  "recorded": "2026-12-04",
+  "likes": 92,
+  "views": 0,
+  "title": "claude-motion-design",
+  "what": "Motion design in HTML + Playwright + ffmpeg",
+  "whatKo": "HTML과 Playwright로 모션 디자인을 만들어요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/howseen-ai/claude-motion-design"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/howseen-ai/claude-motion-design",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "card/shop-promo"
+ },
+ {
+  "id": "j14",
+  "source": "github",
+  "lane": "landing",
+  "lanes": [
+   "landing"
+  ],
+  "author": "pmndrs",
+  "url": "https://github.com/pmndrs/glyph",
+  "date": "2026-12-03",
+  "numbers": "GitHub stars 416",
+  "recorded": "2026-12-04",
+  "likes": 41,
+  "views": 0,
+  "title": "glyph",
+  "what": "Sharp type inside web graphics",
+  "whatKo": "웹 그래픽 속 글자를 선명하게 그려요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/pmndrs/glyph"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/pmndrs/glyph",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "j15",
+  "source": "github",
+  "lane": "deck",
+  "lanes": [
+   "deck",
+   "social-card"
+  ],
+  "author": "lemomo-ai",
+  "url": "https://github.com/lemomo-ai/lemo-opuscar",
+  "date": "2026-11-26",
+  "numbers": "GitHub stars 25008",
+  "recorded": "2026-12-04",
+  "likes": 2500,
+  "views": 0,
+  "title": "lemo-opuscar",
+  "what": "99 film styles made in code (isometric, paper cut, ink)",
+  "whatKo": "코드로 만든 영화 스타일 99종이에요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/lemomo-ai/lemo-opuscar"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/lemomo-ai/lemo-opuscar",
+    "licence": "NOASSERTION",
+    "reuse": false
+   }
+  ],
+  "verdict": "idea",
+  "note": "collected by AI Mentor Jay; licence NOASSERTION: use as an idea, or install it as a dependency under its own licence",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "j16",
+  "source": "github",
+  "lane": "product-page",
+  "lanes": [
+   "product-page",
+   "landing"
+  ],
+  "author": "Vincentwei1021",
+  "url": "https://github.com/Vincentwei1021/video-shotcraft",
+  "date": "2026-12-02",
+  "numbers": "GitHub stars 24669",
+  "recorded": "2026-12-04",
+  "likes": 2466,
+  "views": 0,
+  "title": "video-shotcraft",
+  "what": "Product promo recipes",
+  "whatKo": "제품 홍보 레시피 모음이에요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/Vincentwei1021/video-shotcraft"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/Vincentwei1021/video-shotcraft",
+    "licence": "Apache-2.0",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "product-page/detail"
+ },
+ {
+  "id": "j17",
+  "source": "github",
+  "lane": "ui-micro",
+  "lanes": [
+   "ui-micro",
+   "landing"
+  ],
+  "author": "motiondivision",
+  "url": "https://github.com/motiondivision/motion",
+  "date": "2026-12-03",
+  "numbers": "GitHub stars 36061",
+  "recorded": "2026-12-04",
+  "likes": 3606,
+  "views": 0,
+  "title": "motion",
+  "what": "Springs, layout animation, gestures for the web",
+  "whatKo": "웹의 스프링, 레이아웃, 제스처 애니메이션이에요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/motiondivision/motion"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/motiondivision/motion",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "j18",
+  "source": "github",
+  "lane": "ui-micro",
+  "lanes": [
+   "ui-micro",
+   "social-card"
+  ],
+  "author": "juliangarnier",
+  "url": "https://github.com/juliangarnier/anime",
+  "date": "2026-12-01",
+  "numbers": "GitHub stars 75485",
+  "recorded": "2026-12-04",
+  "likes": 7548,
+  "views": 0,
+  "title": "anime",
+  "what": "Light JavaScript animation engine",
+  "whatKo": "가벼운 자바스크립트 애니메이션 엔진이에요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/juliangarnier/anime"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/juliangarnier/anime",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "j19",
+  "source": "github",
+  "lane": "deck",
+  "lanes": [
+   "deck"
+  ],
+  "author": "hakimel",
+  "url": "https://github.com/hakimel/reveal.js",
+  "date": "2026-09-30",
+  "numbers": "GitHub stars 72680",
+  "recorded": "2026-12-04",
+  "likes": 7268,
+  "views": 0,
+  "title": "reveal.js",
+  "what": "The HTML presentation framework",
+  "whatKo": "HTML 발표 프레임워크예요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/hakimel/reveal.js"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/hakimel/reveal.js",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "j20",
+  "source": "github",
+  "lane": "landing",
+  "lanes": [
+   "landing"
+  ],
+  "author": "darkroomengineering",
+  "url": "https://github.com/darkroomengineering/lenis",
+  "date": "2026-12-03",
+  "numbers": "GitHub stars 17621",
+  "recorded": "2026-12-04",
+  "likes": 1762,
+  "views": 0,
+  "title": "lenis",
+  "what": "Smooth scroll",
+  "whatKo": "부드러운 스크롤이에요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/darkroomengineering/lenis"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/darkroomengineering/lenis",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "j21",
+  "source": "github",
+  "lane": "deck",
+  "lanes": [
+   "deck"
+  ],
+  "author": "gitbrent",
+  "url": "https://github.com/gitbrent/PptxGenJS",
+  "date": "2025-11-28",
+  "numbers": "GitHub stars 6440",
+  "recorded": "2026-12-04",
+  "likes": 644,
+  "views": 0,
+  "title": "PptxGenJS",
+  "what": "Real PowerPoint files from JavaScript",
+  "whatKo": "자바스크립트로 진짜 파워포인트 파일을 만들어요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/gitbrent/PptxGenJS"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/gitbrent/PptxGenJS",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "j22",
+  "source": "github",
+  "lane": "ui-micro",
+  "lanes": [
+   "ui-micro",
+   "dashboard-data"
+  ],
+  "author": "barvian",
+  "url": "https://github.com/barvian/number-flow",
+  "date": "2026-09-20",
+  "numbers": "GitHub stars 7864",
+  "recorded": "2026-12-04",
+  "likes": 786,
+  "views": 0,
+  "title": "number-flow",
+  "what": "Numbers that roll digit by digit",
+  "whatKo": "숫자가 자리마다 굴러가요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/barvian/number-flow"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/barvian/number-flow",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "j23",
+  "source": "github",
+  "lane": "ui-micro",
+  "lanes": [
+   "ui-micro",
+   "social-card"
+  ],
+  "author": "catdad",
+  "url": "https://github.com/catdad/canvas-confetti",
+  "date": "2025-10-25",
+  "numbers": "GitHub stars 12876",
+  "recorded": "2026-12-04",
+  "likes": 1287,
+  "views": 0,
+  "title": "canvas-confetti",
+  "what": "Confetti in the browser",
+  "whatKo": "브라우저에서 종이 꽃가루가 터져요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/catdad/canvas-confetti"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/catdad/canvas-confetti",
+    "licence": "ISC",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "ui/micro-set"
+ },
+ {
+  "id": "j24",
+  "source": "github",
+  "lane": "deck",
+  "lanes": [
+   "deck"
+  ],
+  "author": "zarazhangrui",
+  "url": "https://github.com/zarazhangrui/frontend-slides",
+  "date": "2026-06-23",
+  "numbers": "GitHub stars 33671",
+  "recorded": "2026-12-04",
+  "likes": 3367,
+  "views": 0,
+  "title": "frontend-slides",
+  "what": "Beautiful web slides from a coding agent",
+  "whatKo": "코딩 에이전트로 만드는 웹 슬라이드예요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/zarazhangrui/frontend-slides"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/zarazhangrui/frontend-slides",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "deck/boring-to-wow"
+ },
+ {
+  "id": "j25",
+  "source": "github",
+  "lane": "docs",
+  "lanes": [
+   "docs"
+  ],
+  "author": "cathrynlavery",
+  "url": "https://github.com/cathrynlavery/diagram-design",
+  "date": "2026-12-01",
+  "numbers": "GitHub stars 78653",
+  "recorded": "2026-12-04",
+  "likes": 7865,
+  "views": 0,
+  "title": "diagram-design",
+  "what": "52 diagram types that copy your colours and fonts",
+  "whatKo": "내 색과 글꼴로 그리는 도식 52종이에요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/cathrynlavery/diagram-design"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/cathrynlavery/diagram-design",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "docs/flow-diagram"
+ },
+ {
+  "id": "j26",
+  "source": "github",
+  "lane": "docs",
+  "lanes": [
+   "docs",
+   "deck"
+  ],
+  "author": "nicobailon",
+  "url": "https://github.com/nicobailon/visual-explainer",
+  "date": "2026-11-25",
+  "numbers": "GitHub stars 11440",
+  "recorded": "2026-12-04",
+  "likes": 1144,
+  "views": 0,
+  "title": "visual-explainer",
+  "what": "HTML pages and decks for diagrams and explainers",
+  "whatKo": "도식과 설명 페이지를 HTML로 만들어요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/nicobailon/visual-explainer"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/nicobailon/visual-explainer",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "docs/flow-diagram"
+ },
+ {
+  "id": "j27",
+  "source": "github",
+  "lane": "landing",
+  "lanes": [
+   "landing",
+   "ui-micro"
+  ],
+  "author": "Leonxlnx",
+  "url": "https://github.com/Leonxlnx/taste-skill",
+  "date": "2026-11-26",
+  "numbers": "GitHub stars 125241",
+  "recorded": "2026-12-04",
+  "likes": 12524,
+  "views": 0,
+  "title": "taste-skill",
+  "what": "Art direction and a browser check for agents",
+  "whatKo": "에이전트에게 디자인 감각을 줘요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/Leonxlnx/taste-skill"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/Leonxlnx/taste-skill",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "j28",
+  "source": "github",
+  "lane": "landing",
+  "lanes": [
+   "landing",
+   "ui-micro"
+  ],
+  "author": "pbakaus",
+  "url": "https://github.com/pbakaus/impeccable",
+  "date": "2026-12-04",
+  "numbers": "GitHub stars 121617",
+  "recorded": "2026-12-04",
+  "likes": 12161,
+  "views": 0,
+  "title": "impeccable",
+  "what": "Design vocabulary to steer and review an agent",
+  "whatKo": "에이전트를 이끄는 디자인 말모음이에요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/pbakaus/impeccable"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/pbakaus/impeccable",
+    "licence": "Apache-2.0",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "landing/product-launch"
+ },
+ {
+  "id": "j29",
+  "source": "github",
+  "lane": "landing",
+  "lanes": [
+   "landing",
+   "dashboard-data"
+  ],
+  "author": "nextlevelbuilder",
+  "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+  "date": "2026-12-03",
+  "numbers": "GitHub stars 158282",
+  "recorded": "2026-12-04",
+  "likes": 15828,
+  "views": 0,
+  "title": "ui-ux-pro-max-skill",
+  "what": "Design rules for professional UI",
+  "whatKo": "전문 UI 디자인 규칙 모음이에요",
+  "prompt": null,
+  "promptWhere": null,
+  "code": [
+   "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+  ],
+  "repos": [
+   {
+    "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "licence": "MIT",
+    "reuse": true
+   }
+  ],
+  "verdict": "reuse",
+  "note": "collected by AI Mentor Jay",
+  "recipe": "landing/product-launch"
+ }
+]

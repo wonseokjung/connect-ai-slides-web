@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boring slide to wow</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  .mp-stage { width: 1920px; height: 1080px; background: #FFFFFF; }
+  /* the plain default slide: white, Times title, Arial bullets, a blue link */
+  .bgA { position: absolute; inset: 0; background: #FFFFFF; }
+  .bgB { position: absolute; inset: 0; background: var(--bg); clip-path: inset(0 100% 0 0); }
+  .look-white .bgB { background: #FBF9F5; }
+  .bgB .glow { position: absolute; inset: 0; opacity: 0;
+    background: radial-gradient(60% 70% at 82% 8%, rgba(214,137,42,0.20), transparent 62%), radial-gradient(40% 50% at 8% 100%, rgba(214,137,42,0.08), transparent 70%); }
+  .look-white .bgB .glow { background: radial-gradient(60% 70% at 82% 8%, rgba(214,137,42,0.12), transparent 62%), radial-gradient(40% 50% at 8% 100%, rgba(214,137,42,0.05), transparent 70%); }
+  .bgB canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .bgB .grainbox { position: absolute; inset: 0; }
+
+  .sweep { position: absolute; top: 0; height: 1080px; left: 0; width: 2px; margin-left: -1px; background: var(--gold2); opacity: 0;
+    box-shadow: 0 0 18px 2px rgba(242,180,90,0.55), 0 0 60px 8px rgba(214,137,42,0.25); }
+  .rule { position: absolute; left: 160px; top: 408px; width: 1600px; height: 2px; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); }
+  .vline { position: absolute; top: 486px; width: 1px; height: 290px; background: var(--line); transform-origin: 50% 0; transform: scaleY(0); }
+  .idx { position: absolute; top: 478px; font: 500 22px/1 var(--mono); letter-spacing: 0.24em; color: var(--gold2); opacity: 0; padding-left: 30px; }
+  .look-white .idx { color: var(--gold2); }
+  .cdash { position: absolute; left: 160px; top: 951px; width: 44px; height: 2px; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); }
+
+  /* ghosts: the two layouts, measured once and never seen */
+  .ghost { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+  .ghost [data-k] { display: inline-block; white-space: pre; line-height: 1; }
+  .gA .t { position: absolute; left: 124px; top: 104px; font: 700 68px/1 "Times New Roman", Times, "AppleMyungjo", serif; color: #000; }
+  .gA .bl { position: absolute; left: 150px; font: 400 42px/1 Arial, Helvetica, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #000; }
+  .gA .bl .dot { margin-right: 26px; }
+  .gA .cl { position: absolute; left: 124px; top: 920px; font: 400 32px/1 Arial, Helvetica, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #1F5BD6; text-decoration: underline; }
+  .gB .t { position: absolute; left: 152px; top: 196px; font: 300 168px/1 "Bodoni 72", Didot, "Apple SD Gothic Neo", serif; letter-spacing: -0.01em; color: var(--ink); }
+  .gB .t .hg { font-family: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; font-weight: 200; letter-spacing: -0.03em; }
+  .gB .col { position: absolute; top: 478px; width: 480px; }
+  .gB .col .dline { height: 22px; }
+  .gB .col .gdot { width: 12px; height: 12px; margin-top: 5px; }
+  .gB .col .num { margin-top: 40px; }
+  .gB .col .num [data-k] { font: 400 150px/1 "Bodoni 72", Didot, serif; color: var(--ink); }
+  .gB .col .lab { margin-top: 34px; font: 400 36px/1 var(--sans); color: var(--dim); }
+  .gB .cl { position: absolute; left: 228px; top: 934px; font: 300 40px/1 var(--sans); letter-spacing: -0.01em; color: var(--ivory); }
+  .sx { font-family: var(--sans); font-size: 0.30em; font-weight: 400; margin-left: 0.12em; color: var(--gold2); letter-spacing: 0; }
+
+  /* actors: each word or letter, with its plain look (a) and its new look (b) on top of each other */
+  .actor { position: absolute; transform-origin: 0 0; white-space: pre; line-height: 1; will-change: transform; }
+  .actor > .a, .actor > .b { position: absolute; left: 0; top: 0; white-space: pre; line-height: 1; }
+  .actor > .b { opacity: 0; }
+  .actor .gdotb { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 14px rgba(214,137,42,0.6); }
+</style>
+</head>
+<body class="mp-fixed">
+<div class="mp-stage" id="stage">
+  <div class="bgA"></div>
+  <div class="bgB" id="bgB"><div class="glow" id="glow"></div><canvas id="field" width="1920" height="1080"></canvas><div class="grainbox mp-grain"></div></div>
+  <div class="rule" id="rule"></div>
+  <div class="cdash" id="cdash"></div>
+  <div id="deco"></div>
+  <div id="actors"></div>
+  <div class="sweep" id="sweep"></div>
+  <div class="ghost gA" id="gA" aria-hidden="true"></div>
+  <div class="ghost gB" id="gB" aria-hidden="true"></div>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+  var D = window.DATA, MP = window.MotionPage, esc = MP.esc, $ = function (id) { return document.getElementById(id); };
+  if (D.look === 'white') document.body.classList.add('look-white');
+  var B = (D.bullets || []).slice(0, 3);
+  var dec = function (n) { return (String(n).split('.')[1] || '').length; };
+  var isHangul = function (c) { return /[ㄱ-힝]/.test(c); };
+
+  // 1. the two layouts, built from the same words
+  var chars = Array.from(String(D.title));
+  var gA = '<div class="t">' + chars.map(function (c, i) { return '<span data-k="t' + i + '">' + esc(c) + '</span>'; }).join('') + '</div>';
+  var gB = '<div class="t">' + chars.map(function (c, i) { return '<span data-k="t' + i + '"' + (isHangul(c) ? ' class="hg"' : '') + '>' + esc(c) + '</span>'; }).join('') + '</div>';
+  B.forEach(function (b, i) {
+    var words = String(b.label).split(' '), numTxt = MP.fmt(b.number, dec(b.number));
+    gA += '<div class="bl" style="top:' + (262 + i * 92) + 'px"><span class="dot" data-k="d' + i + '">•</span>' +
+      words.map(function (w, j) { return '<span data-k="w' + i + '_' + j + '">' + esc(w) + '</span>'; }).join(' ') +
+      ' <span data-k="n' + i + '">' + esc(numTxt + (b.suffix || '')) + '</span></div>';
+    gB += '<div class="col" style="left:' + (160 + i * 560) + 'px"><div class="dline"><span class="gdot" data-k="d' + i + '"></span></div>' +
+      '<div class="num"><span data-k="n' + i + '"><span class="nv">' + esc(numTxt) + '</span><span class="sx">' + esc(b.suffix || '') + '</span></span></div>' +
+      '<div class="lab">' + words.map(function (w, j) { return '<span data-k="w' + i + '_' + j + '">' + esc(w) + '</span>'; }).join(' ') + '</div></div>';
+  });
+  gA += '<div class="cl"><span data-k="c">' + esc(D.closing) + '</span></div>';
+  gB += '<div class="cl"><span data-k="c">' + esc(D.closing) + '</span></div>';
+  $('gA').innerHTML = gA; $('gB').innerHTML = gB;
+
+  // the quiet frame of the new slide: column numbers and thin dividers
+  var deco = '';
+  B.forEach(function (b, i) {
+    deco += '<div class="idx" style="left:' + (160 + i * 560) + 'px">' + ('0' + (i + 1)).slice(-2) + '</div>';
+    if (i) deco += '<div class="vline" style="left:' + (160 + i * 560 - 50) + 'px"></div>';
+  });
+  $('deco').innerHTML = deco;
+  if (D.sample) { var s = document.createElement('div'); s.className = 'mp-sample'; s.textContent = 'SAMPLE'; $('stage').appendChild(s); }
+
+  document.fonts.ready.then(build);
+
+  function build() {
+    var st = $('stage').getBoundingClientRect();
+    var rect = function (el) { var r = el.getBoundingClientRect(); return { x: r.left - st.left, y: r.top - st.top, w: r.width, h: r.height }; };
+    var css = function (el) { return getComputedStyle(el); };
+    var A = {}, keys = [];
+    $('gA').querySelectorAll('[data-k]').forEach(function (el) { A[el.dataset.k] = el; keys.push(el.dataset.k); });
+    var actors = {};
+    keys.forEach(function (k) {
+      var a = A[k], b = $('gB').querySelector('[data-k="' + k + '"]'); if (!b) return;
+      var ra = rect(a), rb = rect(b), ca = css(a), cb = css(b), dot = k.charAt(0) === 'd';
+      var fa = parseFloat(ca.fontSize), fb = dot ? fa : parseFloat(cb.fontSize), s = fa / fb;
+      var el = document.createElement('div'); el.className = 'actor';
+      el.style.left = rb.x + 'px'; el.style.top = rb.y + 'px'; el.style.width = rb.w + 'px'; el.style.height = rb.h + 'px';
+      var la = document.createElement('span'); la.className = 'a'; la.textContent = a.textContent;
+      la.style.cssText = 'font-family:' + ca.fontFamily + ';font-weight:' + ca.fontWeight + ';font-size:' + fb + 'px;color:#000;text-decoration:' + (k === 'c' ? 'underline' : 'none') + ';letter-spacing:' + ca.letterSpacing;
+      if (k === 'c') la.style.color = '#1F5BD6';
+      var lb = document.createElement('span'); lb.className = 'b';
+      if (dot) { lb.innerHTML = '<div class="gdotb"></div>'; }
+      else { lb.innerHTML = b.innerHTML; lb.style.cssText = 'font-family:' + cb.fontFamily + ';font-weight:' + cb.fontWeight + ';font-size:' + fb + 'px;color:' + cb.color + ';letter-spacing:' + cb.letterSpacing; }
+      el.appendChild(la); el.appendChild(lb); $('actors').appendChild(el);
+      var x0 = ra.x - rb.x, y0 = ra.y - rb.y;
+      if (dot) { la.style.left = ((rb.w - ra.w) / 2) + 'px'; la.style.top = ((rb.h - ra.h) / 2) + 'px'; x0 = (ra.x + ra.w / 2) - (rb.x + rb.w / 2); y0 = (ra.y + ra.h / 2) - (rb.y + rb.h / 2); }
+      gsap.set(el, { x: x0, y: y0, scale: s });
+      actors[k] = { el: el, a: la, b: lb, cx: ra.x + ra.w / 2 };
+    });
+
+    var ink = getComputedStyle($('stage')).getPropertyValue('--ink').trim() || '#F6F3EC';
+    var dim = getComputedStyle($('stage')).getPropertyValue('--dim').trim() || '#bbb';
+    var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+    tl.to({}, { duration: 1.5 });                                   // the plain slide holds (1.5 s): nobody expects anything
+
+    // 2. a thin gold cursor line sweeps; behind it the slide turns to night, every word it passes changes colour
+    // it starts as a text caret blinking after the title, the way an untouched slide waits in an editor
+    var tA = rect($('gA').querySelector('.t')), T0 = 1.75, SW = 1.1, sweepEase = gsap.parseEase('power2.inOut');
+    gsap.set('#sweep', { x: tA.x + tA.w + 8, top: tA.y - 4, height: tA.h + 8, backgroundColor: '#000000', boxShadow: 'none', opacity: 1 });
+    tl.set('#sweep', { opacity: 0 }, 0.5).set('#sweep', { opacity: 1 }, 1.0)
+      .to('#sweep', { x: 0, top: 0, height: 1080, backgroundColor: '#F2B45A', boxShadow: '0 0 18px 2px rgba(242,180,90,0.55), 0 0 60px 8px rgba(214,137,42,0.25)', duration: 0.42, ease: 'expo.inOut' }, 1.33)
+      .fromTo('#sweep', { x: 0 }, { x: 1920, duration: SW, ease: 'power2.inOut', immediateRender: false }, T0)
+      .fromTo('#bgB', { clipPath: 'inset(0px 1920px 0px 0px)' }, { clipPath: 'inset(0px 0px 0px 0px)', duration: SW, ease: 'power2.inOut' }, T0)
+      .to('#sweep', { opacity: 0, duration: 0.25, ease: 'none' }, T0 + SW - 0.12);
+    var passAt = function (x) { var lo = 0, hi = 1, f = Math.max(0, Math.min(1, x / 1920)); for (var i = 0; i < 24; i++) { var m = (lo + hi) / 2; if (sweepEase(m) < f) lo = m; else hi = m; } return T0 + SW * lo; };
+    Object.keys(actors).forEach(function (k) {
+      var A = actors[k]; if (k.charAt(0) === 'd') return;
+      tl.to(A.a, { color: k === 'c' ? dim : ink, duration: 0.18, ease: 'none' }, passAt(A.cx));
+    });
+    Object.keys(actors).forEach(function (k) { if (k.charAt(0) === 'd') tl.to(actors[k].a, { color: ink, duration: 0.18, ease: 'none' }, passAt(actors[k].cx)); });
+
+    // bullets leave from the bottom up (the lowest first), so no word ever has to pass through another
+    // 3. the same words fly to their new places and change their type on the way (FLIP)
+    var fly = function (A, t, dur) {
+      dur = dur || 1.5;
+      tl.to(A.el, { x: 0, y: 0, scale: 1, duration: dur, ease: 'expo.inOut' }, t)
+        .to(A.a, { opacity: 0, duration: dur * 0.24, ease: 'power1.inOut' }, t + dur * 0.36)
+        .to(A.b, { opacity: 1, duration: dur * 0.3, ease: 'power1.inOut' }, t + dur * 0.34);
+    };
+    chars.forEach(function (c, i) { if (actors['t' + i]) fly(actors['t' + i], 2.95 + (chars.length - 1 - i) * 0.045, 1.5); });
+    B.forEach(function (b, i) {
+      var t = 2.45 + (B.length - 1 - i) * 0.28, words = String(b.label).split(' ');
+      fly(actors['d' + i], t, 1.4);
+      words.forEach(function (w, j) { fly(actors['w' + i + '_' + j], t + 0.05, 1.45); });   // the label moves as one group
+      var N = actors['n' + i], tn = t + 0.12;
+      tl.to(N.el, { x: 0, y: 0, scale: 1, duration: 1.5, ease: 'expo.inOut' }, tn)
+        .to(N.a, { opacity: 0, duration: 0.3, ease: 'power1.in' }, tn + 0.2)
+        .to(N.b, { opacity: 1, duration: 0.45, ease: 'power1.out' }, tn + 0.5)
+        .add(MP.count(N.b.querySelector('.nv'), 0, b.number, 2.0, { decimals: dec(b.number), ease: 'expo.out' }), tn + 0.4);
+    });
+
+    // 4. the new slide settles: a gold rule draws, numbers and dividers arrive, a soft light field opens
+    tl.to('#rule', { scaleX: 1, duration: 1.3, ease: 'expo.inOut' }, 4.15)
+      .to('#glow', { opacity: 1, duration: 2.4, ease: 'power2.inOut' }, 2.6)
+      .to('#field', { opacity: 1, duration: 2.4, ease: 'power2.inOut' }, 3.2)
+      .to('.idx', { opacity: 1, duration: 0.7, stagger: 0.12 }, 4.9)
+      .from('.idx', { x: -14, duration: 0.9, stagger: 0.12, ease: 'expo.out' }, 4.9)
+      .to('.vline', { scaleY: 1, duration: 1.1, stagger: 0.12, ease: 'expo.inOut' }, 4.95);
+
+    // 5. the closing line lands last: the old blue link becomes the quiet last word of the slide
+    fly(actors.c, 5.85, 1.6);
+    tl.to('#cdash', { scaleX: 1, duration: 0.9, ease: 'expo.out' }, 7.0)
+      .to({}, { duration: 1.4 });
+
+    // light field: slow gold dust that only lives on the new slide (a pure function of time)
+    var cv = $('field'), cx = cv.getContext('2d'), R = MP.rand(11), P = [];
+    for (var i = 0; i < 70; i++) P.push({ x: R() * 1920, y: R() * 1080, r: 0.6 + R() * 1.8, v: 6 + R() * 18, ph: R() * 6.28, a: 0.15 + R() * 0.45 });
+    MP.onSeek(function (t) {
+      cx.clearRect(0, 0, 1920, 1080);
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i], y = ((p.y - p.v * t) % 1080 + 1080) % 1080, x = p.x + Math.sin(t * 0.35 + p.ph) * 22;
+        var near = Math.max(0, 1 - Math.hypot(x - 1600, y - 80) / 1500);
+        cx.globalAlpha = p.a * (0.25 + 0.75 * near) * (0.5 + 0.5 * Math.sin(t * 1.3 + p.ph) ** 2);
+        cx.fillStyle = i % 3 ? '#F2B45A' : '#D6892A';
+        cx.beginPath(); cx.arc(x, y, p.r, 0, 6.283); cx.fill();
+      }
+      cx.globalAlpha = 1;
+    });
+
+    MP.ready({ timeline: tl, hold: 1.0, stills: [{ t: 1.0, name: 'before' }, { t: 99, name: 'after' }] });
+  }
+</script>
+</body>
+</html>

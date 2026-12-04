@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story countdown</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  .mp-stage { width: 1080px; height: 1920px; }
+  /* story UI covers the top 220 px (progress bars, profile) and the bottom 300 px (reply box): no key words there */
+  .glow { position: absolute; left: 50%; top: 640px; width: 1400px; height: 1100px; margin: -550px 0 0 -700px; background: radial-gradient(closest-side, rgba(214,137,42,0.20), rgba(214,137,42,0.05) 55%, transparent); }
+  .look-white .glow { background: radial-gradient(closest-side, rgba(214,137,42,0.12), rgba(214,137,42,0.03) 55%, transparent); }
+  canvas#dust { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .brand { position: absolute; left: 0; right: 0; top: 262px; display: flex; justify-content: center; align-items: center; gap: 18px; font: 600 24px/1 var(--sans); letter-spacing: 0.42em; color: var(--ivory); }
+  .brand svg { width: 20px; height: 20px; flex: none; }
+  .brand span { margin-right: -0.42em; }
+  .kicker { position: absolute; left: 0; right: 0; top: 318px; text-align: center; font: 500 26px/1 var(--sans); letter-spacing: 0.5em; color: var(--gold); text-indent: 0.5em; }
+
+  .horizon { position: absolute; top: 650px; height: 1px; opacity: 0.6; }
+  #hzL { left: 40px; background: linear-gradient(90deg, transparent, var(--gold)); transform-origin: 100% 50%; }
+  #hzR { right: 40px; background: linear-gradient(90deg, var(--gold), transparent); transform-origin: 0% 50%; }
+  .hero { position: absolute; left: 0; right: 0; top: 420px; height: 460px; display: flex; justify-content: center; align-items: center; gap: 34px; }
+  .dl { font-family: var(--serif); font-size: 290px; line-height: 1; color: var(--ivory); transform: translateY(-6px); }
+  .dash { width: 74px; height: 9px; background: var(--gold); flex: none; }
+  .card { position: relative; height: 460px; flex: none; perspective: 1800px; }
+  .half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .half.top { top: 0; border-radius: 26px 26px 0 0; background: linear-gradient(180deg, #221D17, #18140F); transform-origin: 50% 100%; }
+  .half.bot { bottom: 0; border-radius: 0 0 26px 26px; background: linear-gradient(180deg, #120F0B, #0E0C09); transform-origin: 50% 0%; }
+  .look-white .half.top { background: linear-gradient(180deg, #FFFFFF, #F6F3EE); }
+  .look-white .half.bot { background: linear-gradient(180deg, #F1EDE6, #ECE7DF); }
+  .half i { position: absolute; left: 0; right: 0; height: 460px; font: normal 400 360px/460px var(--serif); text-align: center; color: var(--ink); letter-spacing: -0.02em; }
+  .half.bot i { top: -230px; }
+  .half .shade { position: absolute; inset: 0; background: #000; opacity: 0; }
+  .look-white .half .shade { background: #6B5A44; }
+  .frame { position: absolute; inset: 0; border-radius: 26px; border: 1px solid var(--line); pointer-events: none; }
+  .look-white .card { filter: drop-shadow(0 34px 50px rgba(60, 44, 20, 0.14)); }
+  .hinge { position: absolute; left: 0; right: 0; top: 229px; height: 2px; background: var(--bg); }
+  .notch { position: absolute; top: 222px; width: 5px; height: 16px; border-radius: 3px; background: var(--gold); }
+  .sheen { position: absolute; inset: 0; border-radius: 26px; overflow: hidden; pointer-events: none; }
+  .sheen b { position: absolute; top: -20%; bottom: -20%; width: 120px; left: -200px; background: linear-gradient(90deg, transparent, rgba(242,180,90,0.30), transparent); transform: skewX(-18deg); }
+
+  .count { position: absolute; left: 0; right: 0; top: 920px; text-align: center; font: 500 24px/1 var(--sans); letter-spacing: 0.5em; text-indent: 0.5em; color: var(--dim); }
+  .info { position: absolute; left: 90px; right: 90px; top: 1010px; text-align: center; }
+  .event { font: 700 84px/1.16 var(--sans); letter-spacing: -0.035em; color: var(--ink); }
+  .wm { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.02em 0.08em; margin-bottom: -0.08em; }
+  .wi { display: inline-block; }
+  .rule { width: 120px; height: 2px; margin: 46px auto 0; background: var(--gold); }
+  .date { margin-top: 40px; font: 500 42px/1.1 var(--sans); letter-spacing: 0.06em; color: var(--ivory); white-space: pre; }
+  .place { margin-top: 18px; font: 400 34px/1.25 var(--sans); color: var(--dim); }
+  .line { margin-top: 40px; font: 500 38px/1.3 var(--sans); color: var(--ivory); }
+
+  .pill { position: absolute; left: 50%; top: 1506px; height: 100px; display: flex; align-items: center; gap: 20px; padding: 0 56px 0 46px; border-radius: 50px; background: rgba(214,137,42,0.10); white-space: nowrap; }
+  .look-white .pill { background: #111111; }
+  .pill .tx { font: 600 34px/1 var(--sans); letter-spacing: -0.01em; color: var(--ink); }
+  .look-white .pill .tx { color: #FFFFFF; }
+  .pill svg.bell { width: 40px; height: 40px; flex: none; transform-origin: 50% 12%; }
+  .pill svg.bell path { fill: none; stroke: var(--gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .pill svg.edge { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  .pill svg.edge rect { fill: none; stroke: var(--gold); stroke-width: 2; }
+  .ripple { position: absolute; inset: 0; border-radius: 50px; border: 1.5px solid var(--gold); opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body class="mp-fixed">
+<div class="mp-stage mp-grain" id="stage">
+  <div class="glow" id="glow"></div>
+  <canvas id="dust" width="1080" height="1920"></canvas>
+  <div class="brand" id="brandRow"><svg viewBox="0 0 20 20"><path d="M10 1.5 18.5 10 10 18.5 1.5 10Z" fill="none" stroke="#D6892A" stroke-width="1.6"/><path d="M10 6.5 13.5 10 10 13.5 6.5 10Z" fill="#D6892A"/></svg><span id="brand"></span></div>
+  <div class="kicker" id="kicker"></div>
+  <div class="horizon" id="hzL"></div><div class="horizon" id="hzR"></div>
+  <div class="hero" id="hero">
+    <div class="dl" id="dl">D</div>
+    <div class="dash" id="dash"></div>
+    <div class="card" id="card" role="img">
+      <div class="half top" aria-hidden="true"><i id="sTop"></i><div class="shade" id="shTop"></div></div>
+      <div class="half bot" aria-hidden="true"><i id="sBot"></i><div class="shade" id="shBot"></div></div>
+      <div class="half top" id="lTop" aria-hidden="true"><i id="fTop"></i><div class="shade" id="shLT"></div></div>
+      <div class="half bot" id="lBot" aria-hidden="true"><i id="fBot"></i><div class="shade" id="shLB"></div></div>
+      <div class="hinge"></div><div class="notch" style="left:-2px"></div><div class="notch" style="right:-2px"></div>
+      <div class="frame"></div>
+      <div class="sheen"><b id="sheen"></b></div>
+    </div>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="info">
+    <div class="event" id="event"></div>
+    <div class="rule" id="rule"></div>
+    <div class="date" id="date"></div>
+    <div class="place" id="place"></div>
+    <div class="line" id="line"></div>
+  </div>
+  <div class="pill" id="pill">
+    <svg class="edge" id="edge"><rect id="edgeRect" x="0" y="0" rx="50" ry="50"/></svg>
+    <svg class="bell" id="bell" viewBox="0 0 24 24"><path d="M12 3.2c-3 0-5.2 2.3-5.2 5.3v3.4L5 15.6h14l-1.8-3.7V8.5c0-3-2.2-5.3-5.2-5.3Z"/><path d="M10 18.3a2 2 0 0 0 4 0"/><path d="M12 1.6v1.6"/></svg>
+    <span class="tx" id="cta"></span>
+    <div class="ripple" id="ripple"></div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+  var D = window.DATA, MP = window.MotionPage, $ = function (id) { return document.getElementById(id); };
+  var white = D.look === 'white';
+  if (white) document.body.classList.add('look-white');
+  $('brand').textContent = D.brand || ''; $('kicker').textContent = D.kicker || ''; $('count').textContent = D.countLabel || '';
+  $('date').textContent = D.date || ''; $('place').textContent = D.place || ''; $('line').textContent = D.line || ''; $('cta').textContent = D.cta || '';
+  $('event').innerHTML = String(D.event || '').split(/\s+/).filter(Boolean).map(function (w) { return '<span class="wm"><span class="wi">' + MP.esc(w) + '</span></span>'; }).join(' ');
+  if (D.sample) { var sm = document.createElement('div'); sm.className = 'mp-sample'; sm.textContent = 'SAMPLE'; $('stage').appendChild(sm); }
+
+  // ---- the numbers the card flips through: from -> dday (at most 6 flips, so it never drags)
+  var dday = Math.max(0, Math.round(Number(D.dday) || 0));
+  var from = Math.round(Number(D.from)); if (!(from > dday)) from = dday + 4; from = Math.min(from, dday + 6);
+  var vals = []; for (var v = from; v >= dday; v--) vals.push(v === 0 ? String(D.dayWord || 'DAY') : String(v));
+  $('card').setAttribute('aria-label', 'D-' + vals[vals.length - 1]);
+  // the card is as wide as its longest value; a word (DAY) gets smaller type
+  var longest = vals.reduce(function (m, s) { return Math.max(m, s.length); }, 1), isWord = /[^0-9]/.test(vals[vals.length - 1]);
+  var fs = isWord ? 170 : longest <= 1 ? 360 : longest === 2 ? 320 : 250;
+  var cardW = Math.round(Math.max(330, longest * fs * (isWord ? 0.74 : 0.6) + 120));
+  $('card').style.width = cardW + 'px';
+  Array.prototype.forEach.call(document.querySelectorAll('.half i'), function (el) { el.style.fontSize = fs + 'px'; });
+  // a wide card (two digits or DAY) leaves less room for the D
+  if (cardW > 460) { $('dl').style.fontSize = '240px'; $('hero').style.gap = '28px'; }
+
+  // a long event name: smaller type, so the words never reach the call to action or the reply box
+  var info = document.querySelector('.info'), efs = 84, stTop = $('stage').getBoundingClientRect().top;
+  while (info.getBoundingClientRect().bottom - stTop > 1440 && efs > 60) { efs -= 4; $('event').style.fontSize = efs + 'px'; }
+  if (info.getBoundingClientRect().bottom - stTop > 1440) { $('rule').style.marginTop = '30px'; $('date').style.marginTop = '28px'; $('line').style.marginTop = '26px'; }
+  // D-DAY: no "days to go" line
+  if (isWord) $('count').style.display = 'none';
+
+  // the gold horizon runs from the edges to the hero, never through the letters
+  var hb = $('dl').getBoundingClientRect(), cb = $('card').getBoundingClientRect(), sb = $('stage').getBoundingClientRect();
+  $('hzL').style.width = Math.max(0, hb.left - sb.left - 40 - 36) + 'px';
+  $('hzR').style.width = Math.max(0, sb.right - cb.right - 40 - 36) + 'px';
+
+  // ---- the flips: each one is a pure function of time (top leaf falls, bottom leaf lands)
+  var F = 0.46, flips = [], t0 = 1.2, gap = [0.10, 0.14, 0.20, 0.28, 0.38, 0.50];
+  var nFlips = vals.length - 1, startAt = 0;
+  for (var k = 0; k < nFlips; k++) { flips.push(t0 + startAt); startAt += F + gap[Math.max(0, gap.length - nFlips + k)]; }
+  var landT = nFlips ? flips[nFlips - 1] + F : t0;
+  var sTop = $('sTop'), sBot = $('sBot'), fTop = $('fTop'), fBot = $('fBot'), lTop = $('lTop'), lBot = $('lBot');
+  var shTop = $('shTop'), shBot = $('shBot'), shLT = $('shLT'), shLB = $('shLB');
+  function drawCard(t) {
+    var done = 0, act = -1, p = 0;
+    for (var i = 0; i < flips.length; i++) { if (t >= flips[i] + F) done = i + 1; else if (t >= flips[i]) { act = i; p = (t - flips[i]) / F; } }
+    if (act < 0) {
+      sTop.textContent = sBot.textContent = vals[done];
+      lTop.style.visibility = lBot.style.visibility = 'hidden';
+      shTop.style.opacity = shBot.style.opacity = 0;
+      return;
+    }
+    var cur = vals[act], nxt = vals[act + 1];
+    sTop.textContent = nxt; sBot.textContent = cur; fTop.textContent = cur; fBot.textContent = nxt;
+    if (p < 0.5) {   // the top leaf falls (gravity: slow, then fast)
+      var q = p / 0.5, a = -90 * q * q;
+      lTop.style.visibility = 'visible'; lBot.style.visibility = 'hidden';
+      lTop.style.transform = 'rotateX(' + a + 'deg)';
+      shLT.style.opacity = 0.55 * q; shTop.style.opacity = 0.45 * (1 - q); shBot.style.opacity = 0;
+    } else {         // the bottom leaf lands and settles
+      var q2 = (p - 0.5) / 0.5, e = 1 - Math.pow(1 - q2, 3), a2 = 90 * (1 - e);
+      lTop.style.visibility = 'hidden'; lBot.style.visibility = 'visible';
+      lBot.style.transform = 'rotateX(' + a2 + 'deg)';
+      shLB.style.opacity = 0.5 * (1 - e); shTop.style.opacity = 0; shBot.style.opacity = 0.35 * (1 - e);
+    }
+  }
+
+  // ---- the pill outline is drawn as one stroke
+  var pill = $('pill'), pw = pill.offsetWidth, ph = pill.offsetHeight, er = $('edgeRect');
+  $('edge').setAttribute('width', pw); $('edge').setAttribute('height', ph);
+  er.setAttribute('width', pw); er.setAttribute('height', ph); er.setAttribute('rx', ph / 2); er.setAttribute('ry', ph / 2);
+  var per = er.getTotalLength ? er.getTotalLength() : 2 * (pw + ph);
+  er.setAttribute('stroke-dasharray', per); er.setAttribute('stroke-dashoffset', per);
+
+  // ---- one timeline (the pill is centred with xPercent so its press stays centred)
+  gsap.set('#pill', { xPercent: -50 });
+  var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  tl.from('#glow', { opacity: 0, scale: 0.8, duration: 1.6, ease: 'power2.out' }, 0)
+    .from('#brandRow', { opacity: 0, y: -16, duration: 0.8 }, 0.15)
+    .from('#kicker', { opacity: 0, letterSpacing: '0.9em', duration: 1.1, ease: 'expo.out' }, 0.3)
+    .from('#dl', { opacity: 0, x: 40, filter: 'blur(10px)', duration: 0.9, ease: 'expo.out' }, 0.55)
+    .from('#dash', { scaleX: 0, transformOrigin: '0% 50%', duration: 0.7, ease: 'expo.out' }, 0.8)
+    .from('#card', { opacity: 0, y: 60, rotationX: -24, transformPerspective: 1600, duration: 1.0, ease: 'expo.out' }, 0.6)
+    .from('#hzL, #hzR', { scaleX: 0, duration: 1.4, ease: 'expo.inOut' }, landT - 0.3)
+    .to('#sheen', { x: cardW + 360, duration: 0.9, ease: 'power2.inOut' }, landT - 0.05)
+    .from('#count', { opacity: 0, y: 14, duration: 0.8 }, landT + 0.1)
+    .from('#event .wi', { yPercent: 110, duration: 0.9, ease: 'expo.out', stagger: 0.08 }, 1.6)
+    .from('#rule', { scaleX: 0, duration: 0.8, ease: 'expo.out' }, 2.2)
+    .from('#date', { opacity: 0, y: 18, duration: 0.7 }, 2.35)
+    .from('#place', { opacity: 0, y: 18, duration: 0.7 }, 2.5)
+    .from('#line', { opacity: 0, filter: 'blur(8px)', duration: 0.8 }, Math.min(2.95, landT))
+    .from('#pill', { opacity: 0, y: 26, duration: 0.8 }, landT + 0.45)
+    .to(er, { attr: { 'stroke-dashoffset': 0 }, duration: 1.1, ease: 'power2.inOut' }, landT + 0.5)
+    .from('#bell', { opacity: 0, scale: 0.6, duration: 0.6, ease: 'expo.out' }, landT + 0.75)
+    .from('#cta', { opacity: 0, x: -14, duration: 0.7 }, landT + 0.8)
+    .to('#bell', { keyframes: [{ rotation: 14, duration: 0.14 }, { rotation: -11, duration: 0.18 }, { rotation: 7, duration: 0.16 }, { rotation: -3, duration: 0.14 }, { rotation: 0, duration: 0.16 }], ease: 'sine.inOut' }, landT + 1.5)
+    .to('#pill', { scale: 0.97, duration: 0.14, ease: 'power2.in' }, landT + 1.85)
+    .to('#pill', { scale: 1, duration: 0.5, ease: 'expo.out' }, landT + 1.99)
+    .fromTo('#ripple', { opacity: 0.8, scale: 1 }, { opacity: 0, scale: 1.16, duration: 1.0, ease: 'power2.out', immediateRender: false }, landT + 1.96)
+    .to({}, { duration: 0.6 });
+
+  // ---- slow gold dust (a pure function of time)
+  var cv = $('dust'), cx = cv.getContext('2d'), R = MP.rand(23), P = [];
+  for (var i = 0; i < 70; i++) P.push({ x: R() * 1080, y: R() * 1920, r: 0.7 + R() * 2.2, v: 10 + R() * 36, ph: R() * 6.28, a: 0.2 + R() * 0.55 });
+  MP.onSeek(function (t) {
+    drawCard(t);
+    cx.clearRect(0, 0, 1080, 1920);
+    var on = Math.min(1, t / 1.4);
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i], y = ((p.y - p.v * t) % 1920 + 1920) % 1920, x = p.x + Math.sin(t * 0.7 + p.ph) * 12;
+      cx.globalAlpha = p.a * on * (0.35 + 0.65 * Math.pow(Math.sin(t * 1.6 + p.ph), 2)) * (white ? 0.7 : 1);
+      cx.fillStyle = i % 3 ? '#F2B45A' : '#D6892A';
+      cx.beginPath(); cx.arc(x, y, p.r, 0, 6.283); cx.fill();
+    }
+    cx.globalAlpha = 1;
+  });
+  MP.ready({ timeline: tl, hold: 1.4, stills: [{ t: 99, name: 'story' }] });
+</script>
+</body>
+</html>

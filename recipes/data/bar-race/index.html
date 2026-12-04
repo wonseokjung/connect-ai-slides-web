@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bar chart race</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  .mp-stage { width: 1920px; height: 1080px; }
+  .glow { position: absolute; right: -12%; top: -38%; width: 70%; height: 90%; background: radial-gradient(50% 50% at 60% 50%, rgba(214,137,42,0.10), transparent 70%); }
+  .look-white .glow { opacity: 0.55; }
+
+  /* header */
+  .head { position: absolute; left: 96px; top: 76px; width: 1100px; }
+  .kicker { font: 500 20px/1 var(--sans); letter-spacing: 0.34em; color: var(--gold); }
+  .title { margin-top: 20px; font: 600 62px/1.08 var(--sans); letter-spacing: -0.02em; color: var(--ink); }
+  .title .m { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 6px; }
+  .title .m span { display: inline-block; }
+  .sub { margin-top: 12px; font: 400 28px/1.3 var(--sans); color: var(--dim); }
+
+  /* the period, big, top right */
+  .when { position: absolute; right: 96px; top: 52px; width: 600px; height: 170px; text-align: right; }
+  .pmask { position: absolute; right: 0; top: 0; width: 600px; height: 150px; overflow: hidden; }
+  .pmask span { position: absolute; right: 0; top: 0; font: 400 136px/150px var(--serif); letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+  .ticks { position: absolute; right: 0; top: 166px; height: 10px; display: flex; gap: 0; align-items: center; }
+  .ticks i { display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--line); }
+  .ptrack { position: absolute; right: 0; top: 170px; height: 2px; background: var(--faint); }
+  .pfill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--gold); transform-origin: 0 50%; }
+  .phead { position: absolute; top: -4px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--gold); }
+
+  .hrule { position: absolute; left: 96px; right: 96px; top: 262px; height: 1px; background: var(--line); transform-origin: 0 50%; }
+
+  /* axis */
+  .axis { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .gl { position: absolute; top: 330px; width: 1px; background: var(--line); }
+  .gl.zero { background: var(--ink); opacity: 0.35; }
+  .gt { position: absolute; top: 290px; width: 160px; margin-left: -80px; text-align: center; font: 400 20px/1 var(--sans); color: var(--dim); }
+
+  /* slots and rows */
+  .slot { position: absolute; left: 96px; width: 60px; font: 400 30px/1 var(--serif); color: var(--dim); }
+  .slot.first { color: var(--gold); }
+  .row { position: absolute; left: 0; top: 0; width: 1920px; }
+  .row .nm { position: absolute; left: 150px; width: 316px; text-align: right; font: 500 30px/1.1 var(--sans); color: var(--dim); white-space: nowrap; }
+  .row.lead .nm { color: var(--ink); }
+  .row .bar { position: absolute; left: 490px; border-radius: 4px 8px 8px 4px; overflow: hidden; }
+  .row .bf { position: absolute; inset: 0; background: var(--ivory); opacity: 0.2; }
+  .look-white .row .bf { opacity: 0.13; }
+  .row .gf { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(214,137,42,0.22), rgba(214,137,42,0.62) 55%, #D6892A); opacity: 0; box-shadow: 0 0 28px rgba(214,137,42,0.25); }
+  .row .gf::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 4px; background: #F2B45A; }
+  .look-white .row .gf { background: linear-gradient(90deg, rgba(214,137,42,0.34), rgba(214,137,42,0.72) 55%, #D6892A); box-shadow: none; }
+  .look-white .row .gf::after { background: #B8741A; }
+  .row .vl { position: absolute; font: 500 30px/1 var(--sans); color: var(--ink); white-space: nowrap; }
+  .row .vl .u { font: 400 22px/1 var(--sans); color: var(--dim); margin-left: 6px; }
+  .ring { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; border: 2px solid var(--gold); opacity: 0; }
+
+  .foot { position: absolute; left: 96px; right: 96px; bottom: 58px; height: 30px; }
+  .src { position: absolute; left: 0; bottom: 0; font: 400 20px/1 var(--sans); color: var(--dim); }
+  .total { position: absolute; right: 0; bottom: 0; font: 400 22px/1 var(--sans); color: var(--dim); white-space: nowrap; }
+  .total b { font: 600 30px/1 var(--sans); color: var(--ink); margin-left: 14px; }
+  .total .u { font: 400 22px/1 var(--sans); color: var(--dim); margin-left: 6px; }
+</style>
+</head>
+<body class="mp-fixed">
+<div class="mp-stage mp-grain" id="stage">
+  <div class="glow"></div>
+  <div class="head">
+    <div class="kicker" id="kicker"></div>
+    <div class="title" id="title"></div>
+    <div class="sub" id="sub"></div>
+  </div>
+  <div class="when" id="when">
+    <div class="pmask num"><span id="pa"></span><span id="pb"></span></div>
+    <div class="ptrack" id="ptrack"><div class="pfill" id="pfill"></div><div class="phead" id="phead"></div></div>
+  </div>
+  <div class="hrule" id="hrule"></div>
+  <div class="axis" id="axis"></div>
+  <div id="slots"></div>
+  <div id="rows"></div>
+  <div class="ring" id="ring"></div>
+  <div class="foot"><div class="src" id="src"></div><div class="total num" id="total"></div></div>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+  var D = window.DATA, MP = window.MotionPage, esc = MP.esc, $ = function (id) { return document.getElementById(id); };
+  if (D.look === 'white') document.body.classList.add('look-white');
+  if (D.sample) { var smk = document.createElement('div'); smk.className = 'mp-sample'; smk.textContent = 'SAMPLE'; $('stage').appendChild(smk); }
+
+  $('kicker').textContent = D.kicker || '';
+  $('title').innerHTML = String(D.title || '').split(' ').map(function (w) { return '<span class="m"><span>' + esc(w) + '</span></span>'; }).join(' ');
+  $('sub').textContent = D.sub || ''; if (!D.sub) $('sub').style.display = 'none';
+  $('src').textContent = D.source || '';
+  var unit = D.unit || '', dec = D.decimals || 0;
+
+  // ---- data: items x frames, running total when accumulate is on ----
+  var items = (D.items || []).slice(0, 10), N = items.length;
+  var frames = (D.frames || []).slice(0, 24), F = frames.length;
+  var V = [], run = items.map(function () { return 0; });
+  frames.forEach(function (fr) {
+    var row = items.map(function (_, i) { var v = Number((fr.values || [])[i]) || 0; return D.accumulate ? (run[i] += v) : v; });
+    V.push(row);
+  });
+  // rank of every item in every frame (biggest first, ties keep the item order)
+  var RK = V.map(function (row) {
+    var ord = row.map(function (v, i) { return i; }).sort(function (a, b) { return row[b] - row[a] || a - b; });
+    var rk = []; ord.forEach(function (it, r) { rk[it] = r; }); return rk;
+  });
+
+  // ---- layout ----
+  var top0 = 340, area = 640, rowH = Math.min(80, area / Math.max(1, N)), barH = Math.round(rowH * 0.6);
+  var X0 = 490, MAXW = 1130;
+  function slotY(r) { return top0 + r * rowH; }
+  $('slots').innerHTML = items.map(function (_, r) {
+    return '<div class="slot num' + (r === 0 ? ' first' : '') + '" style="top:' + (slotY(r) + rowH / 2 - 15) + 'px">' + String(r + 1).padStart(2, '0') + '</div>';
+  }).join('');
+  $('rows').innerHTML = items.map(function (name, i) {
+    return '<div class="row" id="r' + i + '" style="height:' + rowH + 'px">' +
+      '<div class="nm" style="top:' + (rowH / 2 - 17) + 'px">' + esc(name) + '</div>' +
+      '<div class="bar" id="b' + i + '" style="top:' + ((rowH - barH) / 2) + 'px;height:' + barH + 'px"><div class="bf" id="bf' + i + '"></div><div class="gf" id="gf' + i + '"></div></div>' +
+      '<div class="vl num" id="v' + i + '" style="top:' + (rowH / 2 - 15) + 'px"><span class="vn"></span>' + (unit ? '<span class="u">' + esc(unit) + '</span>' : '') + '</div></div>';
+  }).join('');
+  var axisTop = 330, axisBot = top0 + N * rowH + 4;
+
+  // the period track: one dot per period
+  var trackW = Math.min(560, Math.max(240, (F - 1) * 44));
+  $('ptrack').style.width = trackW + 'px';
+  var dots = ''; for (var k = 0; k < F; k++) dots += '<i style="position:absolute;top:-1px;left:' + (F > 1 ? k * trackW / (F - 1) - 2 : 0) + 'px;width:4px;height:4px;border-radius:50%;background:var(--line)"></i>';
+  $('ptrack').insertAdjacentHTML('afterbegin', dots);
+
+  // ---- the picture as a pure function of S = {p, g, spot} ----
+  var S = { p: 0, g: 0, spot: 0, roll: 0 };
+  function sm(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+  function io(x) { x = Math.max(0, Math.min(1, x)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function niceSteps(max) { var out = [], p = Math.pow(10, Math.floor(Math.log10(Math.max(1, max))) - 1); for (var e = 0; e < 4; e++, p *= 10) [1, 2, 5].forEach(function (f) { out.push(f * p); }); return out; }
+  var gridEls = {};
+  function gridAt(val, x, op) {
+    var g = gridEls[val];
+    if (!g) {
+      g = gridEls[val] = { l: document.createElement('div'), t: document.createElement('div') };
+      g.l.className = 'gl' + (val === 0 ? ' zero' : ''); g.l.style.height = (axisBot - axisTop) + 'px';
+      g.t.className = 'gt num'; g.t.textContent = MP.fmt(val);
+      $('axis').appendChild(g.l); $('axis').appendChild(g.t);
+    }
+    g.used = true;
+    g.l.style.left = x.toFixed(1) + 'px'; g.t.style.left = x.toFixed(1) + 'px';
+    g.l.style.opacity = (val === 0 ? 1 : op * 0.9).toFixed(3); g.t.style.opacity = op.toFixed(3);
+  }
+  var pa = $('pa'), pb = $('pb');
+  function draw() {
+    if (!F || !N) return;
+    var p = Math.max(0, Math.min(F - 1, S.p)), k = Math.min(F - 2, Math.floor(p)), f = F > 1 ? p - k : 0;
+    if (F === 1) k = 0;
+    // each step: hold on the exact totals of the shown period, then the label rolls and the values move to the next period's exact totals
+    var fv = Math.max(0, Math.min(1, (f - 0.3) / 0.7));
+    var a = V[k], b = V[Math.min(F - 1, k + 1)], ra = RK[k], rb = RK[Math.min(F - 1, k + 1)], e = io(fv);
+    var raw = items.map(function (_, i) { return a[i] + (b[i] - a[i]) * fv; });
+    var vals = raw.map(function (v) { return v * S.g; });
+    var ys = items.map(function (_, i) { return slotY(ra[i] + (rb[i] - ra[i]) * e); });
+    var vmax = Math.max.apply(null, raw.concat([1e-9]));
+    var scale = MAXW / Math.max(vmax, 1e-9);
+    // grid: steps fade in and out as the scale grows, so lines slide instead of jumping
+    for (var key in gridEls) gridEls[key].used = false;
+    if (S.g > 0) {
+      var steps = niceSteps(vmax), want = {};
+      steps.forEach(function (c) {
+        var n = vmax / c, op = sm((n - 1.6) / 1.4) * sm((7.5 - n) / 2.0);
+        if (op <= 0.01) return;
+        for (var v = c; v <= vmax * 0.985; v += c) { var kk = Math.round(v * 1e6) / 1e6; want[kk] = Math.max(want[kk] || 0, op); }
+      });
+      gridAt(0, X0, 1);
+      for (var w in want) { var x = X0 + Number(w) * scale; var fade = sm((X0 + MAXW - x) / 60); gridAt(Number(w), x, want[w] * fade * S.g); }
+    }
+    for (var key2 in gridEls) if (!gridEls[key2].used) { gridEls[key2].l.style.opacity = 0; gridEls[key2].t.style.opacity = 0; }
+    // rows
+    var topY = slotY(0);
+    items.forEach(function (_, i) {
+      var row = $('r' + i), w = Math.max(0, vals[i] * scale);
+      row.style.transform = 'translateY(' + ys[i].toFixed(2) + 'px)';
+      $('b' + i).style.width = w.toFixed(1) + 'px';
+      var v = $('v' + i); v.style.left = (X0 + w + 18).toFixed(1) + 'px';
+      v.firstChild.textContent = MP.fmt(vals[i], dec); v.style.opacity = Math.min(1, S.g * 2.5).toFixed(3);
+      row.style.zIndex = String(Math.round(raw[i] / Math.max(vmax, 1e-9) * 1000));
+      var lead = Math.max(0, 1 - Math.abs(ys[i] - topY) / rowH);
+      $('gf' + i).style.opacity = lead.toFixed(3);
+      $('bf' + i).style.opacity = ((D.look === 'white' ? 0.18 : 0.28) * (1 - S.spot * 0.25)).toFixed(3);
+      row.classList.toggle('lead', lead > 0.5);
+      // while two rows pass each other, the one being overtaken steps back so the words never sit on top of each other
+      var near = 1e9;
+      items.forEach(function (_, j) { if (j !== i && vals[j] > vals[i] - 1e-9 && j !== i) near = Math.min(near, Math.abs(ys[j] - ys[i])); });
+      var op = near > 1e8 ? 1 : 0.15 + 0.85 * sm((near - rowH * 0.15) / (rowH * 0.55));
+      row.style.opacity = op.toFixed(3);
+    });
+    // the period rolls up in the middle of each step
+    var cur = frames[k] ? frames[k].period : '', nxt = frames[Math.min(F - 1, k + 1)] ? frames[Math.min(F - 1, k + 1)].period : cur;
+    var r = F > 1 ? io((f - 0.3) / 0.4) : 0;
+    if (p >= F - 1) { cur = frames[F - 1].period; nxt = cur; r = 0; }
+    pa.textContent = cur; pb.textContent = nxt;
+    var intro = S.roll;
+    // the mask clips the rolling label; it also fades, so a label outside the mask is never seen (or measured)
+    var oa = (-110 * r) + 110 * (1 - intro), ob = 110 * (1 - r);
+    pa.style.transform = 'translateY(' + oa.toFixed(2) + '%)'; pa.style.opacity = Math.max(0, 1 - Math.abs(oa) / 70).toFixed(3);
+    pb.style.transform = 'translateY(' + ob.toFixed(2) + '%)'; pb.style.opacity = Math.max(0, 1 - Math.abs(ob) / 70).toFixed(3);
+    pb.style.visibility = r > 0 ? 'visible' : 'hidden';
+    var pr = F > 1 ? p / (F - 1) : 1;
+    $('pfill').style.width = (pr * trackW).toFixed(1) + 'px'; $('phead').style.left = (pr * trackW).toFixed(1) + 'px';
+    // total
+    if (D.totalLabel) { var tot = vals.reduce(function (s, v) { return s + v; }, 0); $('total').innerHTML = esc(D.totalLabel) + '<b>' + MP.fmt(tot, dec) + '</b>' + (unit ? '<span class="u">' + esc(unit) + '</span>' : ''); }
+    // the end ring sits on the leader's bar end
+    var li = 0; items.forEach(function (_, i) { if (vals[i] > vals[li]) li = i; });
+    var ring = $('ring'); ring.style.left = (X0 + vals[li] * scale).toFixed(1) + 'px'; ring.style.top = (ys[li] + rowH / 2).toFixed(1) + 'px';
+  }
+
+  // ---- one timeline ----
+  var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  tl.from('#kicker', { opacity: 0, letterSpacing: '0.6em', duration: 1.0 }, 0.1)
+    .from('#title .m span', { yPercent: 110, duration: 0.9, stagger: 0.08, ease: 'expo.out' }, 0.2)
+    .from('#sub', { opacity: 0, y: 14, duration: 0.8 }, 0.55)
+    .to(S, { roll: 1, duration: 0.9, ease: 'expo.out' }, 0.35)
+    .from('#ptrack', { opacity: 0, scaleX: 0, transformOrigin: '100% 50%', duration: 0.9, ease: 'expo.out' }, 0.6)
+    .from('#hrule', { scaleX: 0, duration: 1.2, ease: 'expo.inOut' }, 0.4)
+    .from('.slot', { opacity: 0, x: -14, duration: 0.6, stagger: 0.05 }, 0.8)
+    .from('.row .nm', { opacity: 0, x: -20, duration: 0.6, stagger: 0.05 }, 0.85)
+    .to(S, { g: 1, duration: 1.2, ease: 'power3.inOut' }, 0.9)
+    .from('.foot', { opacity: 0, duration: 0.8 }, 1.3);
+  var race0 = 2.3, step = D.step || 0.8, raceDur = Math.max(0, F - 1) * step;
+  tl.to(S, { p: Math.max(0, F - 1), duration: raceDur, ease: 'none' }, race0);
+  var tEnd = race0 + raceDur;
+  tl.to(S, { spot: 1, duration: 0.9, ease: 'power2.out' }, tEnd + 0.1)
+    .fromTo('#ring', { scale: 1, opacity: 0.95 }, { scale: 4.2, opacity: 0, duration: 1.3, ease: 'power2.out', immediateRender: false }, tEnd + 0.15)
+    .to({}, { duration: 1.4 }, tEnd + 0.2);
+  tl.eventCallback('onUpdate', draw);
+  MP.onSeek(draw);
+  draw();
+
+  MP.ready({ timeline: tl, hold: 0.8, stills: [{ t: 99, name: 'race' }] });
+</script>
+</body>
+</html>

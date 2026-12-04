@@ -7,17 +7,31 @@
 
 # connect-ai-slides-web
 
-**An AI presentation automation agent for solo founders and creators. Give it a few lines, and you get a deck that moves and a real PowerPoint file. Your old PPT works too.**
+**An AI motion design automation agent for solo founders and creators. It takes motion graphics out of video: Instagram carousels, email banners, a shop TV, dashboards, landing pages and real PowerPoint files that move.**
 
 [![I gave it a deck I made in 2017, and the same words came back as a deck that moves](docs/showcase/v04/hero.webp)](docs/showcase/v04/hero.mp4)
 
 ```bash
-npx github:wonseokjung/connect-ai-slides-web install-skill
+npx github:wonseokjung/connect-ai-slides-web install
 ```
 
 Paste that line into your agent's chat (Claude Code, Codex, Antigravity, Cursor) and ask it to install it. Then open a new chat and say: "Make a deck about my shop." Got an old PPT? Say: "Remake this PPT so it moves."
 
 You need [Node.js](https://nodejs.org) 18.18 or newer, Chrome and a coding agent. With ffmpeg, the motion goes into PowerPoint as video clips. Use the agent you already have; this tool itself needs no paid API key.
+
+## 0.7: motion graphics, beyond video (lesson 8)
+
+Motion graphics are not only for video. The same motion makes an Instagram carousel, an email banner, the menu on a shop TV, a YouTube dashboard, a button, a landing page and a PowerPoint file. So the agent has a new name: the AI Motion Design Agent.
+
+[![19 recipes, recorded as they play](docs/showcase/v07/hero.webp)](docs/showcase/v07/hero.mp4)
+
+- 19 recipes plus the PowerPoint deck from before. Cards: milestone, quote (4 text animations), customer review, shop carousel, before and after, Instagram story countdown. Email banner GIF. UI micro-interactions. Docs: diagram, timeline, AI company org chart. Data: YouTube channel dashboard, bar chart race. Signs: shop menu, seminar waiting screen. Pages: store product detail page, product launch page, course page. Decks: a boring slide that wakes up
+- One folder each: `index.html` (the motion) and `data.js` (your words and numbers). It opens by double click and can go on any web host as it is
+- `shot` records it frame by frame at its real size to mp4, png and gif. `check` measures the real screen: words cut off, words on top of words, sideways scroll
+- A library of 117 community works comes with it: 88 posts that took off on X and Threads from 2026-11-20 to 12-04 and 29 repos I collected. Each one says who made it, its licence, and whether we can adapt the code (reuse), only learn from the idea (idea), or the author shared the prompt (prompt)
+- `find "what you want"` picks the recipe and the works that fit. Fresh finds come from your own browser (ELDO or Ego Lite), read only: no likes, follows or replies
+
+See them all: [the motion catalog](https://wonseokjung.github.io/connect-ai-slides-web/motion/)
 
 ## 0.6: every slide leads with a picture or motion
 

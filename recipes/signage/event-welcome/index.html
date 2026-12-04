@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event welcome screen</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  .mp-stage { width: 1920px; height: 1080px; }
+  canvas#field { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .vignette { position: absolute; inset: 0; background: radial-gradient(110% 90% at 40% 50%, transparent 55%, rgba(0,0,0,0.5)); pointer-events: none; }
+  .look-white .vignette { background: radial-gradient(110% 90% at 40% 50%, transparent 60%, rgba(214,137,42,0.05)); }
+
+  .top { position: absolute; left: 120px; right: 120px; top: 78px; height: 40px; }
+  .kicker { position: absolute; left: 0; top: 8px; display: flex; align-items: center; gap: 18px; font: 600 22px/1 var(--sans); letter-spacing: 0.42em; color: var(--gold); }
+  .kicker i { width: 12px; height: 12px; border-radius: 6px; background: var(--gold); position: relative; }
+  .kicker i::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--gold); opacity: var(--ring, 0); transform: scale(var(--rs, 1)); }
+  .date { position: absolute; right: 0; top: 8px; font: 500 22px/1 var(--sans); letter-spacing: 0.3em; color: var(--dim); }
+  .hair { position: absolute; left: 120px; right: 120px; top: 146px; height: 1px; background: var(--line); }
+
+  .title { position: absolute; left: 120px; width: 920px; top: 206px; font: 700 84px/1.14 var(--sans); letter-spacing: -0.035em; color: var(--ink); }
+  .notes { position: absolute; left: 122px; width: 900px; top: 436px; height: 52px; overflow: hidden; }
+  .note { position: absolute; left: 0; right: 0; top: 0; font: 400 32px/52px var(--sans); color: var(--dim); white-space: nowrap; }
+
+  .sl { position: absolute; left: 124px; top: 572px; font: 600 22px/1 var(--sans); letter-spacing: 0.5em; color: var(--gold); }
+  .clock { position: absolute; left: 110px; top: 606px; height: 260px; display: flex; align-items: center; color: var(--ink); font-family: var(--serif); font-size: 250px; line-height: 1; }
+  .slot { position: relative; width: 0.6em; height: 1.04em; overflow: hidden; }
+  .slot b { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-weight: 400; line-height: 1.04em; }
+  .colon { width: 0.34em; text-align: center; color: var(--gold); transform: translateY(-0.06em); }
+  .ticks { position: absolute; left: 124px; top: 902px; width: 862px; height: 24px; }
+  .ticks i { position: absolute; top: 0; width: 2px; height: 14px; background: var(--gold); border-radius: 1px; }
+  .ticks i.m { height: 24px; top: -5px; }
+
+  .divider { position: absolute; left: 1112px; top: 214px; width: 1px; height: 712px; background: var(--line); transform-origin: 50% 0; }
+
+  .agenda { position: absolute; left: 1190px; right: 120px; top: 206px; }
+  .ak { font: 600 22px/1 var(--sans); letter-spacing: 0.5em; color: var(--gold); }
+  .at { margin-top: 22px; font: 600 40px/1.15 var(--sans); letter-spacing: -0.02em; color: var(--ink); }
+  .list { position: relative; margin-top: 44px; }
+  .row { position: relative; height: 112px; border-top: 1px solid var(--line); }
+  .row:last-child { border-bottom: 1px solid var(--line); }
+  .row .tm { position: absolute; left: 30px; top: 50%; transform: translateY(-50%); font: 500 30px/1 var(--sans); letter-spacing: 0.04em; color: var(--dim); }
+  .row .nm { position: absolute; left: 156px; right: 24px; top: 50%; transform: translateY(-50%); font: 500 34px/1.2 var(--sans); letter-spacing: -0.02em; color: var(--ivory); white-space: nowrap; }
+  .row.past .tm, .row.past .nm { opacity: 0.42; }
+  .row.cur { background: linear-gradient(90deg, rgba(214,137,42,0.14), rgba(214,137,42,0.02) 75%); overflow: hidden; }
+  .look-white .row.cur { background: linear-gradient(90deg, rgba(214,137,42,0.11), rgba(214,137,42,0.0) 75%); }
+  .row.cur::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--gold); }
+  .row.cur .tm { color: var(--gold); font-weight: 600; }
+  .row.cur .nm { color: var(--ink); font-weight: 700; }
+  .row .tag { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); height: 42px; padding: 0 18px 0 16px; border: 1.5px solid var(--gold); border-radius: 21px; display: flex; align-items: center; gap: 10px; font: 600 22px/1 var(--sans); color: var(--gold); white-space: nowrap; }
+  .row .tag i { width: 9px; height: 9px; border-radius: 5px; background: var(--gold); }
+  .row .shine { position: absolute; top: 0; bottom: 0; left: -240px; width: 200px; background: linear-gradient(90deg, transparent, rgba(242,180,90,0.16), transparent); transform: skewX(-18deg); pointer-events: none; }
+
+  .foot { position: absolute; left: 120px; right: 120px; top: 962px; height: 44px; border-top: 1px solid var(--line); }
+  .wifi { position: absolute; left: 0; top: 30px; display: flex; align-items: center; gap: 16px; font: 500 28px/1 var(--sans); color: var(--ivory); white-space: nowrap; }
+  .wifi svg { width: 34px; height: 34px; flex: none; }
+  .wifi svg path { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; }
+  .wifi .lb, .host .lb { font: 600 20px/1 var(--sans); letter-spacing: 0.3em; color: var(--gold); }
+  .wifi .lb { letter-spacing: 0.08em; font-size: 24px; }
+  .wifi .pw { color: var(--dim); margin-left: 18px; }
+  .host { position: absolute; right: 0; top: 30px; display: flex; align-items: center; gap: 20px; font: 500 28px/1 var(--sans); color: var(--ivory); white-space: nowrap; }
+</style>
+</head>
+<body class="mp-fixed">
+<div class="mp-stage mp-grain" id="stage">
+  <canvas id="field" width="1920" height="1080"></canvas>
+  <div class="vignette"></div>
+  <div class="top"><div class="kicker" id="kickerRow"><i id="liveDot"></i><span id="kicker"></span></div><div class="date" id="date"></div></div>
+  <div class="hair"></div>
+  <div class="title" id="title"></div>
+  <div class="notes" id="notes"></div>
+  <div class="sl" id="sl"></div>
+  <div class="clock num" id="clock" role="timer">
+    <span class="slot" aria-hidden="true"><b id="a0"></b><b id="b0"></b></span><span class="slot" aria-hidden="true"><b id="a1"></b><b id="b1"></b></span>
+    <span class="colon" id="colon">:</span>
+    <span class="slot" aria-hidden="true"><b id="a2"></b><b id="b2"></b></span><span class="slot" aria-hidden="true"><b id="a3"></b><b id="b3"></b></span>
+  </div>
+  <div class="ticks" id="ticks"></div>
+  <div class="divider"></div>
+  <div class="agenda"><div class="ak" id="ak"></div><div class="at" id="at"></div><div class="list" id="list"></div></div>
+  <div class="foot">
+    <div class="wifi"><svg viewBox="0 0 34 34"><path d="M4 13.5a19 19 0 0 1 26 0"/><path d="M8.6 18.2a12.5 12.5 0 0 1 16.8 0"/><path d="M13 22.8a6 6 0 0 1 8 0"/><path d="M17 27.2h0.01" stroke-width="3.2"/></svg><span class="lb" id="wl"></span><span id="wifi"></span><span class="pw" id="pw"></span></div>
+    <div class="host"><span class="lb" id="hl"></span><span id="host"></span></div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+  var D = window.DATA, MP = window.MotionPage, $ = function (id) { return document.getElementById(id); };
+  var white = D.look === 'white';
+  if (white) document.body.classList.add('look-white');
+  $('kicker').textContent = D.kicker || ''; $('date').textContent = D.date || ''; $('sl').textContent = D.startsLabel || '';
+  $('title').innerHTML = String(D.title || '').split('\n').map(MP.esc).join('<br>');
+  $('ak').textContent = D.agendaKicker || ''; $('at').textContent = D.agendaTitle || '';
+  $('wl').textContent = D.wifiLabel || ''; $('wifi').textContent = D.wifi || ''; $('pw').textContent = D.wifiPass ? 'PW  ' + D.wifiPass : '';
+  $('hl').textContent = D.hostLabel || ''; $('host').textContent = D.host || '';
+  var notes = (D.notes || []).filter(Boolean);
+  $('notes').innerHTML = notes.map(function (m, i) { return '<div class="note" id="n' + i + '">' + MP.esc(m) + '</div>'; }).join('');
+  var items = (D.agenda || []).slice(0, 5), cur = Math.max(0, Math.min(items.length - 1, Number(D.current) || 0));
+  $('list').innerHTML = items.map(function (it, i) {
+    return '<div class="row' + (i === cur ? ' cur' : i < cur ? ' past' : '') + '" id="r' + i + '"><div class="tm num">' + MP.esc(it.time) + '</div><div class="nm">' + MP.esc(it.title) + '</div>' +
+      (i === cur ? '<div class="tag" id="tag"><i id="tagDot"></i>' + MP.esc(D.currentTag || '') + '</div><div class="shine" id="shine"></div>' : '') + '</div>';
+  }).join('');
+  if (D.sample) { var sm = document.createElement('div'); sm.className = 'mp-sample'; sm.textContent = 'SAMPLE'; $('stage').appendChild(sm); }
+
+  // 3 items get taller rows, 5 items shorter ones, so the list always ends near the clock's line
+  var RH = items.length <= 3 ? 136 : items.length >= 5 ? 98 : 112;
+  Array.prototype.forEach.call(document.querySelectorAll('.row'), function (r) { r.style.height = RH + 'px'; });
+  // a long agenda title shrinks so it never runs into the tag
+  Array.prototype.forEach.call(document.querySelectorAll('.row'), function (r) {
+    var nm = r.querySelector('.nm'), tag = r.querySelector('.tag'), room = r.offsetWidth - 156 - 24 - (tag ? tag.offsetWidth + 24 : 0), f = 34;
+    nm.style.right = 'auto';
+    while (nm.offsetWidth > room && f > 26) { f -= 2; nm.style.fontSize = f + 'px'; }
+  });
+  // a long title gets smaller type, so the clock always has its room
+  var tf = 84; while ($('title').offsetHeight > 210 && tf > 60) { tf -= 4; $('title').style.fontSize = tf + 'px'; }
+
+  // 60 ticks: one for every second left in this minute
+  var ticks = [];
+  for (var i = 0; i < 60; i++) { var e = document.createElement('i'); e.style.left = Math.round(i * 860 / 59) + 'px'; if (i % 15 === 0) e.className = 'm'; $('ticks').appendChild(e); ticks.push(e); }
+
+  // ---- one loop of L seconds. Everything that moves (except the clock itself) repeats exactly, so frame L is frame 0
+  var L = Math.max(15, notes.length * 5), NT = notes.length ? L / notes.length : L;
+  var tl = gsap.timeline({ paused: true });
+  notes.forEach(function (m, k) { if (k) gsap.set('#n' + k, { yPercent: 100, autoAlpha: 0 }); });
+  if (notes.length > 1) notes.forEach(function (m, k) {
+    var t = (k + 1) * NT - 0.6, nx = (k + 1) % notes.length;
+    tl.to('#n' + k, { yPercent: -100, autoAlpha: 0, duration: 0.6, ease: 'expo.inOut' }, t)
+      .fromTo('#n' + nx, { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: 'expo.inOut', immediateRender: false }, t);
+  });
+  // the lit item: a slow sheen passes twice per loop
+  if ($('shine')) for (var s = 0; s < 2; s++) tl.fromTo('#shine', { x: 0 }, { x: 1000, duration: 1.6, ease: 'power2.inOut', immediateRender: false }, s * L / 2 + 1.2);
+  tl.to({}, { duration: Math.max(0, L - tl.duration()) });
+
+  // ---- the clock: a pure function of time (capture: startsIn - t; live page: real time)
+  var startsIn = Math.max(0, Math.min(5999, Math.round(Number(D.startsIn) || 0)));
+  var t0 = performance.now();
+  var target = null;
+  if (D.live && !MP.capture && D.startAt) { var hm = String(D.startAt).split(':').map(Number), d = new Date(); d.setHours(hm[0] || 0, hm[1] || 0, 0, 0); target = d.getTime(); }
+  var A = [$('a0'), $('a1'), $('a2'), $('a3')], B = [$('b0'), $('b1'), $('b2'), $('b3')];
+  function digits(s) { s = Math.max(0, s); var m = Math.floor(s / 60), x = s % 60; return [Math.floor(m / 10) % 10, m % 10, Math.floor(x / 10), x % 10].map(String); }
+  function easeOut(x) { return 1 - Math.pow(1 - x, 4); }
+  var cs = getComputedStyle(document.body), FAINT = white ? 'rgba(30,28,24,0.14)' : 'rgba(235,226,210,0.16)';
+  function drawClock(t) {
+    var e, S, ph;
+    if (target != null) { var r = Math.max(0, (target - Date.now()) / 1000); S = Math.ceil(r); ph = S > 0 ? 1 - (r - Math.floor(r)) : 1; if (r === Math.floor(r)) ph = 1; }
+    else { e = MP.capture ? t : (performance.now() - t0) / 1000; S = Math.max(0, startsIn - Math.floor(e)); ph = e - Math.floor(e); if (startsIn - Math.floor(e) <= 0) ph = 1; }
+    var now = digits(S), prev = digits(S + 1), q = Math.min(1, ph / 0.42), k = easeOut(q);
+    if (Math.floor(S) === startsIn && target == null) q = k = 1;   // the first second: nothing to roll from
+    for (var i = 0; i < 4; i++) {
+      if (now[i] !== prev[i] && k < 1) {
+        A[i].textContent = prev[i]; B[i].textContent = now[i];
+        A[i].style.transform = 'translateY(' + (-100 * k) + '%)'; A[i].style.opacity = 1 - k;
+        B[i].style.transform = 'translateY(' + (100 * (1 - k)) + '%)'; B[i].style.opacity = k;
+      } else {
+        A[i].textContent = now[i]; A[i].style.transform = 'none'; A[i].style.opacity = 1; B[i].style.opacity = 0; B[i].textContent = '';
+      }
+    }
+    $('clock').setAttribute('aria-label', now[0] + now[1] + ':' + now[2] + now[3]);
+    // ticks: as many lit as seconds left in this minute; the one going out fades
+    var lit = S % 60 === 0 ? (S ? 60 : 0) : S % 60;
+    for (var j = 0; j < 60; j++) {
+      var on = j < lit, fading = j === lit && k < 1 && S > 0;
+      ticks[j].style.background = on || fading ? '#D6892A' : FAINT;
+      ticks[j].style.opacity = fading ? 1 - k : 1;
+    }
+  }
+
+  // ---- the field of gold light and the live dot: whole cycles of L
+  var cv = $('field'), cx = cv.getContext('2d'), R = MP.rand(41), dots = [], orbs = [];
+  for (var j = 0; j < 110; j++) dots.push({ x: R() * 1920, y: R() * 1080, r: 0.7 + R() * 2.0, ax: 10 + R() * 30, ay: 8 + R() * 22, k: 1 + Math.floor(R() * 2), ph: R() * 6.283, tw: 1 + Math.floor(R() * 3), a: 0.15 + R() * 0.45 });
+  orbs = [{ x: 520, y: 700, r: 640, ax: 90, ay: 50, ph: 0.4 }, { x: 1500, y: 420, r: 520, ax: 70, ay: 60, ph: 2.6 }, { x: 980, y: 980, r: 460, ax: 110, ay: 30, ph: 4.4 }];
+  var W = 2 * Math.PI / L, liveRow = $('kickerRow');
+  MP.onSeek(function (t) {
+    drawClock(t);
+    var lt = ((t % L) + L) % L;
+    // the live dot sends out a ring every L/5 seconds
+    var rp = (lt % (L / 5)) / (L / 5);
+    liveRow.style.setProperty('--rs', 1 + rp * 1.1); liveRow.style.setProperty('--ring', (1 - rp) * 0.8);
+    var td = $('tagDot'); if (td) td.style.opacity = 0.45 + 0.55 * Math.pow(Math.cos(W * 5 * lt / 2), 2);
+    cx.clearRect(0, 0, 1920, 1080);
+    for (var i = 0; i < orbs.length; i++) {
+      var o = orbs[i], x = o.x + Math.cos(W * lt + o.ph) * o.ax, y = o.y + Math.sin(W * lt + o.ph) * o.ay;
+      var g = cx.createRadialGradient(x, y, 0, x, y, o.r);
+      g.addColorStop(0, white ? 'rgba(214,137,42,0.08)' : 'rgba(214,137,42,0.11)'); g.addColorStop(1, 'rgba(214,137,42,0)');
+      cx.fillStyle = g; cx.fillRect(x - o.r, y - o.r, o.r * 2, o.r * 2);
+    }
+    for (var i = 0; i < dots.length; i++) {
+      var p = dots[i], x2 = p.x + Math.sin(W * p.k * lt + p.ph) * p.ax, y2 = p.y + Math.cos(W * lt + p.ph) * p.ay;
+      cx.globalAlpha = p.a * (0.35 + 0.65 * Math.pow(Math.sin(W * p.tw * lt + p.ph), 2)) * (white ? 0.75 : 1);
+      cx.fillStyle = i % 3 ? '#F2B45A' : '#D6892A';
+      cx.beginPath(); cx.arc(x2, y2, p.r, 0, 6.283); cx.fill();
+    }
+    cx.globalAlpha = 1;
+  });
+  MP.ready({ timeline: tl, hold: 0, stills: [{ t: 3.2, name: 'event-welcome' }] });
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "id": "deck/boring-to-wow",
+  "lane": "deck",
+  "order": 21,
+  "title": "Boring slide that redesigns itself",
+  "titleKo": "스스로 디자인되는 지루한 슬라이드",
+  "what": "A 16:9 slide that opens as the plainest default slide (white, Times title, three Arial bullets, a blue link), holds, then wakes up: a thin gold cursor line sweeps, the slide turns to night, the same words fly to new places and change their type on the way, the bullets become three numbered columns whose numbers count, a gold rule draws, a soft light field opens, the closing line lands. One continuous before and after, about 10 s.",
+  "whatKo": "가장 지루한 기본 슬라이드로 시작해요. 흰 배경, 기본 글꼴 제목, 글머리 기호 세 줄, 파란 링크. 잠깐 멈췄다가 금색 커서 선이 지나가면 슬라이드가 밤으로 바뀌고, 같은 글자들이 새 자리로 날아가며 글꼴이 바뀌어요. 글머리 기호는 숫자가 올라가는 세 칸이 되고, 금색 선이 그어지고, 은은한 빛이 깔리고, 마지막 한 줄이 내려앉아요. 약 10초짜리 하나의 변신이에요.",
+  "size": [1920, 1080],
+  "outputs": ["mp4", "png"],
+  "say": "Make a slide that starts boring and redesigns itself into something beautiful, for my 2026 sales plan.",
+  "sayKo": "2026 영업 전략 슬라이드를 지루한 기본 슬라이드에서 멋지게 스스로 바뀌는 걸로 만들어 줘.",
+  "data": ["title", "bullets", "closing", "look", "sample"],
+  "tags": ["presentation", "slide", "deck", "keynote", "powerpoint", "before after", "redesign", "transformation", "flip", "morph", "title animation", "counter", "sales plan", "pitch", "wow", "opening slide", "talk"],
+  "credits": [
+    {"who": "@fluxxrider (X)", "what": "The Last Boring Slide: a talk that starts as a dull slide and redesigns itself", "url": "https://x.com/fluxxrider/status/2125622238481371372", "licence": "idea (prompt shared in his reply; we wrote our own)"}
+  ]
+}

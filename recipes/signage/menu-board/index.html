@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cafe menu board</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  .mp-stage { width: 1080px; height: 1920px; }
+  canvas#field { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .vignette { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 50%, transparent 55%, rgba(0,0,0,0.55)); pointer-events: none; }
+  .look-white .vignette { background: radial-gradient(120% 80% at 50% 50%, transparent 60%, rgba(214,137,42,0.06)); }
+
+  .head { position: absolute; left: 88px; right: 88px; top: 112px; height: 170px; }
+  .shop { position: absolute; left: 0; top: 0; font: 700 68px/1.1 var(--sans); letter-spacing: -0.03em; color: var(--ink); }
+  .shopEn { position: absolute; left: 2px; top: 106px; font: 500 24px/1 var(--sans); letter-spacing: 0.36em; color: var(--gold); white-space: pre; }
+  .clock { position: absolute; right: 0; top: -6px; display: flex; align-items: flex-start; color: var(--ink); }
+  .clock .hm { font: 400 96px/1 var(--serif); letter-spacing: -0.01em; }
+  .clock .hm i { font-style: normal; display: inline-block; margin: 0 4px; transform: translateY(-6px); }
+  .clock .ss { margin: 12px 0 0 14px; font: 500 30px/1 var(--mono); color: var(--gold); width: 38px; }
+  .date { position: absolute; right: 0; top: 108px; font: 500 24px/1 var(--sans); letter-spacing: 0.3em; color: var(--dim); }
+  .rule { position: absolute; left: 88px; right: 88px; top: 318px; height: 1px; background: var(--line); }
+
+  .sec { position: absolute; left: 88px; right: 88px; top: 404px; }
+  .sec .k { font: 500 24px/1 var(--sans); letter-spacing: 0.42em; color: var(--gold); }
+  .sec .t { margin-top: 26px; font: 600 64px/1.15 var(--sans); letter-spacing: -0.03em; color: var(--ink); }
+
+  .menu { position: absolute; left: 64px; right: 64px; top: 640px; }
+  .row { position: relative; height: 166px; border-bottom: 1px solid var(--line); }
+  .row:first-child { border-top: 1px solid var(--line); }
+  .row .nm { position: absolute; left: 40px; top: 36px; font: 600 50px/1.1 var(--sans); letter-spacing: -0.02em; color: var(--ivory); white-space: nowrap; }
+  .row .en { position: absolute; left: 42px; top: 104px; font: 500 22px/1 var(--sans); letter-spacing: 0.26em; color: var(--dim); white-space: nowrap; }
+  .row .pr { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); font: 400 60px/1 var(--serif); color: var(--ivory); }
+  .hl { position: absolute; left: 0; right: 0; top: 0; height: 166px; border: 1px solid var(--gold); background: linear-gradient(90deg, rgba(214,137,42,0.13), rgba(214,137,42,0.02) 70%); pointer-events: none; }
+  .hl::before { content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 6px; background: var(--gold); }
+  .look-white .hl { background: linear-gradient(90deg, rgba(214,137,42,0.10), rgba(214,137,42,0.0) 70%); }
+  .tag { position: absolute; left: 0; top: 0; height: 44px; padding: 0 20px; border-radius: 22px; border: 1.5px solid var(--gold); display: flex; align-items: center; font: 600 24px/1 var(--sans); color: var(--gold); white-space: nowrap; }
+
+  .ticker { position: absolute; left: 88px; right: 88px; bottom: 120px; height: 110px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 36px; }
+  .ticker .lb { flex: none; font: 600 22px/1 var(--sans); letter-spacing: 0.4em; color: var(--gold); display: flex; align-items: center; gap: 16px; }
+  .ticker .lb::before { content: ""; width: 10px; height: 10px; border-radius: 5px; background: var(--gold); }
+  .ticker .win { position: relative; flex: 1; height: 56px; overflow: hidden; }
+  .ticker .msg { position: absolute; left: 0; right: 0; top: 0; font: 500 36px/56px var(--sans); color: var(--ivory); white-space: nowrap; }
+</style>
+</head>
+<body class="mp-fixed">
+<div class="mp-stage mp-grain" id="stage">
+  <canvas id="field" width="1080" height="1920"></canvas>
+  <div class="vignette"></div>
+  <div class="head">
+    <div class="shop" id="shop"></div>
+    <div class="shopEn" id="shopEn"></div>
+    <div class="clock num"><div class="hm"><span id="hh"></span><i id="colon">:</i><span id="mm"></span></div><div class="ss" id="ss"></div></div>
+    <div class="date" id="date"></div>
+  </div>
+  <div class="rule"></div>
+  <div class="sec"><div class="k" id="mk"></div><div class="t" id="mt"></div></div>
+  <div class="menu" id="menu"><div class="hl" id="hl"></div><div class="tag" id="tag"></div></div>
+  <div class="ticker"><div class="lb" id="nl"></div><div class="win" id="win"></div></div>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+  var D = window.DATA, MP = window.MotionPage, $ = function (id) { return document.getElementById(id); };
+  var white = D.look === 'white';
+  if (white) document.body.classList.add('look-white');
+  $('shop').textContent = D.shop || ''; $('shopEn').textContent = D.shopEn || ''; $('date').textContent = D.date || '';
+  $('mk').textContent = D.menuKicker || ''; $('mt').textContent = D.menuTitle || ''; $('tag').textContent = D.pick || ''; $('nl').textContent = D.noticeLabel || '';
+  var items = (D.items || []).slice(0, 6), notes = D.notices || [];
+  $('menu').insertAdjacentHTML('beforeend', items.map(function (it, i) {
+    return '<div class="row" id="r' + i + '"><div class="nm">' + MP.esc(it.name) + '</div><div class="en">' + MP.esc(it.en) + '</div><div class="pr num">' + MP.esc(it.price) + '</div></div>';
+  }).join(''));
+  $('win').innerHTML = notes.map(function (m, i) { return '<div class="msg" id="m' + i + '">' + MP.esc(m) + '</div>'; }).join('');
+  if (D.sample) { var sm = document.createElement('div'); sm.className = 'mp-sample'; sm.textContent = 'SAMPLE'; $('stage').appendChild(sm); }
+
+  // with 5 items the rows grow a little so the list still fills the screen
+  var RH = items.length <= 5 ? 190 : 166, menuTop = 640;
+  var OFF = 36 + (RH - 166) / 2;   // the name and its English line sit in the middle of the row
+  Array.prototype.forEach.call(document.querySelectorAll('.row'), function (r) { r.style.height = RH + 'px'; r.querySelector('.nm').style.top = OFF + 'px'; r.querySelector('.en').style.top = (OFF + 68) + 'px'; });
+  $('hl').style.height = RH + 'px';
+  // a long name shrinks so the tag still fits before the price
+  var rowW = $('menu').offsetWidth;
+  items.forEach(function (it, i) {
+    var r = $('r' + i), nm = r.querySelector('.nm'), pr = r.querySelector('.pr'), fs = 50;
+    while (40 + nm.offsetWidth + 28 + $('tag').offsetWidth + 40 > rowW - 40 - pr.offsetWidth && fs > 34) { fs -= 2; nm.style.fontSize = fs + 'px'; }
+  });
+
+  var cs = getComputedStyle(document.body), GOLD = '#D6892A', IVORY = cs.getPropertyValue('--ivory').trim() || '#EBE2D2';
+  var tagX = function (i) { return 40 + $('r' + i).querySelector('.nm').offsetWidth + 28; };
+  var tagY = function (i) { var nm = $('r' + i).querySelector('.nm'); return i * RH + OFF + (nm.offsetHeight - 44) / 2; };
+
+  // ---- one loop of L seconds; the last frame equals the first, so a TV can repeat it forever
+  var n = items.length, STEP = 2, L = Math.max(12, n * STEP), MOVE = 0.55;
+  STEP = L / n;
+  var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.inOut' } });
+  gsap.set('#hl', { y: 0 }); gsap.set('#tag', { x: tagX(0), y: tagY(0) });
+  gsap.set('#r0 .pr', { color: GOLD });
+  for (var i = 0; i < n; i++) {
+    var a = (i + 1) * STEP - MOVE, nx = (i + 1) % n;       // leave item i, arrive at the next one exactly on the step
+    tl.to('#tag', { opacity: 0, duration: 0.2, ease: 'power2.in' }, a)
+      .to('#hl', { y: nx * RH, duration: MOVE, ease: 'expo.inOut' }, a)
+      .set('#tag', { x: tagX(nx), y: tagY(nx) }, a + 0.25)
+      .to('#tag', { opacity: 1, duration: 0.25, ease: 'power2.out' }, a + MOVE - 0.25)
+      .to('#r' + i + ' .pr', { color: IVORY, duration: 0.4, ease: 'power2.out' }, a)
+      .to('#r' + nx + ' .pr', { color: GOLD, duration: 0.4, ease: 'power2.out' }, a + MOVE - 0.4)
+      .fromTo('#r' + nx + ' .nm', { x: 0 }, { x: 10, duration: 0.45, ease: 'power3.out', immediateRender: false }, a + MOVE - 0.45)
+      .to('#r' + i + ' .nm', { x: 0, duration: 0.4, ease: 'power3.out' }, a);
+  }
+  // the first item sits 10 px in from the start, like every highlighted one
+  gsap.set('#r0 .nm', { x: 10 });
+
+  // notices: one at a time, each rises in and out; the last hands back to the first at the loop end
+  var NT = notes.length ? L / notes.length : L;
+  notes.forEach(function (m, k) { if (k) gsap.set('#m' + k, { yPercent: 100, autoAlpha: 0 }); });
+  notes.forEach(function (m, k) {
+    if (notes.length < 2) return;
+    var t = (k + 1) * NT - 0.5, nx = (k + 1) % notes.length;
+    tl.to('#m' + k, { yPercent: -100, autoAlpha: 0, duration: 0.5, ease: 'expo.inOut' }, t)
+      .fromTo('#m' + nx, { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.5, ease: 'expo.inOut', immediateRender: false }, t);
+  });
+  tl.to({}, { duration: Math.max(0, L - tl.duration()) });
+
+  // the clock: a pure function of time (a live TV page may start from the real time instead)
+  var p = String(D.time || '09:00:00').split(':').map(Number), base = (p[0] || 0) * 3600 + (p[1] || 0) * 60 + (p[2] || 0);
+  if (D.live && !MP.capture) { var d = new Date(); base = d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds() + d.getMilliseconds() / 1000; }
+  var two = function (x) { return (x < 10 ? '0' : '') + x; }, hh = $('hh'), mm = $('mm'), ss = $('ss'), colon = $('colon');
+
+  // a slow field of gold light: everything moves on whole cycles of L, so frame L is frame 0
+  var cv = $('field'), cx = cv.getContext('2d'), R = MP.rand(11), dots = [], orbs = [];
+  for (var j = 0; j < 120; j++) dots.push({ x: R() * 1080, y: R() * 1920, r: 0.7 + R() * 2.2, ax: 8 + R() * 26, ay: 10 + R() * 34, k: 1 + Math.floor(R() * 2), ph: R() * 6.283, tw: 1 + Math.floor(R() * 3), a: 0.18 + R() * 0.5 });
+  for (var j = 0; j < 4; j++) orbs.push({ x: 140 + R() * 800, y: 300 + R() * 1400, r: 360 + R() * 260, ax: 60 + R() * 80, ay: 80 + R() * 120, ph: R() * 6.283 });
+  var W = 2 * Math.PI / L;
+  MP.onSeek(function (t) {
+    var s = Math.floor(base + t) % 86400;
+    hh.textContent = two(Math.floor(s / 3600)); mm.textContent = two(Math.floor(s / 60) % 60); ss.textContent = two(s % 60);
+    colon.style.opacity = ((base + t) % 1) < 0.5 ? 1 : 0.25;
+    var lt = ((t % L) + L) % L;
+    cx.clearRect(0, 0, 1080, 1920);
+    for (var i = 0; i < orbs.length; i++) {
+      var o = orbs[i], x = o.x + Math.cos(W * lt + o.ph) * o.ax, y = o.y + Math.sin(W * lt + o.ph) * o.ay;
+      var g = cx.createRadialGradient(x, y, 0, x, y, o.r);
+      g.addColorStop(0, white ? 'rgba(214,137,42,0.07)' : 'rgba(214,137,42,0.10)'); g.addColorStop(1, 'rgba(214,137,42,0)');
+      cx.fillStyle = g; cx.fillRect(x - o.r, y - o.r, o.r * 2, o.r * 2);
+    }
+    for (var i = 0; i < dots.length; i++) {
+      var q = dots[i], x = q.x + Math.sin(W * q.k * lt + q.ph) * q.ax, y = q.y + Math.cos(W * lt + q.ph) * q.ay;
+      cx.globalAlpha = q.a * (0.35 + 0.65 * Math.pow(Math.sin(W * q.tw * lt + q.ph), 2)) * (white ? 0.8 : 1);
+      cx.fillStyle = i % 3 ? '#F2B45A' : '#D6892A';
+      cx.beginPath(); cx.arc(x, y, q.r, 0, 6.283); cx.fill();
+    }
+    cx.globalAlpha = 1;
+  });
+  MP.ready({ timeline: tl, hold: 0, stills: [{ t: STEP * 2 - 0.8, name: 'menu-board' }] });
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer review card</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  .mp-stage { width: 1080px; height: 1350px; }
+  .glow { position: absolute; inset: 0; background: radial-gradient(56% 40% at 22% 30%, rgba(214,137,42,0.11), transparent 72%); }
+  .look-white .glow { background: radial-gradient(56% 40% at 22% 30%, rgba(214,137,42,0.07), transparent 72%); }
+  .frame { position: absolute; inset: 40px; border: 1px solid var(--line); pointer-events: none; z-index: 20; }
+
+  .brand { position: absolute; left: 96px; top: 92px; z-index: 30; }
+  .brand b { display: block; font: 600 30px/1.2 var(--sans); color: var(--ink); letter-spacing: -0.01em; }
+  .brand i { display: block; margin-top: 10px; font: 500 20px/1 var(--sans); font-style: normal; letter-spacing: 0.36em; color: var(--dim); }
+  .count { position: absolute; right: 96px; top: 98px; height: 28px; overflow: hidden; z-index: 30; font: 500 22px/28px var(--mono); letter-spacing: 0.12em; color: var(--dim); display: flex; gap: 10px; }
+  .count .roll { position: relative; width: 30px; height: 28px; }
+  .count .roll span { position: absolute; left: 0; top: 0; color: var(--gold); }
+
+  .kicker { position: absolute; left: 96px; top: 300px; font: 500 24px/1 var(--sans); letter-spacing: 0.42em; color: var(--gold); }
+  .qmark { position: absolute; left: 92px; width: 80px; height: 61px; overflow: visible; }
+  .qmark path { fill: var(--gold); }
+  .rule { position: absolute; left: 96px; top: 1046px; width: 72px; height: 2px; background: var(--gold); transform-origin: 0 50%; }
+
+  .rv { position: absolute; inset: 0; z-index: 10; }
+  .stars { position: absolute; left: 96px; top: 352px; display: flex; align-items: center; gap: 14px; }
+  .stars svg { width: 58px; height: 58px; overflow: visible; }
+  .stars path { stroke: var(--gold); stroke-width: 2.2; stroke-linejoin: round; fill: var(--gold); }
+  .stars path.off { stroke: var(--line); fill: none; }
+  .score { margin-left: 22px; font: 400 54px/1 var(--serif); color: var(--ink); letter-spacing: -0.01em; }
+  .score em { font: 400 30px/1 var(--serif); font-style: normal; color: var(--dim); margin-left: 4px; }
+
+  .quote { position: absolute; left: 96px; right: 96px; top: 590px; font: 500 60px/1.42 var(--sans); letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+  .quote .ln { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+  .quote .li { display: inline-block; }
+  .quote .w { position: relative; display: inline-block; }
+  .quote .w.m::after { content: ""; position: absolute; left: 0; right: -0.28em; bottom: 0.04em; height: 0.075em; background: var(--gold); transform-origin: 0 50%; transform: scaleX(var(--u, 0)); z-index: -1; }
+  .quote .w.m.last::after { right: 0; }
+
+  .who { position: absolute; left: 96px; right: 96px; top: 1090px; height: 108px; display: flex; align-items: center; gap: 30px; }
+  .ava { position: relative; width: 104px; height: 104px; flex: none; }
+  .ava svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .ava circle { fill: none; stroke: var(--gold); stroke-width: 1.6; }
+  .ava b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 400 46px/1 var(--serif); color: var(--ink); }
+  .meta { flex: 1; min-width: 0; }
+  .meta .nm { font: 600 40px/1.15 var(--sans); color: var(--ink); letter-spacing: -0.01em; }
+  .meta .pd { margin-top: 10px; font: 400 30px/1.2 var(--sans); color: var(--dim); }
+  .tag { flex: none; padding: 14px 24px; border: 1px solid var(--gold); border-radius: 999px; font: 500 24px/1 var(--sans); color: var(--gold); letter-spacing: 0.02em; }
+</style>
+</head>
+<body class="mp-fixed">
+<div class="mp-stage mp-grain" id="stage">
+  <div class="glow"></div>
+  <div class="frame"></div>
+  <div class="brand"><b id="brand"></b><i id="brandEn"></i></div>
+  <div class="count num" id="count"><div class="roll" id="roll"></div><span>/</span><span id="total"></span></div>
+  <div class="kicker" id="kicker"></div>
+  <div class="rule" id="rule"></div>
+  <div id="reviews"></div>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+  var D = window.DATA, MP = window.MotionPage, esc = MP.esc, $ = function (id) { return document.getElementById(id); };
+  if (D.look === 'white') document.body.classList.add('look-white');
+  var R = (D.reviews || []).slice(0, 3); if (!R.length) R = [{ stars: 5, text: '', name: '' }];
+  var N = R.length;
+
+  $('brand').textContent = D.brand || ''; $('brandEn').textContent = D.brandEn || ''; $('kicker').textContent = D.kicker || '';
+  if (N > 1) {
+    $('total').textContent = '0' + N;
+    $('roll').innerHTML = R.map(function (r, i) { return '<span id="n' + i + '">0' + (i + 1) + '</span>'; }).join('');
+  } else $('count').style.display = 'none';
+
+  // a five-point star, drawn as one path (outline first, then it fills)
+  function star(on) {
+    var p = [], cx = 29, cy = 30, Ro = 28, Ri = 12.6;
+    for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? Ri : Ro; p.push((cx + Math.cos(a) * r).toFixed(2) + ' ' + (cy + Math.sin(a) * r).toFixed(2)); }
+    return '<svg viewBox="0 0 58 58"><path class="' + (on ? 'on' : 'off') + '" pathLength="1" d="M' + p.join(' L') + ' Z"/></svg>';
+  }
+
+  $('reviews').innerHTML = R.map(function (r, i) {
+    var n = Math.max(1, Math.min(5, Math.round(r.stars || 5))), st = '';
+    for (var k = 0; k < 5; k++) st += star(k < n);
+    var name = String(r.name || ''), init = r.initial || Array.from(name.trim())[0] || '';
+    return '<section class="rv" id="r' + i + '">' +
+      '<div class="stars">' + st + '<div class="score num"><span class="sv">0.0</span><em>/ 5</em></div></div>' +
+      '<svg class="qmark" id="qm' + i + '" viewBox="0 0 92 70"><path d="M4 70 L4 40 C4 16 16 4 38 0 L41 9 C27 14 22 23 22 34 L40 34 L40 70 Z"/><path d="M52 70 L52 40 C52 16 64 4 86 0 L89 9 C75 14 70 23 70 34 L88 34 L88 70 Z"/></svg>' +
+      '<div class="quote" id="qt' + i + '"></div>' +
+      '<div class="who"><div class="ava"><svg viewBox="0 0 104 104"><circle pathLength="1" cx="52" cy="52" r="51" transform="rotate(-90 52 52)"/></svg><b>' + esc(init) + '</b></div>' +
+      '<div class="meta"><div class="nm">' + esc(name) + '</div><div class="pd">' + esc(r.product || D.product || '') + '</div></div>' +
+      (r.tag ? '<div class="tag">' + esc(r.tag) + '</div>' : '') + '</div>' +
+      '</section>';
+  }).join('');
+  if (D.sample) { var sm = document.createElement('div'); sm.className = 'mp-sample'; sm.textContent = 'SAMPLE'; $('stage').appendChild(sm); }
+
+  // the review text: words -> measured lines (each line is a mask it rises through); the marked words get an underline
+  function setQuote(el, qm, text, mark) {
+    var words = String(text || '').split(/\s+/).filter(Boolean), s = words.join(' '), at = mark ? s.indexOf(mark) : -1, pos = 0;
+    var html = words.map(function (w) {
+      var a = pos, b = pos + w.length; pos = b + 1;
+      var m = at >= 0 && a < at + mark.length && b > at;
+      return '<span class="w' + (m ? ' m' : '') + '">' + esc(w) + '</span>';
+    }).join(' ');
+    var fs = 64;
+    for (;;) {   // the type gets smaller only if a long review would not fit above the name
+      el.style.fontSize = fs + 'px'; el.innerHTML = html;
+      if (el.offsetHeight <= 360 || fs <= 42) break; fs -= 4;
+    }
+    var rows = [], top = null, ws = Array.prototype.slice.call(el.querySelectorAll('.w')), row = [];
+    ws.forEach(function (w) { if (top === null || Math.abs(w.offsetTop - top) > 6) { rows.push([]); top = w.offsetTop; } rows[rows.length - 1].push(w); });
+    rows.forEach(function (r) { r.forEach(function (w, k) { var nx = r[k + 1]; if (w.classList.contains('m') && (!nx || !nx.classList.contains('m'))) w.classList.add('last'); }); });
+    rows = rows.map(function (r) { return r.map(function (w) { return w.outerHTML; }); });
+    el.innerHTML = rows.map(function (r) { return '<span class="ln"><span class="li">' + r.join(' ') + '</span></span>'; }).join('');
+    var top = Math.round(540 + (470 - el.offsetHeight - 100) / 2) + 100;   // quote mark + text, centred between the stars and the gold rule
+    el.style.top = top + 'px'; qm.style.top = (top - 96) + 'px';
+  }
+
+  document.fonts.ready.then(function () {
+    R.forEach(function (r, i) { setQuote($('qt' + i), $('qm' + i), r.text, r.mark); });
+
+    var SLOT = 5.0, OUT = 0.6, B0 = 0.5;
+    var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+    gsap.set('.stars path', { attr: { 'stroke-dasharray': '1 1', 'stroke-dashoffset': 1 } });
+    gsap.set('.stars path.on', { fillOpacity: 0 });
+    gsap.set('.ava circle', { attr: { 'stroke-dasharray': '1 1', 'stroke-dashoffset': 1 } });
+    for (var i = 1; i < N; i++) gsap.set('#n' + i, { yPercent: 100, autoAlpha: 0 });
+    for (var i = 1; i < N; i++) gsap.set('#r' + i, { autoAlpha: 0 });
+
+    // the frame of the card arrives once
+    tl.from('.brand b', { opacity: 0, y: 14, duration: 0.8 }, 0.05)
+      .from('.brand i', { opacity: 0, letterSpacing: '0.7em', duration: 1.0 }, 0.15)
+      .from('#count', { opacity: 0, duration: 0.6 }, 0.3)
+      .from('#kicker', { opacity: 0, letterSpacing: '0.8em', duration: 1.0 }, 0.1)
+      .from('#rule', { scaleX: 0, duration: 0.9, ease: 'expo.out' }, B0 + 2.0);
+
+    R.forEach(function (r, i) {
+      var b = B0 + i * SLOT, sec = '#r' + i, n = Math.max(1, Math.min(5, Math.round(r.stars || 5)));
+      if (i > 0) tl.set(sec, { autoAlpha: 1 }, b - 0.05);
+      var sv = document.querySelector(sec + ' .sv');
+      tl.to(sec + ' .stars path', { attr: { 'stroke-dashoffset': 0 }, duration: 0.7, stagger: 0.09, ease: 'power2.inOut' }, b)
+        .to(sec + ' .stars path.on', { fillOpacity: 1, duration: 0.45, stagger: 0.09, ease: 'power2.out' }, b + 0.4)
+        .from(sec + ' .stars svg', { scale: 0.6, transformOrigin: '50% 50%', duration: 0.7, stagger: 0.09, ease: 'expo.out' }, b)
+        .from(sec + ' .score', { opacity: 0, x: -12, duration: 0.7 }, b + 0.5)
+        .add(MP.count(sv, 0, n, 1.1, { decimals: 1, ease: 'expo.out' }), b + 0.5)
+        .from(sec + ' .qmark path', { scale: 0.3, opacity: 0, transformOrigin: '50% 100%', duration: 0.8, stagger: 0.08, ease: 'expo.out' }, b + 0.55)
+        .from(sec + ' .quote .li', { yPercent: 112, duration: 0.95, stagger: 0.13, ease: 'expo.out' }, b + 0.75)
+        .fromTo(sec + ' .quote .w.m', { '--u': 0 }, { '--u': 1, duration: 0.55, stagger: 0.12, ease: 'power2.inOut' }, b + 2.0)
+        .to(sec + ' .ava circle', { attr: { 'stroke-dashoffset': 0 }, duration: 1.0, ease: 'power2.inOut' }, b + 2.1)
+        .from(sec + ' .ava b', { opacity: 0, scale: 0.7, duration: 0.7, ease: 'expo.out' }, b + 2.35)
+        .from(sec + ' .meta > div', { opacity: 0, y: 16, duration: 0.7, stagger: 0.1 }, b + 2.35)
+        .from(sec + ' .tag', { opacity: 0, x: 16, duration: 0.7 }, b + 2.6);
+      if (i < N - 1) {   // this review leaves upward, the counter rolls to the next one
+        var o = b + SLOT - OUT;
+        tl.to(sec + ' .stars, ' + sec + ' .qmark, ' + sec + ' .quote .ln, ' + sec + ' .who', { y: -36, opacity: 0, duration: OUT, stagger: 0.04, ease: 'power3.in' }, o)
+          .set(sec, { autoAlpha: 0 }, o + OUT + 0.2)
+          .to('#n' + i, { yPercent: -100, autoAlpha: 0, duration: 0.6, ease: 'expo.inOut' }, o + 0.3)
+          .to('#n' + (i + 1), { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: 'expo.inOut' }, o + 0.3);
+      }
+    });
+    tl.to({}, { duration: 0.2 }, B0 + (N - 1) * SLOT + 3.4);
+
+    var stills = R.map(function (r, i) { return { t: i < N - 1 ? B0 + (i + 1) * SLOT - OUT - 0.1 : tl.duration() + 1.0, name: 'review_' + (i + 1) }; });
+    MP.ready({ timeline: tl, hold: 1.4, stills: stills });
+  });
+</script>
+</body>
+</html>

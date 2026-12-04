@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI company org chart</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  .mp-stage { width: 1920px; height: 1080px; }
+  .glow { position: absolute; left: 50%; top: 30%; width: 1500px; height: 760px; transform: translate(-50%, -50%); background: radial-gradient(50% 50% at 50% 50%, rgba(214,137,42,0.11), transparent 70%); }
+  .look-white .glow { background: radial-gradient(50% 50% at 50% 50%, rgba(214,137,42,0.06), transparent 70%); }
+
+  .head { position: absolute; left: 100px; top: 78px; width: 640px; }
+  .kicker { font: 500 20px/1 var(--sans); letter-spacing: 0.36em; color: var(--gold); }
+  .title { margin-top: 18px; font: 600 50px/1.14 var(--sans); letter-spacing: -0.02em; color: var(--ink); }
+  .title .m { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 6px; }
+  .title .m span { display: inline-block; }
+
+  svg.wires { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  .wires .gw { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .wires .nw { fill: none; stroke: var(--ink); stroke-opacity: 0.26; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .wires .jn { fill: var(--gold); }
+
+  /* the person */
+  .ceo { position: absolute; top: 176px; height: 124px; display: flex; align-items: center; gap: 26px; padding: 0 40px 0 24px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+  .look-white .ceo { box-shadow: 0 18px 40px rgba(30,28,24,0.07); }
+  .ceo .av { position: relative; width: 92px; height: 92px; flex: none; }
+  .ceo .av svg { position: absolute; inset: 0; width: 92px; height: 92px; overflow: visible; }
+  .ceo .av .rg { fill: none; stroke: var(--gold); stroke-width: 2.5; }
+  .ceo .av .in { fill: var(--bg2); }
+  .ceo .av b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 400 48px/1 var(--serif); color: var(--gold); }
+  .look-white .ceo .av b { color: var(--gold2); }
+  .ceo .who .nm { font: 600 40px/1.05 var(--sans); color: var(--ink); white-space: nowrap; }
+  .ceo .who .rl { margin-top: 10px; font: 500 24px/1 var(--sans); letter-spacing: 0.04em; color: var(--dim); white-space: nowrap; }
+
+  /* teams */
+  .team { position: absolute; height: 104px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); padding: 22px 30px 0; overflow: hidden; }
+  .look-white .team { box-shadow: 0 14px 34px rgba(30,28,24,0.06); }
+  .team .bar { position: absolute; left: 30px; top: 0; width: 44px; height: 2px; background: var(--gold); transform-origin: 0 50%; }
+  .team .en { font: 500 20px/1 var(--sans); letter-spacing: 0.3em; color: var(--gold); }
+  .look-white .team .en { color: var(--gold2); }
+  .team .tn { margin-top: 12px; font: 600 36px/1.05 var(--sans); color: var(--ink); white-space: nowrap; }
+  .team .ct { position: absolute; right: 30px; top: 36px; font: 400 34px/1 var(--serif); color: var(--dim); }
+
+  /* agents */
+  .ag { position: absolute; height: 86px; display: flex; align-items: center; padding: 0 26px 0 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+  .ag .dt { position: relative; width: 12px; height: 12px; flex: none; margin-right: 18px; border-radius: 50%; }
+  .ag .dt.on { background: var(--gold); }
+  .ag .dt.off { border: 2px solid var(--dim); }
+  .ag .dt i { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 1.5px solid var(--gold); opacity: 0; }
+  .ag .an { font: 600 30px/1.1 var(--sans); color: var(--ink); white-space: nowrap; }
+  .ag .ar { margin-left: auto; padding-left: 18px; font: 500 24px/1 var(--sans); color: var(--dim); white-space: nowrap; }
+
+  .legend { position: absolute; left: 100px; bottom: 54px; display: flex; gap: 40px; align-items: center; font: 400 22px/1 var(--sans); color: var(--dim); }
+  .legend span { display: inline-flex; align-items: center; gap: 12px; }
+  .legend i { display: block; width: 12px; height: 12px; border-radius: 50%; }
+  .legend .on { background: var(--gold); }
+  .legend .off { border: 2px solid var(--dim); }
+  .foot { position: absolute; right: 100px; bottom: 56px; font: 500 20px/1 var(--sans); letter-spacing: 0.3em; color: var(--dim); }
+</style>
+</head>
+<body class="mp-fixed">
+<div class="mp-stage mp-grain" id="stage">
+  <div class="glow"></div>
+  <div class="head">
+    <div class="kicker" id="kicker"></div>
+    <div class="title" id="title"></div>
+  </div>
+  <svg class="wires" id="wires" viewBox="0 0 1920 1080"></svg>
+  <div id="nodes"></div>
+  <div class="legend" id="legend"></div>
+  <div class="foot" id="foot"></div>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+  var D = window.DATA, MP = window.MotionPage, esc = MP.esc, $ = function (id) { return document.getElementById(id); };
+  if (D.look === 'white') document.body.classList.add('look-white');
+  if (D.sample) { var smk = document.createElement('div'); smk.className = 'mp-sample'; smk.textContent = 'SAMPLE'; $('stage').appendChild(smk); }
+  function words(s) { return String(s || '').split(' ').map(function (w) { return '<span class="m"><span>' + esc(w) + '</span></span>'; }).join(' '); }
+  // every agent is "<domain> AI 에이전트": add it if the name does not say it already
+  function agentName(s) { s = String(s || '').trim(); return /(에이전트|agent)$/i.test(s) ? s : s + ' AI 에이전트'; }
+  $('kicker').textContent = D.kicker || '';
+  $('title').innerHTML = words(D.title);
+  $('foot').textContent = D.foot || '';
+  if (D.statusOn) $('legend').innerHTML = '<span><i class="on"></i>' + esc(D.statusOn) + '</span>' + (D.statusIdle ? '<span><i class="off"></i>' + esc(D.statusIdle) + '</span>' : '');
+
+  // ---- layout: the person on top, teams in columns, agents stacked under each team ----
+  var T = (D.teams || []).slice(0, 4), nt = T.length;
+  var L = 100, Rr = 1820, colGap = nt > 3 ? 48 : 80, colW = (Rr - L - colGap * (nt - 1)) / Math.max(1, nt);
+  var CX = 960, ceoTop = 176, ceoH = 124, busY = 366, teamTop = 410, teamH = 104, agTop = teamTop + teamH + 42, agH = 86, agGap = 22;
+  var indent = nt > 3 ? 56 : 76, spineDx = nt > 3 ? 30 : 40;
+  var cols = T.map(function (_, i) { var x = L + i * (colW + colGap); return { x: x, cx: x + colW / 2 }; });
+
+  var ceo = D.ceo || {};
+  var html = '<div class="ceo" id="ceo"><div class="av"><svg viewBox="0 0 92 92"><circle class="in" cx="46" cy="46" r="44"/><circle class="rg" id="crg" cx="46" cy="46" r="44" transform="rotate(-90 46 46)"/></svg><b id="cin">' + esc(ceo.initial || String(ceo.name || '').slice(0, 1)) + '</b></div>' +
+    '<div class="who"><div class="nm" id="cnm">' + esc(ceo.name) + '</div><div class="rl" id="crl">' + esc(ceo.role) + '</div></div></div>';
+  T.forEach(function (t, i) {
+    var c = cols[i];
+    html += '<div class="team" id="t' + i + '" style="left:' + c.x + 'px;top:' + teamTop + 'px;width:' + colW + 'px"><div class="bar"></div><div class="en">' + esc(t.en) + '</div><div class="tn">' + esc(t.name) + '</div><div class="ct num">' + String((t.agents || []).slice(0, 3).length).padStart(2, '0') + '</div></div>';
+    (t.agents || []).slice(0, 3).forEach(function (a, j) {
+      html += '<div class="ag a' + i + '" id="a' + i + '_' + j + '" style="left:' + (c.x + indent) + 'px;top:' + (agTop + j * (agH + agGap)) + 'px;width:' + (colW - indent) + 'px">' +
+        '<div class="dt ' + (a.on ? 'on' : 'off') + '" id="dt' + i + '_' + j + '">' + (a.on ? '<i id="pl' + i + '_' + j + '"></i>' : '') + '</div><div class="an">' + esc(agentName(a.name)) + '</div><div class="ar">' + esc(a.role) + '</div></div>';
+    });
+  });
+  $('nodes').innerHTML = html;
+  var ceoEl = $('ceo'), cw = ceoEl.offsetWidth; ceoEl.style.left = (CX - cw / 2) + 'px';
+
+  // wires: gold from the person to every team, quiet lines from each team to its agents
+  var ceoBot = ceoTop + ceoH, r = 14, svg = '';
+  svg += '<path class="gw" id="w0" d="M' + CX + ' ' + ceoBot + ' L' + CX + ' ' + busY + '"/>';
+  if (nt > 1) {
+    svg += '<path class="gw" id="wl" d="M' + CX + ' ' + busY + ' L' + (cols[0].cx + r) + ' ' + busY + ' Q' + cols[0].cx + ' ' + busY + ' ' + cols[0].cx + ' ' + (busY + r) + ' L' + cols[0].cx + ' ' + teamTop + '"/>';
+    svg += '<path class="gw" id="wr" d="M' + CX + ' ' + busY + ' L' + (cols[nt - 1].cx - r) + ' ' + busY + ' Q' + cols[nt - 1].cx + ' ' + busY + ' ' + cols[nt - 1].cx + ' ' + (busY + r) + ' L' + cols[nt - 1].cx + ' ' + teamTop + '"/>';
+  }
+  cols.forEach(function (c, i) {
+    if (nt > 1 && (i === 0 || i === nt - 1)) return;
+    svg += '<path class="gw dropm" id="wd' + i + '" d="M' + c.cx + ' ' + busY + ' L' + c.cx + ' ' + teamTop + '"/>';
+  });
+  svg += '<circle class="jn" id="jn" cx="' + CX + '" cy="' + busY + '" r="5"/>';
+  T.forEach(function (t, i) {
+    var c = cols[i], sx = c.x + spineDx, ags = (t.agents || []).slice(0, 3);
+    ags.forEach(function (a, j) {
+      var y = agTop + j * (agH + agGap) + agH / 2;
+      svg += '<path class="nw s' + i + '" id="s' + i + '_' + j + '" d="M' + sx + ' ' + (teamTop + teamH) + ' L' + sx + ' ' + (y - r) + ' Q' + sx + ' ' + y + ' ' + (sx + r) + ' ' + y + ' L' + (c.x + indent) + ' ' + y + '"/>';
+    });
+  });
+  $('wires').innerHTML = svg;
+  // lines draw with stroke-dashoffset (GSAP tweens it on the timeline)
+  [].slice.call(document.querySelectorAll('#wires path')).forEach(function (p) { var l = p.getTotalLength(); p.style.strokeDasharray = l + ' ' + (l + 2); p.style.strokeDashoffset = l; });
+  var crg = $('crg'), CL = 2 * Math.PI * 44; crg.style.strokeDasharray = CL; crg.style.strokeDashoffset = CL;
+
+  // ---- one timeline, top-down ----
+  var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  tl.from('#kicker', { opacity: 0, letterSpacing: '0.6em', duration: 1.0 }, 0.1)
+    .from('#title .m span', { yPercent: 110, duration: 0.9, stagger: 0.06, ease: 'expo.out' }, 0.2)
+    .from('#ceo', { opacity: 0, y: 24, duration: 0.8 }, 0.45)
+    .to(crg, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' }, 0.6)
+    .from('#cin', { opacity: 0, scale: 0.7, duration: 0.8, ease: 'expo.out' }, 0.9)
+    .from('#cnm', { opacity: 0, x: -14, duration: 0.7 }, 0.95)
+    .from('#crl', { opacity: 0, x: -14, duration: 0.7 }, 1.05);
+  var t = 1.55;
+  tl.to('#w0', { strokeDashoffset: 0, duration: 0.4, ease: 'power2.in' }, t)
+    .from('#jn', { attr: { r: 0 }, duration: 0.4, ease: 'expo.out' }, t + 0.35)
+    .to('#wl, #wr', { strokeDashoffset: 0, duration: 0.85, ease: 'power2.inOut' }, t + 0.4)
+    .to('.dropm', { strokeDashoffset: 0, duration: 0.3, ease: 'power2.out' }, t + 0.42);
+  T.forEach(function (tm, i) {
+    var edge = nt > 1 && (i === 0 || i === nt - 1), at = edge ? t + 1.1 : t + 0.62;
+    tl.from('#t' + i, { opacity: 0, y: 22, duration: 0.7 }, at)
+      .from('#t' + i + ' .bar', { scaleX: 0, duration: 0.7, ease: 'expo.out' }, at + 0.2);
+    var a0 = t + 1.7 + i * 0.18;
+    tl.to('.s' + i, { strokeDashoffset: 0, duration: 0.6, stagger: 0.14, ease: 'power2.inOut' }, a0);
+    (tm.agents || []).slice(0, 3).forEach(function (a, j) {
+      var aj = a0 + 0.38 + j * 0.14;
+      tl.from('#a' + i + '_' + j, { opacity: 0, x: -18, duration: 0.6 }, aj)
+        .from('#dt' + i + '_' + j, { scale: 0, duration: 0.5, ease: 'expo.out' }, aj + 0.25);
+    });
+  });
+  // the working agents breathe once, together, then everything holds still
+  var tp = t + 1.7 + nt * 0.18 + 0.38 + 3 * 0.14 + 0.5;
+  tl.fromTo('.ag .dt i', { scale: 1, opacity: 0.9 }, { scale: 3.2, opacity: 0, duration: 1.2, ease: 'power2.out', immediateRender: false }, tp)
+    .from('#legend', { opacity: 0, y: 10, duration: 0.7 }, tp - 0.2)
+    .from('#foot', { opacity: 0, duration: 0.7 }, tp)
+    .to({}, { duration: 0.4 }, tp + 1.2);
+  MP.ready({ timeline: tl, hold: 1.0, stills: [{ t: 99, name: 'org-chart' }] });
+</script>
+</body>
+</html>

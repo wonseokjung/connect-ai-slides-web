@@ -1,0 +1,19 @@
+{
+  "id": "data/channel-dashboard",
+  "lane": "dashboard-data",
+  "order": 12,
+  "title": "Channel stats dashboard",
+  "titleKo": "채널 통계 대시보드",
+  "what": "Your YouTube channel's last 28 days on one screen: four tiles count up with their change, the daily views line draws itself in gold and lands on today's number, the top 5 videos grow in rank order. From your own YouTube Studio export.",
+  "whatKo": "내 유튜브 채널의 최근 28일을 한 화면에 담아요. 숫자 네 개가 올라가고, 일별 조회수 선이 금색으로 그려지고, 인기 동영상 다섯 개가 순서대로 자라요. 유튜브 스튜디오에서 내보낸 내 숫자로 만들어요.",
+  "size": [1920, 1080],
+  "outputs": ["mp4", "png"],
+  "say": "Make a dashboard video of my channel's last 28 days from this YouTube Studio export.",
+  "sayKo": "이 유튜브 스튜디오 내보내기 파일로 우리 채널 최근 28일 대시보드 영상 만들어 줘.",
+  "data": ["look", "kicker", "channel", "period", "range", "deltaNote", "kpis", "chartTitle", "chartTotalLabel", "days", "topTitle", "top", "source", "sample"],
+  "tags": ["dashboard", "youtube", "channel", "stats", "analytics", "views", "subscribers", "revenue", "kpi", "line chart", "bar chart", "report", "csv", "data"],
+  "credits": [
+    {"who": "@karpathy (X)", "what": "usaciv: public datasets as one map dashboard", "url": "https://x.com/karpathy/status/2125779541952246039", "licence": "idea"},
+    {"who": "@yaksp00n (Threads)", "what": "a pharmacist's stock and margin dashboard from POS exports", "url": "https://www.threads.com/@yaksp00n/post/DgerydRAVXX", "licence": "idea"}
+  ]
+}

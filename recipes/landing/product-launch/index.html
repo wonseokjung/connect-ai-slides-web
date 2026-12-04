@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product launch</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  html, body { background: var(--bg); }
+  body { overflow-x: hidden; }
+  section, header, footer { position: relative; overflow-x: clip; }
+  .wrap { width: min(1200px, calc(100% - 96px)); margin: 0 auto; }
+  .k { font: 500 14px/1 var(--sans); letter-spacing: 0.42em; color: var(--gold2); text-transform: uppercase; }
+  .bar { position: fixed; left: 0; top: 0; height: 2px; width: 100%; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); z-index: 20; }
+
+  /* hero */
+  .hero { min-height: 100vh; display: flex; align-items: center; }
+  .hero .glow { position: absolute; inset: 0; background: radial-gradient(42% 60% at 72% 52%, rgba(214,137,42,0.20), transparent 70%); opacity: 0; }
+  .look-white .hero .glow { background: radial-gradient(42% 60% at 72% 52%, rgba(214,137,42,0.13), transparent 70%); }
+  .nav { position: absolute; top: 34px; left: 0; right: 0; }
+  .nav .wrap { display: flex; justify-content: space-between; align-items: center; }
+  .brand { font: 600 15px/1 var(--sans); letter-spacing: 0.34em; color: var(--ink); }
+  .navdate { font: 500 14px/1 var(--mono); letter-spacing: 0.16em; color: var(--dim); }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 40px; padding: 120px 0 80px; }
+  .name { margin: 26px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 7.6vw, 118px); line-height: 1.02; letter-spacing: -0.01em; color: var(--ink); }
+  .name .w { display: inline-block; white-space: nowrap; overflow: hidden; padding: 0 0.02em 0.08em; vertical-align: top; margin-right: 0.22em; }
+  .name .w:last-child { margin-right: 0; }
+  .name .c { display: inline-block; }
+  .tag { margin: 26px 0 0; font: 300 26px/1.45 var(--sans); color: var(--ivory); max-width: 520px; }
+  .tag .t { display: inline-block; }
+  .chip { display: inline-flex; align-items: center; gap: 12px; margin-top: 40px; padding: 14px 22px; border: 1px solid var(--line); border-radius: 999px; font: 500 16px/1 var(--sans); color: var(--ink); }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px rgba(214,137,42,0.8); }
+  .chip .d { font-family: var(--mono); letter-spacing: 0.12em; }
+  .chip .l { color: var(--gold2); }
+  .hero-prod { position: relative; height: min(80vh, 720px); }
+  .hero-prod svg.bottle { position: absolute; left: 50%; top: 50%; height: 100%; transform: translate(-50%, -50%); overflow: visible; }
+  .wrapb { position: absolute; inset: 0; }
+  .cue { position: absolute; left: 50%; bottom: 26px; width: 1px; height: 54px; background: var(--line); overflow: hidden; }
+  .cue i { position: absolute; left: -1px; top: 0; width: 3px; height: 14px; background: var(--gold); }
+
+  /* the bottle (drawn in code) */
+  .bottle .rim { fill: none; stroke-width: 2.2; stroke-linecap: round; }
+  .bottle .pt { fill: none; stroke: var(--gold2); stroke-width: 2; opacity: 0; }
+  .bottle .ptc { fill: var(--gold); opacity: 0; }
+
+  /* features: pinned, the product turns, gold lines draw to its parts */
+  .feat { height: 100vh; }
+  .feat-stage { position: relative; height: 100vh; }
+  .feat .k { position: absolute; top: 56px; left: 0; right: 0; text-align: center; }
+  .feat-prod { position: absolute; left: 50%; top: 52%; height: 76vh; width: 40vh; transform: translate(-50%, -50%); }
+  .feat-prod svg.bottle { position: absolute; left: 50%; top: 0; height: 100%; transform: translateX(-50%); overflow: visible; }
+  .feat .glow2 { position: absolute; inset: 0; background: radial-gradient(30% 50% at 50% 52%, rgba(214,137,42,0.16), transparent 70%); }
+  .look-white .feat .glow2 { background: radial-gradient(30% 50% at 50% 52%, rgba(214,137,42,0.10), transparent 70%); }
+  svg.leads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  svg.leads path { fill: none; stroke: var(--gold); stroke-width: 1.4; }
+  .callout { position: absolute; width: 300px; }
+  .callout .i { font: 500 14px/1 var(--mono); letter-spacing: 0.2em; color: var(--gold2); }
+  .callout h3 { margin: 14px 0 0; font: 500 28px/1.2 var(--sans); color: var(--ink); letter-spacing: -0.01em; }
+  .callout p { margin: 10px 0 0; font: 300 18px/1.5 var(--sans); color: var(--dim); }
+  .callout.r { text-align: left; }
+  .callout.l { text-align: right; }
+
+  /* specs */
+  .specs { padding: 150px 0 120px; }
+  .specs .row { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .spec { padding: 46px 36px 10px 0; border-right: 1px solid var(--line); margin-right: 36px; }
+  .spec:last-child { border-right: 0; margin-right: 0; }
+  .spec .v { font-family: var(--serif); font-size: clamp(64px, 7.2vw, 112px); line-height: 1; color: var(--ink); }
+  .spec .v small { font-family: var(--sans); font-size: 0.26em; color: var(--gold2); margin-left: 0.18em; font-weight: 400; }
+  .spec .lb { margin-top: 18px; font: 400 18px/1.4 var(--sans); color: var(--dim); }
+
+  /* statement */
+  .statement { padding: 120px 0 160px; }
+  .statement p { margin: 0; font: 300 clamp(40px, 5.6vw, 84px)/1.22 var(--sans); letter-spacing: -0.025em; color: var(--ink); max-width: 1100px; }
+  .statement .sw { display: inline-block; }
+  .statement .sw.g { color: var(--gold2); }
+
+  /* buy */
+  .buy { padding: 100px 0 150px; text-align: center; min-height: 100vh; min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+  /* the last screen shows only the price, the button and the footer */
+  .buy .note { font: 400 18px/1.4 var(--sans); color: var(--dim); }
+  .buy .price { margin-top: 22px; font-family: var(--serif); font-size: clamp(64px, 8vw, 128px); line-height: 1; color: var(--ink); }
+  .buy .gl { width: 120px; height: 1px; margin: 40px auto; background: var(--gold); transform-origin: 50% 50%; }
+  .cta { position: relative; display: inline-block; overflow: hidden; padding: 22px 54px; border: 1px solid var(--gold); border-radius: 999px; font: 500 19px/1 var(--sans); letter-spacing: 0.04em; color: var(--ink); text-decoration: none; }
+  .cta .shine { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(242,180,90,0.38), transparent); }
+  .cta span { position: relative; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0 40px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; font: 400 15px/1.4 var(--sans); color: var(--dim); }
+  footer b { font-weight: 600; letter-spacing: 0.3em; color: var(--ink); font-size: 14px; }
+  .mp-sample { position: fixed; }
+
+  /* phone */
+  @media (max-width: 760px) {
+    .wrap { width: calc(100% - 48px); }
+    .nav { top: 24px; }
+    .brand { font-size: 13px; letter-spacing: 0.26em; }
+    .navdate { font-size: 12px; }
+    .hero { min-height: 100svh; align-items: flex-start; }
+    .hero-grid { grid-template-columns: 1fr; gap: 0; padding: 92px 0 40px; }
+    .k { font-size: 12px; letter-spacing: 0.34em; }
+    .name { margin-top: 18px; font-size: 58px; }
+    .tag { margin-top: 16px; font-size: 19px; }
+    .chip { margin-top: 22px; padding: 11px 18px; font-size: 14px; }
+    .hero-prod { height: 47svh; margin-top: 18px; }
+    .hero .glow { background: radial-gradient(70% 40% at 50% 74%, rgba(214,137,42,0.22), transparent 70%); }
+    .cue { display: none; }
+    .feat .k { top: 34px; }
+    .feat-prod { top: 34%; height: 46svh; width: 24svh; }
+    .callout { width: auto; left: 24px !important; right: 24px; text-align: left !important; display: grid; grid-template-columns: 44px 1fr; column-gap: 6px; }
+    .callout .i { grid-row: span 2; padding-top: 6px; }
+    .callout h3 { margin: 0; font-size: 20px; }
+    .callout p { margin: 4px 0 0; font-size: 15px; }
+    svg.leads { display: none; }
+    .specs { padding: 90px 0 70px; }
+    .specs .row { grid-template-columns: 1fr; }
+    .spec { border-right: 0; margin-right: 0; padding: 26px 0 22px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+    .spec .v { font-size: 64px; }
+    .spec .lb { margin: 0; font-size: 16px; text-align: right; }
+    .statement { padding: 70px 0 100px; }
+    .statement p { font-size: 40px; }
+    .buy { padding: 60px 0 100px; }
+    .buy .note { font-size: 16px; }
+    .buy .price { font-size: 64px; }
+    .cta { padding: 19px 40px; font-size: 17px; }
+    footer .wrap { flex-direction: column; gap: 10px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<header class="hero" id="hero">
+  <div class="glow" id="glow"></div>
+  <nav class="nav"><div class="wrap"><b class="brand" id="brand"></b><span class="navdate num" id="navdate"></span></div></nav>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="k" id="kicker"></div>
+      <h1 class="name" id="name"></h1>
+      <p class="tag" id="tag"></p>
+      <div class="chip" id="chip"><i class="dot"></i><span class="d num" id="cd"></span><span class="l" id="cl"></span></div>
+    </div>
+    <div class="hero-prod" id="heroProd"></div>
+  </div>
+  <div class="cue"><i id="cue"></i></div>
+</header>
+
+<section class="feat" id="feat">
+  <div class="feat-stage" id="featStage">
+    <div class="glow2"></div>
+    <div class="k" id="fk"></div>
+    <div class="feat-prod" id="featProd"></div>
+    <svg class="leads" id="leads"></svg>
+    <div id="callouts"></div>
+  </div>
+</section>
+
+<section class="specs" id="specs"><div class="wrap"><div class="row" id="specRow"></div></div></section>
+<section class="statement" id="statement"><div class="wrap"><p id="stmt"></p></div></section>
+<section class="buy" id="buy"><div class="wrap">
+  <div class="note" id="pnote"></div>
+  <div class="price num" id="price"></div>
+  <div class="gl" id="gl"></div>
+  <a class="cta" id="cta"><i class="shine" id="shine"></i><span id="ctaT"></span></a>
+</div></section>
+<footer><div class="wrap"><b id="fbrand"></b><span id="foot"></span></div></footer>
+
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+  var D = window.DATA, MP = window.MotionPage, esc = MP.esc, $ = function (id) { return document.getElementById(id); };
+  gsap.registerPlugin(ScrollTrigger);
+  if (D.look === 'white') document.body.classList.add('look-white');
+  var phone = function () { return innerWidth <= 760; };
+
+  // words from DATA
+  $('brand').textContent = D.brand; $('fbrand').textContent = D.brand; $('navdate').textContent = D.launch;
+  $('kicker').textContent = D.kicker; $('fk').textContent = D.featureKicker;
+  $('name').innerHTML = String(D.name).split(' ').map(function (w) { return '<span class="w">' + Array.from(w).map(function (c) { return '<span class="c">' + esc(c) + '</span>'; }).join('') + '</span>'; }).join('');
+  $('tag').innerHTML = String(D.tagline).split(' ').map(function (w) { return '<span class="t">' + esc(w) + '</span>'; }).join(' ');
+  $('cd').textContent = D.launch; $('cl').textContent = D.launchLabel;
+  $('pnote').textContent = D.priceNote; $('price').textContent = D.price; $('ctaT').textContent = D.cta; $('cta').setAttribute('href', D.ctaHref || '#'); $('foot').textContent = D.footer;
+  var F = (D.features || []).slice(0, 3);
+  $('callouts').innerHTML = F.map(function (f, i) { return '<div class="callout ' + (i % 2 ? 'r' : 'l') + '" id="co' + i + '"><div class="i num">' + ('0' + (i + 1)).slice(-2) + '</div><h3>' + esc(f.title) + '</h3><p>' + esc(f.text) + '</p></div>'; }).join('');
+  $('specRow').innerHTML = (D.specs || []).slice(0, 3).map(function (s, i) { return '<div class="spec"><div class="v num"><span id="sv' + i + '">0</span><small>' + esc(s.suffix || '') + '</small></div><div class="lb">' + esc(s.label) + '</div></div>'; }).join('');
+  $('stmt').innerHTML = String(D.statement).split(' ').map(function (w) { return '<span class="sw' + (D.statementGold && w.indexOf(D.statementGold) === 0 ? ' g' : '') + '">' + esc(w) + '</span>'; }).join(' ');
+  if (D.sample) { var sm = document.createElement('div'); sm.className = 'mp-sample'; sm.textContent = 'SAMPLE'; $('hero').appendChild(sm); }
+
+  // the product, drawn in code: a dark glass bottle with a metal cap and a gold rim light
+  function bottle(id) {
+    var body = 'M170,226 L230,226 C232,262 312,266 312,330 L312,700 Q312,744 268,744 L132,744 Q88,744 88,700 L88,330 C88,266 168,262 170,226 Z';
+    return '<svg class="bottle" id="' + id + '" viewBox="0 0 400 820" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs>' +
+      '<linearGradient id="' + id + 'g" x1="0" x2="1"><stop offset="0" stop-color="#0A0908"/><stop offset=".32" stop-color="#26211B"/><stop offset=".56" stop-color="#110F0D"/><stop offset=".86" stop-color="#1C1813"/><stop offset="1" stop-color="#080706"/></linearGradient>' +
+      '<linearGradient id="' + id + 'liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B3F12" stop-opacity=".0"/><stop offset=".25" stop-color="#7A4712" stop-opacity=".55"/><stop offset="1" stop-color="#3A1F08" stop-opacity=".8"/></linearGradient>' +
+      '<linearGradient id="' + id + 'cap" x1="0" x2="1"><stop offset="0" stop-color="#151311"/><stop offset=".35" stop-color="#4A4238"/><stop offset=".5" stop-color="#2A251F"/><stop offset=".85" stop-color="#5A4A34"/><stop offset="1" stop-color="#14110E"/></linearGradient>' +
+      '<linearGradient id="' + id + 'rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2B45A" stop-opacity="0"/><stop offset=".3" stop-color="#F2B45A" stop-opacity="1"/><stop offset=".7" stop-color="#D6892A" stop-opacity=".9"/><stop offset="1" stop-color="#D6892A" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="' + id + 'spec" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#FFF4E0" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '<radialGradient id="' + id + 'fl"><stop offset="0" stop-color="#D6892A" stop-opacity=".45"/><stop offset="1" stop-color="#D6892A" stop-opacity="0"/></radialGradient>' +
+      '<clipPath id="' + id + 'clip"><path d="' + body + '"/></clipPath>' +
+      '</defs>' +
+      '<ellipse class="floor" cx="200" cy="752" rx="190" ry="26" fill="url(#' + id + 'fl)"/>' +
+      '<path d="' + body + '" fill="url(#' + id + 'g)"/>' +
+      '<g clip-path="url(#' + id + 'clip)">' +
+        '<rect class="liq" x="80" y="372" width="240" height="380" fill="url(#' + id + 'liq)"/>' +
+        '<line x1="88" x2="312" y1="372" y2="372" stroke="#F2B45A" stroke-opacity=".35" stroke-width="1.2"/>' +
+        '<g class="specs"><rect x="118" y="230" width="34" height="520" fill="url(#' + id + 'spec)"/><rect x="246" y="230" width="12" height="520" fill="url(#' + id + 'spec)" opacity=".7"/></g>' +
+        '<line x1="88" x2="312" y1="560" y2="560" stroke="#D6892A" stroke-opacity=".7" stroke-width="1"/>' +
+        '<line x1="88" x2="312" y1="574" y2="574" stroke="#D6892A" stroke-opacity=".35" stroke-width="1"/>' +
+        '<path d="M200,592 l6,9 l-6,9 l-6,-9 Z" fill="#D6892A" opacity=".85"/>' +
+      '</g>' +
+      '<rect x="166" y="190" width="68" height="40" rx="4" fill="#0E0C0A"/>' +
+      '<rect x="146" y="40" width="108" height="156" rx="12" fill="url(#' + id + 'cap)"/>' +
+      '<rect x="146" y="176" width="108" height="3" fill="#D6892A" opacity=".8"/>' +
+      '<path class="rim" d="M254,52 L254,186" stroke="url(#' + id + 'rim)"/>' +
+      '<path class="rim rimb" d="M232,232 C236,264 312,268 312,330 L312,700 Q312,744 268,744" stroke="url(#' + id + 'rim)"/>' +
+      '<path class="rim riml" d="M88,330 L88,700" stroke="url(#' + id + 'rim)" stroke-opacity=".35"/>' +
+      '<circle class="pt" cx="200" cy="110" r="10"/><circle class="ptc" cx="200" cy="110" r="3.5"/>' +
+      '<circle class="pt" cx="290" cy="300" r="10"/><circle class="ptc" cx="290" cy="300" r="3.5"/>' +
+      '<circle class="pt" cx="200" cy="470" r="10"/><circle class="ptc" cx="200" cy="470" r="3.5"/>' +
+      '</svg>';
+  }
+  $('heroProd').innerHTML = '<div class="wrapb" id="hbw">' + bottle('hb') + '</div>';
+  $('featProd').innerHTML = '<div class="wrapb" id="fbw">' + bottle('fb') + '</div>';
+
+  document.fonts.ready.then(build);
+
+  function build() {
+    // 1. the intro (about 2.2 s): light comes up, the bottle rises, its rim lights, the name wipes up letter by letter
+    var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+    var rims = document.querySelectorAll('#hb .rim');
+    rims.forEach(function (r) { var L = r.getTotalLength(); r.style.strokeDasharray = L; r.style.strokeDashoffset = L; });
+    tl.to('#glow', { opacity: 1, duration: 1.6, ease: 'power2.inOut' }, 0)
+      .from('#hbw', { y: 70, opacity: 0, filter: 'blur(12px)', duration: 1.4, ease: 'expo.out' }, 0.1)
+      .to(rims, { strokeDashoffset: 0, duration: 1.3, stagger: 0.12, ease: 'power2.inOut' }, 0.45)
+      .from('.nav .wrap > *', { opacity: 0, y: -10, duration: 0.8, stagger: 0.1 }, 0.2)
+      .from('#kicker', { opacity: 0, letterSpacing: '0.8em', duration: 1.0 }, 0.3)
+      .from('#name .c', { yPercent: 110, duration: 0.9, stagger: 0.045, ease: 'expo.out' }, 0.45)
+      .from('#tag .t', { opacity: 0, y: 18, filter: 'blur(6px)', duration: 0.7, stagger: 0.06 }, 1.1)
+      .from('#chip', { opacity: 0, y: 14, duration: 0.7 }, 1.45)
+      .from('#chip .dot', { scale: 0, duration: 0.6, ease: 'back.out(3)' }, 1.7)
+      .from('.cue', { opacity: 0, duration: 0.6 }, 1.8)
+      .fromTo('#cue', { y: -14 }, { y: 54, duration: 0.9, ease: 'power2.in' }, 1.9);
+
+    // 2. scroll: a reading line at the top, then the pinned product turns, gold lines draw to three parts
+    gsap.to('#bar', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+    gsap.to('#heroProd', { yPercent: -14, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });   // parallax
+
+    // where the three parts are once the bottle has finished turning: measure, then place the callouts and lines
+    var stage = $('featStage'), sr = stage.getBoundingClientRect(), pts = document.querySelectorAll('#fb .ptc'), P = [];
+    pts.forEach(function (c) { var r = c.getBoundingClientRect(); P.push({ x: r.left + r.width / 2 - sr.left, y: r.top + r.height / 2 - sr.top }); });
+    var W = stage.clientWidth, H = stage.clientHeight, paths = '';
+    F.forEach(function (f, i) {
+      var co = $('co' + i), p = P[i], left = !(i % 2);
+      if (!phone()) {
+        var x0 = left ? Math.max(48, W / 2 - 520) : Math.min(W - 348, W / 2 + 220);
+        co.style.left = x0 + 'px'; co.style.top = (p.y - 7) + 'px';
+        var ex = left ? x0 + 300 + 26 : x0 - 26, ey = p.y;
+        paths += '<path id="ld' + i + '" d="M' + ex + ',' + ey + ' L' + p.x + ',' + p.y + '"/>';
+      } else {
+        co.style.top = (H * 0.66 + i * 86) + 'px';
+      }
+    });
+    $('leads').innerHTML = paths;
+    var ft = gsap.timeline({ scrollTrigger: { trigger: '#feat', start: 'top top', end: '+=' + (phone() ? 260 : 300) + '%', pin: true, scrub: true } });
+    ft.fromTo('#fk', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.12 }, 0)
+      .fromTo('#fbw', { scale: 0.72, rotation: -9, opacity: 0.4 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.36, ease: 'power2.inOut' }, 0)
+      .fromTo('#fb .specs', { x: -70 }, { x: 120, duration: 0.5, ease: 'power1.inOut' }, 0)   // the light slides across the glass: the bottle turns
+      .fromTo('#fb .liq', { y: 40 }, { y: 0, duration: 0.4, ease: 'power2.inOut' }, 0);
+    F.forEach(function (f, i) {
+      var t = 0.34 + i * 0.19, ld = $('ld' + i);
+      ft.fromTo(document.querySelectorAll('#fb .pt')[i], { opacity: 0, scale: 0.2, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.08 }, t)
+        .fromTo(document.querySelectorAll('#fb .ptc')[i], { opacity: 0 }, { opacity: 1, duration: 0.05 }, t);
+      if (ld) { var L = ld.getTotalLength(); ft.fromTo(ld, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 0.12, ease: 'power2.out' }, t + 0.02); }
+      ft.fromTo('#co' + i, { opacity: 0, x: phone() ? 0 : ((i % 2) ? 24 : -24), y: phone() ? 16 : 0 }, { opacity: 1, x: 0, y: 0, duration: 0.12 }, t + 0.08);
+    });
+    ft.to({}, { duration: 0.1 });
+
+    // 3. specs count up as they come into view
+    (D.specs || []).slice(0, 3).forEach(function (s, i) {
+      var o = { v: 0 }, el = $('sv' + i), d = (String(s.number).split('.')[1] || '').length;
+      gsap.to(o, { v: s.number, ease: 'power2.out', onUpdate: function () { el.textContent = MP.fmt(o.v, d); }, scrollTrigger: { trigger: '#specs', start: 'top 85%', end: 'top 30%', scrub: true } });
+    });
+    gsap.fromTo('.spec', { opacity: 0, y: 40 }, { opacity: 1, y: 0, stagger: 0.12, ease: 'power2.out', scrollTrigger: { trigger: '#specs', start: 'top 90%', end: 'top 50%', scrub: true } });
+
+    // 4. the statement fills word by word with the scroll
+    gsap.fromTo('#stmt .sw', { opacity: 0.14 }, { opacity: 1, stagger: 0.5, ease: 'none', scrollTrigger: { trigger: '#statement', start: 'top 72%', end: 'bottom 62%', scrub: true } });
+
+    // 5. price, a gold line, the button with one shine
+    var bt = gsap.timeline({ scrollTrigger: { trigger: '#buy', start: 'top 85%', end: 'bottom bottom', scrub: true } });
+    bt.fromTo('#pnote', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2 }, 0)
+      .fromTo('#price', { opacity: 0, y: 40, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.3 }, 0.08)
+      .fromTo('#gl', { scaleX: 0 }, { scaleX: 1, duration: 0.25 }, 0.3)
+      .fromTo('#cta', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2 }, 0.4)
+      .fromTo('#shine', { xPercent: -120 }, { xPercent: 300, duration: 0.35, ease: 'power2.inOut' }, 0.62);
+
+    var end = tl.duration();
+    MP.ready({ timeline: tl, hold: 1.2, scroll: { from: end + 0.2, to: end + 12.2 }, stills: [{ t: end, name: 'hero' }, { t: 99, name: 'end' }] });
+  }
+</script>
+</body>
+</html>

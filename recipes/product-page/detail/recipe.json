@@ -1,0 +1,22 @@
+{
+  "id": "product-page/detail",
+  "lane": "product-page",
+  "order": 17,
+  "title": "Product detail page",
+  "titleKo": "상세페이지",
+  "what": "The long product detail page online sellers make (Smart Store, Coupang, your own shop): 860 px wide like a store detail image, and it reads on a phone (390x844) too. The intro lights a product drawn in code (a cream jar, a gift box or a tube, dark glass or porcelain by look) and its name rises letter by letter. Scrolling brings 3 key points whose numbers count, ingredients whose bars fill and a spec table whose lines draw, how to use in 3 steps on a gold line, the review score and review cards, then the price that counts down from the old one, a gold line and a button that shines once.",
+  "whatKo": "스마트스토어, 쿠팡, 내 쇼핑몰에 올리는 긴 상세페이지예요. 상세 이미지처럼 가로 860px이고, 휴대폰(390x844)에서도 잘 읽혀요. 처음엔 코드로 그린 제품(크림 단지, 선물 상자, 튜브 중 하나, 룩에 따라 어두운 유리나 도자기)에 빛이 들고 제품 이름이 한 글자씩 올라와요. 스크롤하면 숫자가 올라가는 핵심 포인트 3개, 막대가 차오르는 성분과 선이 그어지는 사양 표, 금색 선을 따라 내려가는 사용법 3단계, 후기 점수와 후기 카드, 마지막으로 원래 가격에서 내려가는 판매가와 금색 선, 빛이 한 번 지나가는 구매 버튼이 나와요.",
+  "size": [1440, 900],
+  "scroll": true,
+  "phone": true,
+  "outputs": ["html", "mp4", "png"],
+  "say": "Make a product detail page for my green tea cream like the long pages on Smart Store: hero, 3 points with numbers, ingredients, how to use, reviews and the price at the end.",
+  "sayKo": "우리 녹차 수분 크림 상세페이지 만들어 줘. 스마트스토어 상세페이지처럼 길게, 제품 소개, 숫자 있는 포인트 3개, 성분, 사용법, 후기, 마지막에 가격이랑 구매 버튼.",
+  "data": ["look", "brand", "badge", "draw", "kicker", "name", "tagline", "chips", "pointsKicker", "pointsTitle", "points", "ingKicker", "ingTitle", "ingredients", "specs", "useKicker", "useTitle", "steps", "reviewKicker", "score", "reviewCount", "reviewCountLabel", "reviews", "priceNote", "was", "now", "unit", "cta", "ctaHref", "notes", "footer", "sample"],
+  "tags": ["product detail page", "detail page", "product page", "smart store", "coupang", "naver store", "ecommerce", "online store", "shop", "cosmetics", "scroll animation", "scrollytelling", "counter", "progress bar", "ingredients", "spec table", "how to use", "steps", "reviews", "rating", "price", "buy button", "responsive", "mobile", "860"],
+  "credits": [
+    {"who": "@viktoroddy (X)", "what": "Street Drop: a store page whose hero moves with the scroll (code MIT; we wrote our own)", "url": "https://x.com/viktoroddy/status/2127929442224033916", "licence": "MIT idea"},
+    {"who": "@filatov.design (Threads)", "what": "interactive skate-deck shop page: the product itself is the show", "url": "https://www.threads.com/@filatov.design/post/DgfctGUAPmC", "licence": "idea"},
+    {"who": "@viktoroddy (X)", "what": "3D e-commerce store: the product turns and comes apart as you scroll", "url": "https://x.com/viktoroddy/status/2126649060807610606", "licence": "idea"}
+  ]
+}

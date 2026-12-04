@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milestone card</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  .mp-stage { width: 1080px; height: 1350px; }
+  .bgglow { position: absolute; inset: -20%; background: radial-gradient(48% 38% at 50% 46%, rgba(214,137,42,0.22), transparent 70%); }
+  .look-white .bgglow { background: radial-gradient(48% 38% at 50% 46%, rgba(214,137,42,0.14), transparent 70%); }
+  canvas#dust { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .kicker { position: absolute; top: 118px; left: 0; right: 0; text-align: center; font: 500 26px/1 var(--sans); letter-spacing: 0.42em; color: var(--gold2); }
+  .ring { position: absolute; left: 50%; top: 600px; width: 760px; height: 760px; transform: translate(-50%, -50%); }
+  .ring circle { fill: none; }
+  .ring .track { stroke: var(--faint); stroke-width: 2; }
+  .ring .fill { stroke: var(--gold); stroke-width: 6; stroke-linecap: round; }
+  .ring .tick { stroke: var(--gold2); stroke-width: 2; opacity: 0.6; }
+  .big { position: absolute; left: 0; right: 0; top: 600px; transform: translateY(-58%); text-align: center; font-family: var(--serif); font-size: 200px; line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+  .label { position: absolute; left: 0; right: 0; top: 742px; text-align: center; font: 500 30px/1 var(--sans); letter-spacing: 0.5em; color: var(--dim); }
+  .rule { position: absolute; left: 50%; top: 1046px; width: 220px; height: 2px; margin-left: -110px; background: var(--gold); transform-origin: 50% 50%; }
+  .line { position: absolute; left: 80px; right: 80px; top: 1084px; text-align: center; font: 300 58px/1.25 var(--sans); letter-spacing: -0.01em; color: var(--ivory); }
+  .foot { position: absolute; left: 0; right: 0; bottom: 74px; display: flex; justify-content: center; gap: 28px; font: 500 22px/1 var(--sans); letter-spacing: 0.3em; color: var(--dim); }
+  .foot b { color: var(--gold2); font-weight: 500; }
+  .w { display: inline-block; }
+</style>
+</head>
+<body class="mp-fixed">
+<div class="mp-stage mp-grain" id="stage">
+  <div class="bgglow"></div>
+  <canvas id="dust" width="1080" height="1350"></canvas>
+  <div class="kicker" id="kicker"></div>
+  <svg class="ring" viewBox="0 0 760 760"><circle class="track" cx="380" cy="380" r="340"/><circle class="fill" id="fill" cx="380" cy="380" r="340" transform="rotate(-90 380 380)"/></svg>
+  <div class="big num" id="big">0</div>
+  <div class="label" id="label"></div>
+  <div class="rule" id="rule"></div>
+  <div class="line" id="line"></div>
+  <div class="foot"><b id="name"></b><span id="date"></span></div>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+  var D = window.DATA, $ = function (id) { return document.getElementById(id); };
+  if (D.look === 'white') document.body.classList.add('look-white');
+  $('kicker').textContent = D.kicker; $('label').textContent = D.label; $('name').textContent = D.name; $('date').textContent = D.date;
+  $('line').innerHTML = String(D.line).split(' ').map(function (w) { return '<span class="w">' + MotionPage.esc(w) + '</span>'; }).join(' ');
+  if (D.sample) { var s = document.createElement('div'); s.className = 'mp-sample'; s.textContent = 'SAMPLE'; $('stage').appendChild(s); }
+  // the number is the hero: shrink the type only when a long number would not fit
+  var digits = MotionPage.fmt(D.number).length + String(D.suffix || '').length; $('big').style.fontSize = Math.min(180, Math.floor(1120 / Math.max(5, digits))) + 'px';
+
+  var C = 2 * Math.PI * 340, fill = $('fill');
+  fill.setAttribute('stroke-dasharray', C); fill.setAttribute('stroke-dashoffset', C);
+
+  var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  tl.from('#kicker', { y: 24, opacity: 0, letterSpacing: '0.7em', duration: 1.0 }, 0.1)
+    .to(fill, { attr: { 'stroke-dashoffset': 0 }, duration: 2.2, ease: 'power2.inOut' }, 0.3)
+    .from('#big', { opacity: 0, scale: 0.86, filter: 'blur(14px)', duration: 0.9 }, 0.35)
+    .add(MotionPage.count($('big'), 0, D.number, 2.1, { suffix: D.suffix, ease: 'expo.out' }), 0.35)
+    .from('#label', { opacity: 0, y: 16, duration: 0.8 }, 1.5)
+    .from('#rule', { scaleX: 0, duration: 0.9, ease: 'expo.out' }, 2.1)
+    .from('#line .w', { opacity: 0, y: 30, filter: 'blur(8px)', duration: 0.8, stagger: 0.08 }, 2.3)
+    .from('.foot', { opacity: 0, duration: 0.8 }, 2.9)
+    .to('#big', { textShadow: '0 0 40px rgba(242,180,90,0.45)', duration: 0.6, yoyo: true, repeat: 1 }, 2.5)
+    .to({}, { duration: 1.6 });
+
+  // gold dust that rises, a pure function of time (same frame every run)
+  var cv = $('dust'), cx = cv.getContext('2d'), R = MotionPage.rand(7), P = [];
+  for (var i = 0; i < 90; i++) P.push({ x: R() * 1080, y: R() * 1350, r: 0.8 + R() * 2.6, v: 18 + R() * 60, ph: R() * 6.28, a: 0.25 + R() * 0.6 });
+  MotionPage.onSeek(function (t) {
+    cx.clearRect(0, 0, 1080, 1350);
+    var on = Math.min(1, t / 1.2);
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i], y = ((p.y - p.v * t) % 1350 + 1350) % 1350, x = p.x + Math.sin(t * 0.8 + p.ph) * 14;
+      cx.globalAlpha = p.a * on * (0.4 + 0.6 * Math.sin(t * 2 + p.ph) ** 2);
+      cx.fillStyle = i % 3 ? '#F2B45A' : '#D6892A';
+      cx.beginPath(); cx.arc(x, y, p.r, 0, 6.283); cx.fill();
+    }
+    cx.globalAlpha = 1;
+  });
+  MotionPage.ready({ timeline: tl, hold: 0.4, stills: [{ t: 99, name: 'card' }] });
+</script>
+</body>
+</html>

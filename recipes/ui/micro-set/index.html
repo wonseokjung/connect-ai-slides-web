@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI micro-interactions</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  .mp-stage { width: 1920px; height: 1080px; }
+  .glow { position: absolute; left: 50%; top: 55%; width: 1700px; height: 900px; transform: translate(-50%, -50%); background: radial-gradient(50% 50% at 50% 50%, rgba(214,137,42,0.08), transparent 70%); }
+  .head { position: absolute; left: 80px; top: 62px; right: 80px; }
+  .kicker { font: 500 20px/1 var(--sans); letter-spacing: 0.36em; color: var(--gold); }
+  .title { margin-top: 16px; font: 600 50px/1.1 var(--sans); letter-spacing: -0.02em; color: var(--ink); }
+  .title .m { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 6px; }
+  .title .m span { display: inline-block; }
+
+  .card { position: absolute; width: 864px; height: 396px; border: 1px solid var(--line); border-radius: 26px; background: var(--card); overflow: hidden; }
+  #ca { left: 80px; top: 200px; } #cb { left: 976px; top: 200px; } #cc { left: 80px; top: 624px; } #cd { left: 976px; top: 624px; }
+  .cap { position: absolute; left: 40px; top: 36px; display: flex; align-items: baseline; gap: 16px; z-index: 3; }
+  .cap b { font: 400 24px/1 var(--serif); color: var(--gold); }
+  .cap span { font: 500 26px/1 var(--sans); color: var(--ink); }
+  .ctr { position: absolute; left: 0; right: 0; top: 70px; bottom: 0; display: flex; align-items: center; justify-content: center; z-index: 2; }
+
+  /* (a) subscribe */
+  .sub { position: relative; width: 300px; height: 88px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); }
+  .sub .fill { position: absolute; inset: -1.5px; border-radius: 999px; background: var(--ink); }
+  .sub .s { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 14px; font: 600 32px/1 var(--sans); }
+  .sub .s1 { color: var(--bg); }
+  .sub .s2 { color: var(--ink); opacity: 0; }
+  .sub svg.bell { width: 34px; height: 34px; overflow: visible; }
+  .bell path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .bell .wv { stroke: var(--gold); opacity: 0; }
+  .sub .flash { position: absolute; inset: -1.5px; border-radius: 999px; border: 2px solid var(--gold); opacity: 0; }
+
+  /* (b) like */
+  .like { display: flex; align-items: center; gap: 76px; position: relative; }
+  .heart { width: 130px; height: 130px; position: relative; }
+  .heart svg { width: 130px; height: 130px; overflow: visible; }
+  .heart .ol { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+  .heart .hf { fill: var(--gold); }
+  .heart .bl { stroke: var(--gold); stroke-width: 4; stroke-linecap: round; }
+  .heart .bd { fill: var(--gold2); }
+  .cnt { font: 300 72px/1 var(--sans); letter-spacing: -0.02em; color: var(--ink); display: flex; }
+  .cnt .dg { display: inline-block; height: 1em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%); }
+  .cnt .col { display: block; }
+  .cnt .col i { display: block; height: 1em; font-style: normal; }
+  .plus { position: absolute; right: -6px; top: -40px; font: 600 24px/1 var(--sans); color: var(--gold); opacity: 0; }
+
+  /* (c) dusk: this card starts light and ends dark */
+  #cc { background: #F6F2EA; background-clip: padding-box; border-color: rgba(20,18,16,0.12); }
+  #cc .nightbg { position: absolute; inset: 0; background: #0B0A08; opacity: 0; z-index: 1; }
+  #cc .cap span { color: #141210; }
+  .duskwrap { display: flex; flex-direction: column; align-items: center; gap: 26px; }
+  .sw { position: relative; width: 380px; height: 148px; border-radius: 999px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(20,18,16,0.10); }
+  .sw .sky { position: absolute; inset: 0; }
+  .sw .day { background: linear-gradient(180deg, #FBF1DE 0%, #F3D3A0 100%); }
+  .sw .eve { background: linear-gradient(180deg, #3A2414 0%, #B8641E 78%, #E39A45 100%); opacity: 0; }
+  .sw .night { background: linear-gradient(180deg, #050506 0%, #17130E 100%); opacity: 0; }
+  .sw svg { position: absolute; inset: 0; width: 380px; height: 148px; }
+  .sw .star { fill: #F2E3C4; }
+  .sw .hillD { fill: #E2B877; }
+  .sw .hillN { fill: #221C15; opacity: 0; }
+  .knob { position: absolute; left: 18px; top: 18px; width: 112px; height: 112px; border-radius: 50%; overflow: hidden; }
+  .knob .sun { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #FFF8E6 0%, #F7CF86 55%, #E9A64E 100%); }
+  .knob .moon { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 40% 36%, #FBF6EA 0%, #E6DCC8 70%, #CFC2A8 100%); opacity: 0; }
+  .knob .shade { position: absolute; width: 112px; height: 112px; border-radius: 50%; left: 40px; top: -26px; background: #0D0B09; opacity: 0; }
+  .knobglow { position: absolute; left: 18px; top: 18px; width: 112px; height: 112px; border-radius: 50%; box-shadow: 0 0 46px 10px rgba(247,207,134,0.65); }
+  .modes { position: relative; height: 30px; width: 380px; }
+  .modes span { position: absolute; left: 0; right: 0; text-align: center; font: 500 24px/1.2 var(--sans); }
+  .modes .ml { color: rgba(20,18,16,0.72); }
+  .modes .md { color: rgba(235,226,210,0.80); opacity: 0; }
+
+  /* (d) upload */
+  .up { width: 640px; }
+  .uprow { display: flex; align-items: center; gap: 24px; }
+  .ficon { width: 58px; height: 70px; flex: none; }
+  .ficon path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+  .ficon .play { fill: var(--gold); stroke: none; }
+  .fmeta { flex: 1; min-width: 0; }
+  .fname { font: 500 30px/1.1 var(--sans); color: var(--ink); white-space: nowrap; }
+  .fsub { margin-top: 10px; display: flex; align-items: center; font: 400 22px/1 var(--sans); color: var(--dim); }
+  .fsub .dv { width: 1px; height: 16px; background: var(--line); margin: 0 14px; opacity: 0; }
+  .fsub .stw { position: relative; display: inline-block; width: 170px; height: 24px; }
+  .fsub .stw span { position: absolute; left: 0; top: 0; white-space: nowrap; }
+  .fsub .busy { opacity: 0; } .fsub .done { opacity: 0; color: var(--gold2); }
+  .look-white .fsub .done { color: var(--gold2); }
+  .uright { position: relative; width: 132px; height: 64px; flex: none; }
+  .ubtn { position: absolute; right: 0; top: 6px; height: 52px; padding: 0 26px; border-radius: 999px; background: var(--ink); color: var(--bg); font: 600 24px/52px var(--sans); white-space: nowrap; }
+  .pct { position: absolute; right: 0; top: 14px; font: 500 30px/1 var(--sans); color: var(--ink); opacity: 0; }
+  svg.chk { position: absolute; right: 4px; top: 2px; width: 60px; height: 60px; overflow: visible; opacity: 0; }
+  .chk circle { fill: none; stroke: var(--gold); stroke-width: 2.5; }
+  .chk path { fill: none; stroke: var(--gold); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+  .track { margin-top: 28px; height: 8px; border-radius: 8px; background: var(--faint); overflow: hidden; }
+  .bar { height: 100%; width: 100%; border-radius: 8px; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); }
+
+  /* the hand that clicks */
+  #cursor { position: absolute; left: 0; top: 0; width: 44px; height: 50px; z-index: 40; opacity: 0; }
+  #cursor path { fill: #F6F3EC; stroke: #0B0A08; stroke-width: 1.6; stroke-linejoin: round; }
+  .look-white #cursor path { fill: #111111; stroke: #FFFFFF; }
+  .ripple { position: absolute; left: 0; top: 0; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 2px solid var(--gold); opacity: 0; z-index: 39; }
+</style>
+</head>
+<body class="mp-fixed">
+<div class="mp-stage mp-grain" id="stage">
+  <div class="glow"></div>
+  <div class="head"><div class="kicker" id="kicker"></div><div class="title" id="title"></div></div>
+
+  <div class="card" id="ca">
+    <div class="cap"><b>01</b><span id="capA"></span></div>
+    <div class="ctr">
+      <div class="sub" id="sub">
+        <div class="fill" id="subFill"></div>
+        <div class="s s1" id="s1"></div>
+        <div class="s s2" id="s2"><svg class="bell" viewBox="0 0 24 24"><g id="bell"><path d="M12 3.2c-3.2 0-5.4 2.5-5.4 5.8v4.1l-1.8 3.1h14.4l-1.8-3.1V9c0-3.3-2.2-5.8-5.4-5.8z"/><path d="M10 18.8c.4 1.1 1.1 1.7 2 1.7s1.6-.6 2-1.7"/></g><path class="wv" id="wv1" d="M3.2 9.2c-.4-1.8.1-3.7 1.4-5.1"/><path class="wv" id="wv2" d="M20.8 9.2c.4-1.8-.1-3.7-1.4-5.1"/></svg><span id="s2t"></span></div>
+        <div class="flash" id="flash"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="cb">
+    <div class="cap"><b>02</b><span id="capB"></span></div>
+    <div class="ctr">
+      <div class="like">
+        <div class="heart" id="heart"><svg viewBox="0 0 100 100" id="hsvg"></svg></div>
+        <div class="cnt num" id="cnt"></div>
+        <div class="plus" id="plus"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="cc">
+    <div class="nightbg" id="nightbg"></div>
+    <div class="cap"><b>03</b><span id="capC"></span></div>
+    <div class="ctr">
+      <div class="duskwrap">
+        <div class="sw" id="sw">
+          <div class="sky day"></div><div class="sky eve" id="eve"></div><div class="sky night" id="night"></div>
+          <svg viewBox="0 0 380 148" id="skysvg"></svg>
+          <div class="knobglow" id="kglow"></div>
+          <div class="knob" id="knob"><div class="sun"></div><div class="moon" id="moon"></div><div class="shade" id="shade"></div></div>
+        </div>
+        <div class="modes"><span class="ml" id="ml"></span><span class="md" id="md"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="cd">
+    <div class="cap"><b>04</b><span id="capD"></span></div>
+    <div class="ctr">
+      <div class="up">
+        <div class="uprow">
+          <svg class="ficon" viewBox="0 0 58 70"><path d="M6 4h32l14 14v46a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M38 4v14h14"/><path class="play" d="M23 33v16l13-8z"/></svg>
+          <div class="fmeta"><div class="fname" id="fname"></div><div class="fsub"><span id="fsize"></span><i class="dv"></i><span class="stw"><span class="busy" id="busy"></span><span class="done" id="done"></span></span></div></div>
+          <div class="uright"><div class="ubtn" id="ubtn"></div><div class="pct num" id="pct">0%</div>
+            <svg class="chk" viewBox="0 0 60 60"><circle id="ckc" cx="30" cy="30" r="26" transform="rotate(-90 30 30)"/><path id="ckp" d="M18.5 30.5l7.5 7.5 15.5-16"/></svg></div>
+        </div>
+        <div class="track"><div class="bar" id="bar"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ripple" id="ripple"></div>
+  <svg id="cursor" viewBox="0 0 44 50"><path d="M5 3v33l8.2-7.6 5.8 12.4 6.2-2.8-5.8-12.2h11.4z"/></svg>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+  var D = window.DATA, MP = window.MotionPage, esc = MP.esc, $ = function (id) { return document.getElementById(id); };
+  if (D.look === 'white') document.body.classList.add('look-white');
+  if (D.sample) { var sm = document.createElement('div'); sm.className = 'mp-sample'; sm.textContent = 'SAMPLE'; $('stage').appendChild(sm); }
+  var A = D.subscribe || {}, B = D.like || {}, Cc = D.dusk || {}, U = D.upload || {};
+  $('kicker').textContent = D.kicker || '';
+  $('title').innerHTML = String(D.title || '').split(' ').map(function (w) { return '<span class="m"><span>' + esc(w) + '</span></span>'; }).join(' ');
+  $('capA').textContent = A.caption || ''; $('capB').textContent = B.caption || ''; $('capC').textContent = Cc.caption || ''; $('capD').textContent = U.caption || '';
+  $('s1').textContent = A.label || ''; $('s2t').textContent = A.done || '';
+  $('plus').textContent = B.plus || '+1';
+  $('ml').textContent = Cc.light || ''; $('md').textContent = Cc.dark || '';
+  $('fname').textContent = U.file || ''; $('fsize').textContent = U.size || ''; $('busy').textContent = U.busy || ''; $('done').textContent = U.done || ''; $('ubtn').textContent = U.button || '';
+
+  // (b) heart + burst lines + the rolling count (only the digits that change roll, like number-flow)
+  var HP = 'M50 86C23 66 9 50 9 34 9 21 19 12 30.5 12 39 12 46 17 50 25 54 17 61 12 69.5 12 81 12 91 21 91 34 91 50 77 66 50 86z';
+  var hs = '', NB = 8;
+  for (var i = 0; i < NB; i++) hs += '<line class="bl" id="bl' + i + '" x1="50" y1="50" x2="50" y2="50" opacity="0"/><circle class="bd" id="bd' + i + '" cx="50" cy="50" r="0"/>';
+  hs += '<path class="ol" d="' + HP + '"/><path class="hf" id="hf" d="' + HP + '"/>';
+  $('hsvg').innerHTML = hs;
+  var c0 = Number(B.count || 0), s0 = MP.fmt(c0), s1 = MP.fmt(c0 + 1);
+  while (s0.length < s1.length) s0 = ' ' + s0;
+  var rollers = [];
+  $('cnt').innerHTML = s1.split('').map(function (ch, i) {
+    if (!/\d/.test(ch)) return '<span>' + esc(ch) + '</span>';
+    var col = ''; for (var d = 0; d <= 9; d++) col += '<i>' + d + '</i>';
+    return '<span class="dg" aria-hidden="true"><span class="col" id="col' + i + '">' + col + '</span></span>';
+  }).join('');
+  s1.split('').forEach(function (ch, i) {
+    if (!/\d/.test(ch)) return;
+    var from = /\d/.test(s0[i]) ? +s0[i] : 0, to = +ch;
+    gsap.set('#col' + i, { yPercent: -10 * from });
+    if (from !== to || s0[i] === ' ') rollers.push({ id: '#col' + i, to: to });
+  });
+
+  // (c) stars and hills in the switch (seeded, the same every run)
+  var rnd = MP.rand(11), st = '';
+  for (var k = 0; k < 11; k++) st += '<circle class="star" cx="' + (34 + rnd() * 190).toFixed(1) + '" cy="' + (22 + rnd() * 70).toFixed(1) + '" r="' + (1.1 + rnd() * 1.6).toFixed(2) + '" opacity="0"/>';
+  st += '<path class="hillD" id="hillD" d="M0 122C60 104 112 108 170 120S290 132 380 112V148H0z"/><path class="hillN" id="hillN" d="M0 122C60 104 112 108 170 120S290 132 380 112V148H0z"/>';
+  $('skysvg').innerHTML = st;
+
+  // (d) check mark lengths
+  var ckc = $('ckc'), ckp = $('ckp'), LC = 2 * Math.PI * 26, LP = ckp.getTotalLength();
+  gsap.set(ckc, { strokeDasharray: LC, strokeDashoffset: LC }); gsap.set(ckp, { strokeDasharray: LP, strokeDashoffset: LP });
+
+  // where things are on the stage (for the cursor), from layout offsets so the live scale does not matter
+  function pos(el, fx, fy) { var x = 0, y = 0, e = el; while (e && e.id !== 'stage') { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x: x + el.offsetWidth * (fx == null ? 0.5 : fx), y: y + el.offsetHeight * (fy == null ? 0.5 : fy) }; }
+  var pA = pos($('sub'), 0.62, 0.62), pB = pos($('heart'), 0.6, 0.62), pC = pos($('knob'), 0.6, 0.62), pD = pos($('ubtn'), 0.55, 0.6);
+
+  var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  tl.from('#kicker', { opacity: 0, letterSpacing: '0.6em', duration: 1.0 }, 0.1)
+    .from('#title .m span', { yPercent: 110, duration: 0.9, stagger: 0.07, ease: 'expo.out' }, 0.2)
+    .from('.card', { opacity: 0, y: 36, duration: 0.8, stagger: 0.1 }, 0.4);
+
+  // the cursor: in, then to each card, a click with a ripple
+  function click(p, t) {
+    tl.to('#cursor', { scale: 0.86, duration: 0.09, ease: 'power2.in', transformOrigin: '5px 3px' }, t)
+      .to('#cursor', { scale: 1, duration: 0.22, ease: 'power2.out' }, t + 0.09)
+      .fromTo('#ripple', { x: p.x, y: p.y, scale: 0.3, opacity: 0.9 }, { scale: 1.4, opacity: 0, duration: 0.6, ease: 'power2.out', immediateRender: false }, t + 0.04);
+  }
+  function move(p, t, d) { tl.to('#cursor', { x: p.x - 5, y: p.y - 3, duration: d || 0.55, ease: 'power3.inOut' }, t); }
+  tl.set('#cursor', { x: pA.x + 180, y: pA.y + 160 }, 0)
+    .to('#cursor', { opacity: 1, duration: 0.3 }, 1.0);
+  move(pA, 1.0, 0.6); click(pA, 1.62);
+
+  // (a) subscribe -> subscribed, the bell rings
+  tl.to('#sub', { scale: 0.95, duration: 0.1, ease: 'power2.in' }, 1.64)
+    .to('#sub', { scale: 1, duration: 0.45, ease: 'expo.out' }, 1.74)
+    .to('#subFill', { opacity: 0, scale: 0.9, duration: 0.45, ease: 'power2.out' }, 1.72)
+    .to('#s1', { opacity: 0, y: -10, duration: 0.25 }, 1.70)
+    .fromTo('#s2', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, immediateRender: false }, 1.86)
+    .fromTo('#flash', { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 1.12, duration: 0.7, ease: 'power2.out', immediateRender: false }, 1.76)
+    .to('#bell', { keyframes: [{ rotation: 20, duration: 0.09 }, { rotation: -17, duration: 0.12 }, { rotation: 12, duration: 0.11 }, { rotation: -8, duration: 0.1 }, { rotation: 4, duration: 0.1 }, { rotation: 0, duration: 0.14 }], transformOrigin: '50% 12%', ease: 'sine.inOut' }, 2.05)
+    .to('#wv1, #wv2', { opacity: 1, duration: 0.15 }, 2.08)
+    .to('#wv1, #wv2', { opacity: 0, duration: 0.4 }, 2.5);
+
+  // (b) like: pop, fill, burst, count rolls, +1 rises
+  move(pB, 2.1, 0.6); click(pB, 2.72);
+  var burst = { b: 0 };
+  tl.fromTo('#heart', { scale: 1 }, { keyframes: [{ scale: 0.82, duration: 0.1, ease: 'power2.in' }, { scale: 1.16, duration: 0.2, ease: 'power2.out' }, { scale: 1, duration: 0.4, ease: 'power3.out' }], immediateRender: false }, 2.74)
+    .fromTo('#hf', { scale: 0, opacity: 0, svgOrigin: '50 50' }, { scale: 1, opacity: 1, svgOrigin: '50 50', duration: 0.45, ease: 'expo.out', immediateRender: true }, 2.84)
+    .to('#hsvg .ol', { stroke: '#D6892A', duration: 0.3 }, 2.86)
+    .to(burst, { b: 1, duration: 0.75, ease: 'power2.out' }, 2.86);
+  rollers.forEach(function (r, i) { tl.to(r.id, { yPercent: -10 * r.to, duration: 0.8, ease: 'expo.out' }, 2.9 + i * 0.04); });
+  tl.fromTo('#plus', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, immediateRender: false }, 2.95)
+    .to('#plus', { opacity: 0, y: -16, duration: 0.5, ease: 'power2.in' }, 3.65);
+
+  // (c) the switch sets the sun, the card goes dark
+  move(pC, 3.2, 0.6); click(pC, 3.82);
+  var night = { n: 0 };
+  tl.to('#knob, #kglow', { x: 380 - 18 * 2 - 112, duration: 1.1, ease: 'power3.inOut' }, 3.88)
+    .to(night, { n: 1, duration: 1.1, ease: 'power2.inOut' }, 3.88)
+    .to('#eve', { keyframes: [{ opacity: 1, duration: 0.45 }, { opacity: 0, duration: 0.55 }], ease: 'sine.inOut' }, 3.95)
+    .to('#night', { opacity: 1, duration: 0.7, ease: 'power2.inOut' }, 4.35)
+    .to('#hillN', { opacity: 1, duration: 0.7 }, 4.3)
+    .to('#moon', { opacity: 1, duration: 0.5 }, 4.45)
+    .to('#shade', { opacity: 1, x: -6, duration: 0.6 }, 4.55)
+    .to('#kglow', { boxShadow: '0 0 34px 4px rgba(235,226,210,0.22)', duration: 0.8 }, 4.3)
+    .to('#skysvg .star', { opacity: function (i) { return 0.55 + (i % 3) * 0.2; }, duration: 0.5, stagger: 0.05 }, 4.6)
+    .to('#nightbg', { opacity: 1, duration: 0.9, ease: 'power2.inOut' }, 4.15)
+    .to('#cc', { borderColor: 'rgba(235,226,210,0.18)', duration: 0.9 }, 4.15)
+    .to('#cc .cap span', { color: '#F6F3EC', duration: 0.9 }, 4.15)
+    .to('#ml', { opacity: 0, y: -8, duration: 0.35 }, 4.35)
+    .fromTo('#md', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, immediateRender: false }, 4.6);
+
+  // (d) upload: the bar fills in steps, the percent counts, then a check mark draws
+  move(pD, 4.55, 0.6); click(pD, 5.17);
+  var up = { p: 0 };
+  tl.to('#ubtn', { opacity: 0, scale: 0.9, duration: 0.25 }, 5.22)
+    .to('#pct', { opacity: 1, duration: 0.25 }, 5.35)
+    .to('#busy, .fsub .dv', { opacity: 1, duration: 0.3 }, 5.3)
+    .to(up, { keyframes: [{ p: 0.38, duration: 0.5, ease: 'power2.out' }, { p: 0.66, duration: 0.55, ease: 'power1.inOut' }, { p: 1, duration: 0.55, ease: 'power2.inOut' }] }, 5.3)
+    .to('#pct', { opacity: 0, scale: 0.8, duration: 0.25 }, 6.95)
+    .set('svg.chk', { opacity: 1 }, 7.0)
+    .to(ckc, { strokeDashoffset: 0, duration: 0.55, ease: 'power2.inOut' }, 7.0)
+    .to(ckp, { strokeDashoffset: 0, duration: 0.35, ease: 'power2.out' }, 7.38)
+    .to('#busy', { opacity: 0, duration: 0.25 }, 7.05)
+    .to('#done', { opacity: 1, duration: 0.4 }, 7.25);
+  // the cursor steps back and fades, so the end picture is clean
+  tl.to('#cursor', { x: pD.x + 120, y: pD.y + 90, opacity: 0, duration: 0.8, ease: 'power2.inOut' }, 5.6)
+    .to({}, { duration: 0.4 }, 7.8);
+
+  // pure functions of time: burst lines, the bar and percent
+  var bar = $('bar'), pct = $('pct');
+  MP.onSeek(function () {
+    var b = burst.b, on = b > 0 && b < 1;
+    for (var i = 0; i < NB; i++) {
+      var a = (i / NB) * Math.PI * 2 - Math.PI / 2, ca = Math.cos(a), sa = Math.sin(a);
+      var r1 = 54 + 20 * Math.min(1, b * 1.15), r0 = 50 + 24 * b, l = $('bl' + i), d = $('bd' + i), a2 = a + Math.PI / NB, rd = 56 + 16 * b;
+      l.setAttribute('x1', 50 + ca * r0); l.setAttribute('y1', 50 + sa * r0); l.setAttribute('x2', 50 + ca * r1); l.setAttribute('y2', 50 + sa * r1);
+      l.setAttribute('opacity', on ? (1 - b * b).toFixed(3) : 0);
+      d.setAttribute('cx', 50 + Math.cos(a2) * rd); d.setAttribute('cy', 50 + Math.sin(a2) * rd); d.setAttribute('r', on ? (3.4 * (1 - b)).toFixed(2) : 0);
+    }
+    bar.style.transform = 'scaleX(' + up.p.toFixed(4) + ')';
+    pct.textContent = Math.round(up.p * 100) + '%';
+  });
+  MP.ready({ timeline: tl, hold: 0.6, stills: [{ t: 99, name: 'micro-set' }] });
+</script>
+</body>
+</html>

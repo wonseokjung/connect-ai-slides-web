@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Channel dashboard</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  .mp-stage { width: 1920px; height: 1080px; }
+  .glow { position: absolute; left: -10%; top: -40%; width: 70%; height: 90%; background: radial-gradient(50% 50% at 40% 50%, rgba(214,137,42,0.10), transparent 70%); }
+  .look-white .glow { opacity: 0.6; }
+
+  /* header */
+  .head { position: absolute; left: 80px; right: 80px; top: 62px; height: 110px; }
+  .kicker { font: 500 20px/1 var(--sans); letter-spacing: 0.34em; color: var(--gold); }
+  .chan { margin-top: 18px; font: 600 54px/1.05 var(--sans); letter-spacing: -0.01em; color: var(--ink); }
+  .chan .m { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 6px; }
+  .chan .m span { display: inline-block; }
+  .when { position: absolute; right: 0; top: 4px; text-align: right; }
+  .chip { display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px; border: 1px solid var(--line); border-radius: 999px; font: 500 24px/1 var(--sans); color: var(--ink); }
+  .chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); display: block; }
+  .range { margin-top: 16px; font: 400 22px/1 var(--sans); color: var(--dim); }
+  .hrule { position: absolute; left: 80px; right: 80px; top: 196px; height: 1px; background: var(--line); transform-origin: 0 50%; }
+
+  /* tiles */
+  .kpis { position: absolute; left: 80px; right: 80px; top: 226px; height: 178px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .tile { position: relative; border: 1px solid var(--line); border-radius: 20px; background: var(--card); padding: 28px 32px; overflow: hidden; }
+  .tile .tl { font: 500 24px/1 var(--sans); color: var(--dim); }
+  .tile .val { margin-top: 20px; white-space: nowrap; color: var(--ink); }
+  .tile .val .pre { font: 300 40px/1 var(--sans); color: var(--dim); margin-right: 4px; }
+  .tile .val .v { font: 300 64px/1 var(--sans); letter-spacing: -0.02em; }
+  .tile .val .u { font: 400 26px/1 var(--sans); color: var(--dim); margin-left: 8px; }
+  .tile .dl { position: absolute; right: 26px; top: 24px; display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px 7px 10px; border-radius: 999px; font: 600 20px/1 var(--sans); color: var(--gold2); background: rgba(214,137,42,0.12); }
+  .tile .dl.down { color: var(--bad); background: rgba(224,123,103,0.12); }
+  .look-white .tile .dl { background: rgba(214,137,42,0.10); }
+  .tile .dl svg { width: 12px; height: 12px; display: block; }
+  .tile .top { position: absolute; left: 32px; top: 0; width: 44px; height: 2px; background: var(--gold); transform-origin: 0 50%; }
+  .range .sep { display: inline-block; width: 1px; height: 18px; background: var(--line); margin: 0 14px; vertical-align: -2px; }
+
+  /* panels */
+  .panel { position: absolute; top: 444px; height: 568px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); overflow: hidden; }
+  .p1 { left: 80px; width: 1112px; }
+  .p2 { left: 1216px; width: 624px; }
+  .ptitle { position: absolute; left: 36px; top: 34px; font: 600 28px/1 var(--sans); color: var(--ink); }
+  .psub { position: absolute; right: 36px; top: 38px; font: 400 22px/1 var(--sans); color: var(--dim); }
+  .psub b { font-weight: 500; color: var(--ink); margin-left: 8px; }
+  svg.chart { position: absolute; left: 0; top: 96px; width: 1112px; height: 456px; overflow: visible; }
+  .chart .grid { stroke: var(--line); stroke-width: 1; }
+  .chart .base { stroke: var(--line); stroke-width: 1.5; }
+  .chart text { font: 400 20px var(--sans); fill: var(--dim); }
+  .chart .line { fill: none; stroke: var(--gold); stroke-width: 3.5; filter: drop-shadow(0 0 10px rgba(214,137,42,0.45)); stroke-linejoin: round; stroke-linecap: round; }
+  .chart .guide { stroke: var(--gold); stroke-width: 1.5; stroke-dasharray: 3 6; opacity: 0.7; }
+  .chart .ring { fill: none; stroke: var(--gold); stroke-width: 2; }
+  .chart .dot { fill: var(--gold2); stroke: var(--bg); stroke-width: 3; }
+  .look-white .chart .dot { fill: var(--gold); stroke: #fff; }
+  .endlab { position: absolute; padding: 12px 18px; border-radius: 14px; background: var(--bg2); border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(0,0,0,0.25); white-space: nowrap; text-align: right; }
+  .endlab .ev { font: 600 30px/1 var(--sans); color: var(--ink); }
+  .endlab .ed { margin-top: 6px; font: 400 20px/1 var(--sans); color: var(--dim); }
+
+  /* top 5 */
+  .rows { position: absolute; left: 36px; right: 36px; top: 112px; }
+  .row { position: relative; height: 88px; }
+  .row .rk { position: absolute; left: 0; top: 2px; width: 40px; font: 400 30px/1 var(--serif); color: var(--dim); }
+  .row:first-child .rk { color: var(--gold); }
+  .row .tt { position: absolute; left: 48px; right: 0; top: 2px; font: 500 28px/1.1 var(--sans); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .tr { position: absolute; left: 48px; right: 128px; top: 50px; height: 8px; border-radius: 8px; background: var(--faint); overflow: hidden; }
+  .row .fl { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; background: var(--ivory); opacity: 0.55; transform-origin: 0 50%; }
+  .row:first-child .fl { background: var(--gold); opacity: 1; }
+  .row .vv { position: absolute; right: 0; top: 40px; width: 120px; text-align: right; font: 500 24px/1 var(--sans); color: var(--dim); }
+  .row:first-child .vv { color: var(--ink); }
+
+  .src { position: absolute; left: 80px; bottom: 30px; font: 400 20px/1 var(--sans); color: var(--dim); }
+</style>
+</head>
+<body class="mp-fixed">
+<div class="mp-stage mp-grain" id="stage">
+  <div class="glow"></div>
+  <div class="head">
+    <div class="kicker" id="kicker"></div>
+    <div class="chan" id="chan"></div>
+    <div class="when"><div class="chip" id="chip"><i></i><span id="period"></span></div><div class="range num" id="range"></div></div>
+  </div>
+  <div class="hrule" id="hrule"></div>
+  <div class="kpis" id="kpis"></div>
+    <div class="panel p1" id="p1">
+    <div class="ptitle" id="ctitle"></div>
+    <div class="psub num" id="csub"></div>
+    <svg class="chart" id="chart" viewBox="0 0 1112 456"></svg>
+    <div class="endlab num" id="endlab"><div class="ev" id="ev"></div><div class="ed" id="ed"></div></div>
+  </div>
+  <div class="panel p2" id="p2">
+    <div class="ptitle" id="ttitle"></div>
+    <div class="rows" id="rows"></div>
+  </div>
+  <div class="src" id="src"></div>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+  var D = window.DATA, MP = window.MotionPage, esc = MP.esc, $ = function (id) { return document.getElementById(id); };
+  if (D.look === 'white') document.body.classList.add('look-white');
+  if (D.sample) { var sm = document.createElement('div'); sm.className = 'mp-sample'; sm.textContent = 'SAMPLE'; $('stage').appendChild(sm); }
+
+  // header
+  $('kicker').textContent = D.kicker || '';
+  $('chan').innerHTML = String(D.channel || '').split(' ').map(function (w) { return '<span class="m"><span>' + esc(w) + '</span></span>'; }).join(' ');
+  $('period').textContent = D.period || '';
+  $('range').innerHTML = esc(D.range || '') + (D.deltaNote ? '<span class="sep"></span>' + esc(D.deltaNote) : ''); $('src').textContent = D.source || '';
+
+  // tiles
+  var up = '<svg viewBox="0 0 12 12"><path d="M6 1.5 L11 9.5 L1 9.5 Z" fill="currentColor"/></svg>';
+  var dn = '<svg viewBox="0 0 12 12"><path d="M6 10.5 L11 2.5 L1 2.5 Z" fill="currentColor"/></svg>';
+  $('kpis').innerHTML = (D.kpis || []).slice(0, 4).map(function (k, i) {
+    var neg = k.delta < 0, dtxt = (neg ? '' : '+') + Number(k.delta).toFixed(1) + '%';
+    return '<div class="tile"><div class="top"></div><div class="tl">' + esc(k.label) + '</div>' +
+      '<div class="val num">' + (k.prefix ? '<span class="pre">' + esc(k.prefix) + '</span>' : '') + '<span class="v" id="kv' + i + '">0</span>' + (k.unit ? '<span class="u">' + esc(k.unit) + '</span>' : '') + '</div>' +
+      (k.delta == null ? '' : '<div class="dl num' + (neg ? ' down' : '') + '">' + (neg ? dn : up) + esc(dtxt) + '</div>') + '</div>';
+  }).join('');
+
+  // line chart: days -> path
+  var days = D.days || [], n = days.length, W = 1112, H = 456;
+  var gx0 = 108, gx1 = W - 44, gy0 = 18, gy1 = H - 62, gw = gx1 - gx0, gh = gy1 - gy0;
+  var vmax = Math.max.apply(null, days.map(function (d) { return d.views; }));
+  function niceStep(x) { var p = Math.pow(10, Math.floor(Math.log10(x))), f = x / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
+  var step = niceStep(vmax / 4), yTop = Math.ceil(vmax * 1.08 / step) * step;
+  function X(i) { return gx0 + (n > 1 ? i * gw / (n - 1) : 0); }
+  function Y(v) { return gy1 - v / yTop * gh; }
+  function short(v) { return v >= 1e6 ? (v / 1e6).toFixed(v % 1e6 ? 1 : 0) + 'M' : v >= 1000 ? (v / 1000).toFixed(v % 1000 ? 1 : 0) + 'K' : String(v); }
+  function md(s) { var p = String(s).split('-'); return p.length === 3 ? p[1] + '.' + p[2] : s; }
+  var pts = days.map(function (d, i) { return [X(i), Y(d.views)]; });
+  // a smooth line through every day (Catmull-Rom as cubic Bezier)
+  var dPath = pts.length ? 'M' + pts[0][0] + ' ' + pts[0][1] : '';
+  for (var i = 0; i < pts.length - 1; i++) {
+    var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)], k = 0.16;
+    dPath += ' C' + (p1[0] + (p2[0] - p0[0]) * k).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) * k).toFixed(1) + ' ' + (p2[0] - (p3[0] - p1[0]) * k).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) * k).toFixed(1) + ' ' + p2[0] + ' ' + p2[1];
+  }
+  var svg = '<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6892A" stop-opacity="0.30"/><stop offset="1" stop-color="#D6892A" stop-opacity="0"/></linearGradient>' +
+    '<clipPath id="reveal"><rect id="rv" x="' + (gx0 - 8) + '" y="0" width="0" height="' + H + '"/></clipPath></defs>';
+  var ticks = []; for (var v = 0; v <= yTop + 1e-9; v += step) ticks.push(v);
+  ticks.forEach(function (v, j) {
+    svg += '<line class="' + (v === 0 ? 'base' : 'grid') + '" x1="' + gx0 + '" x2="' + gx1 + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/>';
+    svg += '<text class="yl num" x="' + (gx0 - 20) + '" y="' + (Y(v) + 7) + '" text-anchor="end">' + short(v) + '</text>';
+  });
+  [0, 7, 14, 21, n - 1].filter(function (i, j, a) { return i < n && a.indexOf(i) === j; }).forEach(function (i) {
+    svg += '<text class="xl num" x="' + X(i) + '" y="' + (gy1 + 40) + '" text-anchor="' + (i === n - 1 ? 'end' : i === 0 ? 'start' : 'middle') + '">' + esc(md(days[i].date)) + '</text>';
+  });
+  var last = pts[pts.length - 1] || [gx1, gy1];
+  svg += '<g clip-path="url(#reveal)"><path d="' + dPath + ' L' + last[0] + ' ' + gy1 + ' L' + gx0 + ' ' + gy1 + ' Z" fill="url(#area)"/><path class="line" id="line" d="' + dPath + '"/></g>';
+  svg += '<line class="guide" id="guide" x1="' + last[0] + '" x2="' + last[0] + '" y1="' + (last[1] + 12) + '" y2="' + gy1 + '"/>';
+  svg += '<circle class="ring" id="ring" opacity="0" cx="' + last[0] + '" cy="' + last[1] + '" r="10"/><circle class="dot" id="dot" cx="' + gx0 + '" cy="' + (pts[0] ? pts[0][1] : gy1) + '" r="8"/>';
+  $('chart').innerHTML = svg;
+  var total = days.reduce(function (s, d) { return s + d.views; }, 0);
+  $('ctitle').textContent = D.chartTitle || ''; $('csub').innerHTML = esc(D.chartTotalLabel || '') + '<b>' + MP.fmt(total) + '</b>';
+  $('ev').textContent = n ? MP.fmt(days[n - 1].views) : ''; $('ed').textContent = n ? md(days[n - 1].date) : '';
+  // the end label sits up and left of the last dot, inside the panel
+  var lab = $('endlab'); lab.style.right = (W - last[0] + 22) + 'px'; lab.style.top = Math.max(84, 96 + last[1] - 112) + 'px';
+
+  // y on the drawn curve for any x (so the moving dot rides the line exactly)
+  var lineEl = $('line'), L = lineEl.getTotalLength(), lut = [];
+  for (var s = 0; s <= 400; s++) { var pt = lineEl.getPointAtLength(L * s / 400); lut.push([pt.x, pt.y]); }
+  function yAt(x) { for (var j = 1; j < lut.length; j++) if (lut[j][0] >= x) { var a = lut[j - 1], b = lut[j], f = (x - a[0]) / Math.max(0.001, b[0] - a[0]); return a[1] + (b[1] - a[1]) * f; } return lut[lut.length - 1][1]; }
+
+  // top 5
+  $('ttitle').textContent = D.topTitle || '';
+  var tops = (D.top || []).slice(0, 5), tmax = Math.max.apply(null, tops.map(function (t) { return t.views; }).concat([1]));
+  $('rows').innerHTML = tops.map(function (t, i) {
+    return '<div class="row"><div class="rk num">' + (i + 1) + '</div><div class="tt">' + esc(t.title) + '</div><div class="tr"><div class="fl" style="width:' + (t.views / tmax * 100).toFixed(1) + '%"></div></div><div class="vv num" id="tv' + i + '">0</div></div>';
+  }).join('');
+
+  // ---- one timeline ----
+  var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  tl.from('#kicker', { opacity: 0, letterSpacing: '0.6em', duration: 1.0 }, 0.1)
+    .from('#chan .m span', { yPercent: 110, duration: 0.9, stagger: 0.08, ease: 'expo.out' }, 0.2)
+    .from('.when', { opacity: 0, x: 30, duration: 0.8 }, 0.45)
+    .from('#hrule', { scaleX: 0, duration: 1.2, ease: 'expo.inOut' }, 0.5);
+  // tiles rise and count
+  tl.from('.tile', { opacity: 0, y: 34, duration: 0.8, stagger: 0.12 }, 0.8)
+    .from('.tile .top', { scaleX: 0, duration: 0.8, stagger: 0.12, ease: 'expo.out' }, 1.1);
+  (D.kpis || []).slice(0, 4).forEach(function (k, i) { tl.add(MP.count($('kv' + i), 0, k.value, 1.7, { decimals: k.decimals || 0, ease: 'expo.out' }), 0.95 + i * 0.12); });
+  tl.from('.tile .dl', { opacity: 0, scale: 0.7, duration: 0.5, stagger: 0.1, ease: 'back.out(2)' }, 2.1);
+  // the chart draws itself, the dot rides the head of the line
+  tl.from('#p1', { opacity: 0, y: 30, duration: 0.8 }, 2.3)
+    .from('#chart .grid, #chart .base', { scaleX: 0, svgOrigin: gx0 + ' 0', duration: 0.9, stagger: 0.06, ease: 'expo.out' }, 2.5)
+    .from('#chart text', { opacity: 0, duration: 0.6, stagger: 0.03 }, 2.7);
+  var prog = { p: 0 }, rv = $('rv'), dot = $('dot');
+  tl.to(prog, { p: 1, duration: 2.4, ease: 'power2.inOut', onUpdate: function () {
+    var x = gx0 + gw * prog.p; rv.setAttribute('width', (x - gx0 + 8 + (prog.p >= 1 ? 40 : 0)).toFixed(1));
+    dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', yAt(x).toFixed(1));
+  } }, 2.9)
+    .from('#dot', { attr: { r: 0 }, duration: 0.4 }, 2.9)
+    .from('#guide', { opacity: 0, duration: 0.5 }, 5.2)
+    .fromTo('#ring', { attr: { r: 8 }, opacity: 0.9 }, { attr: { r: 30 }, opacity: 0, duration: 1.2, ease: 'power2.out', immediateRender: false }, 5.25)
+    .from('#endlab', { opacity: 0, y: 14, duration: 0.6 }, 5.3);
+  // top 5 grow in rank order
+  tl.from('#p2', { opacity: 0, y: 30, duration: 0.8 }, 4.2)
+    .from('.row', { opacity: 0, x: 24, duration: 0.6, stagger: 0.16 }, 4.6)
+    .from('.row .fl', { scaleX: 0, duration: 1.1, stagger: 0.16, ease: 'expo.out' }, 4.75);
+  tops.forEach(function (t, i) { tl.add(MP.count($('tv' + i), 0, t.views, 1.1, { ease: 'expo.out' }), 4.75 + i * 0.16); });
+  tl.from('#src', { opacity: 0, duration: 0.8 }, 6.4)
+    .fromTo('#ring', { attr: { r: 8 }, opacity: 0.7 }, { attr: { r: 26 }, opacity: 0, duration: 1.3, ease: 'power2.out', immediateRender: false }, 7.0)
+    .to({}, { duration: 0.6 }, 8.3);
+
+  MP.ready({ timeline: tl, hold: 0.6, stills: [{ t: 99, name: 'dashboard' }] });
+</script>
+</body>
+</html>

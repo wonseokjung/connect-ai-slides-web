@@ -1,0 +1,20 @@
+{
+  "id": "landing/course",
+  "lane": "landing",
+  "order": 19,
+  "title": "Online course page",
+  "titleKo": "온라인 강의 랜딩페이지",
+  "what": "A course page that scrolls. The title rises word by word and a gold line draws under it, a thin ring draws one tick per lesson. Scrolling draws the curriculum spine and lights each lesson as it is reached, three cards of what you will build tilt in and draw their pictures, the numbers count up, the FAQ stays plain and easy to read, then the last line and the button. White by default (easy for every age), dark also works. Reads well on a computer (1440x900) and a phone (390x844).",
+  "whatKo": "스크롤되는 강의 소개 페이지예요. 강의 제목이 한 단어씩 올라오고 그 아래로 금색 선이 그어지며, 수업 수만큼 눈금이 있는 얇은 원이 그려져요. 스크롤하면 커리큘럼 세로선이 그어지며 수업이 하나씩 켜지고, 이런 걸 만들어요 카드 세 장이 기울어지며 들어와 그림을 그려요. 숫자가 올라가고, 자주 묻는 질문은 읽기 쉽게 그대로 두고, 마지막 문장과 버튼이 나와요. 기본은 흰색(누구나 읽기 편해요)이고 어두운 색도 돼요. 컴퓨터(1440x900)와 휴대폰(390x844) 모두 잘 읽혀요.",
+  "size": [1440, 900],
+  "scroll": true,
+  "phone": true,
+  "outputs": ["html", "mp4"],
+  "say": "Make a landing page for my online course with the curriculum, what students will build, numbers, FAQ and a sign-up button.",
+  "sayKo": "내 온라인 강의 소개 페이지 만들어 줘. 커리큘럼, 만들게 될 것, 숫자, 자주 묻는 질문, 수강 신청 버튼까지.",
+  "data": ["look", "brand", "kicker", "title", "line", "instructor", "instructorRole", "start", "curriculumKicker", "curriculumTitle", "lessonWord", "lessons", "outcomesKicker", "outcomesTitle", "outcomes", "numbers", "faqKicker", "faqTitle", "faq", "ctaTitle", "cta", "ctaHref", "footer", "sample"],
+  "tags": ["landing page", "online course", "class", "lecture", "academy", "curriculum", "timeline", "syllabus", "education", "teacher", "scroll animation", "scrollytelling", "line animation", "stagger", "counter", "faq", "sign up", "responsive", "website"],
+  "credits": [
+    {"who": "@amananimates (X)", "what": "a scroll-driven cinematic page that is all code", "url": "https://x.com/amananimates/status/2127377529132716525", "licence": "idea"}
+  ]
+}

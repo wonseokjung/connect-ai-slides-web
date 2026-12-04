@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI micro-interactions: live components</title>
+<!-- The same four interactions as index.html, as live buttons you can click.
+     To use one in your own site, copy three things: its CSS block (marked 1-4 below), its HTML block, and its JS block.
+     Each needs GSAP (vendor/gsap.min.js, free for commercial use) and the colour tokens at the top of the CSS.
+     Plain HTML, CSS and JS: no build step, no internet. MIT, CONNECT AI LAB. -->
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  /* colour tokens come from mp/recipe.css (--bg --ink --dim --line --card --faint --gold --gold2). Copy them if you take a component out. */
+  body { min-height: 100vh; padding: 64px 24px 80px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .kicker { font: 500 14px/1 var(--sans); letter-spacing: 0.34em; color: var(--gold); }
+  h1 { margin: 14px 0 8px; font: 600 40px/1.15 var(--sans); letter-spacing: -0.02em; }
+  .lead { margin: 0 0 40px; font: 400 18px/1.5 var(--sans); color: var(--dim); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 30px; } }
+  .card { position: relative; min-height: 300px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 70px 24px 40px; }
+  .cap { position: absolute; left: 28px; top: 26px; display: flex; align-items: baseline; gap: 12px; z-index: 3; }
+  .cap b { font: 400 18px/1 var(--serif); color: var(--gold); }
+  .cap span { font: 500 18px/1 var(--sans); color: var(--ink); }
+  .hint { position: absolute; right: 26px; top: 28px; font: 400 14px/1 var(--sans); color: var(--dim); z-index: 3; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+  /* ---- 1. subscribe button (CSS) ---- */
+  .mx-sub { position: relative; width: 220px; height: 64px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); }
+  .mx-sub .fill { position: absolute; inset: -1.5px; border-radius: 999px; background: var(--ink); }
+  .mx-sub .s { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 23px/1 var(--sans); pointer-events: none; }
+  .mx-sub .s1 { color: var(--bg); }
+  .mx-sub .s2 { color: var(--ink); opacity: 0; }
+  .mx-sub svg { width: 26px; height: 26px; overflow: visible; }
+  .mx-sub svg path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .mx-sub svg .wv { stroke: var(--gold); opacity: 0; }
+  .mx-sub .flash { position: absolute; inset: -1.5px; border-radius: 999px; border: 2px solid var(--gold); opacity: 0; pointer-events: none; }
+
+  /* ---- 2. like with a rolling count (CSS) ---- */
+  .mx-like { display: flex; align-items: center; gap: 40px; position: relative; }
+  .mx-like .heart { width: 96px; height: 96px; }
+  .mx-like .heart svg { width: 96px; height: 96px; overflow: visible; }
+  .mx-like .ol { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+  .mx-like .hf { fill: var(--gold); }
+  .mx-like .bl { stroke: var(--gold); stroke-width: 4; stroke-linecap: round; opacity: 0; }
+  .mx-like .cnt { font: 300 54px/1 var(--sans); letter-spacing: -0.02em; display: flex; font-variant-numeric: tabular-nums; }
+  .mx-like .dg { display: inline-block; height: 1em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%); }
+  .mx-like .col { display: block; } .mx-like .col i { display: block; height: 1em; font-style: normal; }
+  .mx-like .plus { position: absolute; right: -4px; top: -30px; font: 600 18px/1 var(--sans); color: var(--gold); opacity: 0; }
+
+  /* ---- 3. dusk switch: sets the sun, the card goes dark (CSS) ---- */
+  .mx-dusk-card { background: #F6F2EA; background-clip: padding-box; }
+  .mx-dusk-card .nightbg { position: absolute; inset: 0; background: #0B0A08; opacity: 0; z-index: 1; }
+  .mx-dusk-card .cap span { color: #141210; }
+  .mx-dusk-card .hint { color: rgba(20,18,16,0.6); }
+  .mx-dusk { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .mx-dusk .sw { position: relative; width: 260px; height: 102px; border-radius: 999px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(20,18,16,0.10); }
+  .mx-dusk .sky { position: absolute; inset: 0; pointer-events: none; }
+  .mx-dusk .day { background: linear-gradient(180deg, #FBF1DE 0%, #F3D3A0 100%); }
+  .mx-dusk .eve { background: linear-gradient(180deg, #3A2414 0%, #B8641E 78%, #E39A45 100%); opacity: 0; }
+  .mx-dusk .night { background: linear-gradient(180deg, #050506 0%, #17130E 100%); opacity: 0; }
+  .mx-dusk svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .mx-dusk .star { fill: #F2E3C4; opacity: 0; }
+  .mx-dusk .hillD { fill: #E2B877; } .mx-dusk .hillN { fill: #221C15; opacity: 0; }
+  .mx-dusk .knob, .mx-dusk .kglow { position: absolute; left: 12px; top: 12px; width: 78px; height: 78px; border-radius: 50%; pointer-events: none; }
+  .mx-dusk .knob { overflow: hidden; }
+  .mx-dusk .kglow { box-shadow: 0 0 32px 7px rgba(247,207,134,0.65); }
+  .mx-dusk .sun { position: absolute; inset: 0; background: radial-gradient(circle at 38% 34%, #FFF8E6 0%, #F7CF86 55%, #E9A64E 100%); }
+  .mx-dusk .moon { position: absolute; inset: 0; background: radial-gradient(circle at 40% 36%, #FBF6EA 0%, #E6DCC8 70%, #CFC2A8 100%); opacity: 0; }
+  .mx-dusk .shade { position: absolute; width: 78px; height: 78px; border-radius: 50%; left: 28px; top: -18px; background: #0D0B09; opacity: 0; }
+  .mx-dusk .modes { position: relative; height: 24px; width: 260px; }
+  .mx-dusk .modes span { position: absolute; left: 0; right: 0; text-align: center; font: 500 17px/1.3 var(--sans); }
+  .mx-dusk .ml { color: rgba(20,18,16,0.72); } .mx-dusk .md { color: rgba(235,226,210,0.8); opacity: 0; }
+
+  /* ---- 4. upload bar that ends in a check mark (CSS) ---- */
+  .mx-up { width: 100%; max-width: 440px; }
+  .mx-up .row { display: flex; align-items: center; gap: 18px; }
+  .mx-up .ficon { width: 42px; height: 50px; flex: none; }
+  .mx-up .ficon path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+  .mx-up .ficon .play { fill: var(--gold); stroke: none; }
+  .mx-up .meta { flex: 1; min-width: 0; }
+  .mx-up .name { font: 500 21px/1.15 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mx-up .sub { margin-top: 7px; display: flex; align-items: center; font: 400 15px/1 var(--sans); color: var(--dim); }
+  .mx-up .dv { width: 1px; height: 12px; background: var(--line); margin: 0 10px; opacity: 0; }
+  .mx-up .stw { position: relative; display: inline-block; width: 120px; height: 16px; }
+  .mx-up .stw span { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; }
+  .mx-up .done { color: var(--gold2); }
+  .mx-up .right { position: relative; width: 96px; height: 46px; flex: none; }
+  .mx-up .btn { position: absolute; right: 0; top: 5px; height: 38px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: var(--bg); font: 600 17px/38px var(--sans); white-space: nowrap; }
+  .mx-up .pct { position: absolute; right: 0; top: 13px; font: 500 21px/1 var(--sans); opacity: 0; pointer-events: none; font-variant-numeric: tabular-nums; }
+  .mx-up svg.chk { position: absolute; right: 2px; top: 1px; width: 44px; height: 44px; overflow: visible; opacity: 0; pointer-events: none; }
+  .mx-up .chk circle, .mx-up .chk path { fill: none; stroke: var(--gold); stroke-linecap: round; stroke-linejoin: round; }
+  .mx-up .chk circle { stroke-width: 2.2; } .mx-up .chk path { stroke-width: 3; }
+  .mx-up .track { margin-top: 20px; height: 6px; border-radius: 6px; background: var(--faint); overflow: hidden; }
+  @media (max-width: 520px) { .mx-up .right { width: 52px; } .mx-up .sub > span:first-child { white-space: nowrap; } .mx-up .stw { width: 84px; } }
+  .mx-up .bar { height: 100%; border-radius: 6px; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker" id="kicker">UI MICRO INTERACTIONS</div>
+  <h1 id="title">손끝에 닿는 작은 움직임</h1>
+  <p class="lead" id="lead">눌러 보세요. 마음에 드는 것을 골라 내 사이트에 가져다 써요.</p>
+  <div class="grid">
+
+    <!-- ---- 1. subscribe button (HTML) ---- -->
+    <div class="card"><div class="cap"><b>01</b><span data-t="subscribe.caption">구독 버튼</span></div><div class="hint" data-t="hint">눌러 보세요</div>
+      <button class="mx-sub" aria-pressed="false">
+        <span class="fill"></span>
+        <span class="s s1" data-t="subscribe.label">구독</span>
+        <span class="s s2"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="bell"><path d="M12 3.2c-3.2 0-5.4 2.5-5.4 5.8v4.1l-1.8 3.1h14.4l-1.8-3.1V9c0-3.3-2.2-5.8-5.4-5.8z"/><path d="M10 18.8c.4 1.1 1.1 1.7 2 1.7s1.6-.6 2-1.7"/></g><path class="wv" d="M3.2 9.2c-.4-1.8.1-3.7 1.4-5.1"/><path class="wv" d="M20.8 9.2c.4-1.8-.1-3.7-1.4-5.1"/></svg><span data-t="subscribe.done">구독중</span></span>
+        <span class="flash"></span>
+      </button>
+    </div>
+
+    <!-- ---- 2. like with a rolling count (HTML) ---- -->
+    <div class="card"><div class="cap"><b>02</b><span data-t="like.caption">좋아요</span></div><div class="hint" data-t="hint">눌러 보세요</div>
+      <div class="mx-like" data-count="1284">
+        <button class="heart" aria-pressed="false" aria-label="like"><svg viewBox="0 0 100 100" aria-hidden="true"></svg></button>
+        <div class="cnt" aria-live="polite"></div>
+        <div class="plus" data-t="like.plus">+1</div>
+      </div>
+    </div>
+
+    <!-- ---- 3. dusk switch (HTML) ---- -->
+    <div class="card mx-dusk-card"><div class="nightbg"></div><div class="cap"><b>03</b><span data-t="dusk.caption">다크 모드 스위치</span></div><div class="hint" data-t="hint">눌러 보세요</div>
+      <div class="mx-dusk">
+        <button class="sw" role="switch" aria-checked="false" aria-label="dark mode">
+          <span class="sky day"></span><span class="sky eve"></span><span class="sky night"></span>
+          <svg viewBox="0 0 260 102" aria-hidden="true"></svg>
+          <span class="kglow"></span><span class="knob"><span class="sun"></span><span class="moon"></span><span class="shade"></span></span>
+        </button>
+        <div class="modes"><span class="ml" data-t="dusk.light">라이트 모드</span><span class="md" data-t="dusk.dark">다크 모드</span></div>
+      </div>
+    </div>
+
+    <!-- ---- 4. upload (HTML) ---- -->
+    <div class="card"><div class="cap"><b>04</b><span data-t="upload.caption">업로드</span></div><div class="hint" data-t="hint">눌러 보세요</div>
+      <div class="mx-up">
+        <div class="row">
+          <svg class="ficon" viewBox="0 0 58 70" aria-hidden="true"><path d="M6 4h32l14 14v46a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M38 4v14h14"/><path class="play" d="M23 33v16l13-8z"/></svg>
+          <div class="meta"><div class="name" data-t="upload.file">강의_08.mp4</div><div class="sub"><span data-t="upload.size">248 MB</span><i class="dv"></i><span class="stw"><span class="busy" data-t="upload.busy">업로드 중</span><span class="done" data-t="upload.done">업로드 완료</span></span></div></div>
+          <div class="right"><button class="btn" data-t="upload.button">올리기</button><div class="pct">0%</div>
+            <svg class="chk" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" transform="rotate(-90 30 30)"/><path d="M18.5 30.5l7.5 7.5 15.5-16"/></svg></div>
+        </div>
+        <div class="track"><div class="bar"></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script>
+  // words from data.js when it is there (the HTML above keeps the same words, so a copied block works on its own)
+  (function () {
+    var D = window.DATA || {};
+    if (D.look === 'white') document.body.classList.add('look-white');
+    function get(path) { return path.split('.').reduce(function (o, k) { return o && o[k]; }, D); }
+    document.querySelectorAll('[data-t]').forEach(function (el) { var v = get(el.getAttribute('data-t')); if (v != null && v !== '') el.textContent = v; });
+    if (D.kicker) document.getElementById('kicker').textContent = D.kicker;
+    if (D.title) document.getElementById('title').textContent = D.title;
+    if (D.lead) document.getElementById('lead').textContent = D.lead;
+    if (D.like && D.like.count != null) document.querySelector('.mx-like').setAttribute('data-count', D.like.count);
+    // people who ask their system for less motion get the same result, faster
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.globalTimeline.timeScale(3);
+  })();
+
+  // ---- 1. subscribe button (JS) ----
+  document.querySelectorAll('.mx-sub').forEach(function (btn) {
+    var on = false, q = function (s) { return btn.querySelector(s); };
+    btn.addEventListener('click', function () {
+      on = !on; btn.setAttribute('aria-pressed', on);
+      gsap.killTweensOf([btn, q('.fill'), q('.s1'), q('.s2'), q('.bell'), q('.flash')]);
+      gsap.fromTo(btn, { scale: 0.95 }, { scale: 1, duration: 0.5, ease: 'expo.out' });
+      if (on) {
+        gsap.to(q('.fill'), { opacity: 0, scale: 0.9, duration: 0.45, ease: 'power2.out' });
+        gsap.to(q('.s1'), { opacity: 0, y: -8, duration: 0.25 });
+        gsap.fromTo(q('.s2'), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, delay: 0.12, ease: 'power3.out' });
+        gsap.fromTo(q('.flash'), { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 1.12, duration: 0.7, ease: 'power2.out' });
+        gsap.to(q('.bell'), { keyframes: [{ rotation: 20, duration: 0.09 }, { rotation: -17, duration: 0.12 }, { rotation: 12, duration: 0.11 }, { rotation: -8, duration: 0.1 }, { rotation: 4, duration: 0.1 }, { rotation: 0, duration: 0.14 }], transformOrigin: '50% 12%', ease: 'sine.inOut', delay: 0.3 });
+        gsap.timeline({ delay: 0.32 }).to(btn.querySelectorAll('.wv'), { opacity: 1, duration: 0.15 }).to(btn.querySelectorAll('.wv'), { opacity: 0, duration: 0.4 }, 0.42);
+      } else {
+        gsap.to(q('.fill'), { opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' });
+        gsap.to(q('.s2'), { opacity: 0, y: 8, duration: 0.2 });
+        gsap.fromTo(q('.s1'), { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.4, delay: 0.1, ease: 'power3.out' });
+      }
+    });
+  });
+
+  // ---- 2. like with a rolling count (JS) ----
+  document.querySelectorAll('.mx-like').forEach(function (root) {
+    var HP = 'M50 86C23 66 9 50 9 34 9 21 19 12 30.5 12 39 12 46 17 50 25 54 17 61 12 69.5 12 81 12 91 21 91 34 91 50 77 66 50 86z';
+    var svg = root.querySelector('svg'), s = '';
+    for (var i = 0; i < 8; i++) s += '<line class="bl" x1="50" y1="50" x2="50" y2="50"/>';
+    svg.innerHTML = s + '<path class="ol" d="' + HP + '"/><path class="hf" d="' + HP + '"/>';
+    var base = Number(root.getAttribute('data-count')) || 0, liked = false, cnt = root.querySelector('.cnt');
+    // the count: one column of 0-9 per digit; only the digits that change roll (the number-flow idea)
+    function render(n, animate) {
+      var str = n.toLocaleString('en-US'), old = cnt.textContent ? cnt.getAttribute('data-v') : null;
+      if (!old || old.length !== str.length) {
+        cnt.innerHTML = str.split('').map(function (ch) {
+          if (!/\d/.test(ch)) return '<span>' + ch + '</span>';
+          var c = ''; for (var d = 0; d <= 9; d++) c += '<i>' + d + '</i>';
+          return '<span class="dg" aria-hidden="true"><span class="col">' + c + '</span></span>';
+        }).join('');
+        animate = false;
+      }
+      var cols = cnt.querySelectorAll('.col'), k = 0;
+      str.split('').forEach(function (ch) { if (!/\d/.test(ch)) return; var col = cols[k++]; if (animate) gsap.to(col, { yPercent: -10 * +ch, duration: 0.8, ease: 'expo.out' }); else gsap.set(col, { yPercent: -10 * +ch }); });
+      cnt.setAttribute('data-v', str); cnt.setAttribute('aria-label', str);
+    }
+    render(base, false);
+    var heart = root.querySelector('.heart'), hf = root.querySelector('.hf');
+    gsap.set(hf, { scale: 0, svgOrigin: '50 50' });
+    var ol = root.querySelector('.ol'), lines = root.querySelectorAll('.bl'), plus = root.querySelector('.plus');
+    heart.addEventListener('click', function () {
+      liked = !liked; heart.setAttribute('aria-pressed', liked);
+      render(base + (liked ? 1 : 0), true);
+      gsap.fromTo(heart, { scale: 1 }, { keyframes: [{ scale: 0.82, duration: 0.1, ease: 'power2.in' }, { scale: liked ? 1.16 : 1, duration: 0.2, ease: 'power2.out' }, { scale: 1, duration: 0.4, ease: 'power3.out' }] });
+      gsap.to(hf, { svgOrigin: '50 50', scale: liked ? 1 : 0, duration: liked ? 0.45 : 0.25, ease: liked ? 'expo.out' : 'power2.in' });
+      gsap.to(ol, { stroke: liked ? '#D6892A' : getComputedStyle(document.body).getPropertyValue('--ink').trim(), duration: 0.3 });
+      if (!liked) return;
+      var b = { v: 0 };
+      gsap.to(b, { v: 1, duration: 0.75, ease: 'power2.out', onUpdate: function () {
+        lines.forEach(function (l, i) {
+          var a = i / 8 * Math.PI * 2 - Math.PI / 2, r1 = 54 + 20 * Math.min(1, b.v * 1.15), r0 = 50 + 24 * b.v;
+          l.setAttribute('x1', 50 + Math.cos(a) * r0); l.setAttribute('y1', 50 + Math.sin(a) * r0); l.setAttribute('x2', 50 + Math.cos(a) * r1); l.setAttribute('y2', 50 + Math.sin(a) * r1);
+          l.style.opacity = b.v < 1 ? 1 - b.v * b.v : 0;
+        });
+      } });
+      gsap.timeline().fromTo(plus, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35 }).to(plus, { opacity: 0, y: -14, duration: 0.5, ease: 'power2.in' }, 0.7);
+    });
+  });
+
+  // ---- 3. dusk switch (JS) ----
+  document.querySelectorAll('.mx-dusk-card').forEach(function (card) {
+    var q = function (s) { return card.querySelector(s); }, sw = q('.sw'), dark = false, tl;
+    var svg = q('svg'), s = '', seed = 11; function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    for (var i = 0; i < 9; i++) s += '<circle class="star" cx="' + (24 + rnd() * 130).toFixed(1) + '" cy="' + (14 + rnd() * 48).toFixed(1) + '" r="' + (0.9 + rnd() * 1.2).toFixed(2) + '"/>';
+    var hill = 'M0 84C42 72 78 74 118 82S200 91 260 77V102H0z';
+    svg.innerHTML = s + '<path class="hillD" d="' + hill + '"/><path class="hillN" d="' + hill + '"/>';
+    // one timeline from day to night; the switch plays it forward or back
+    tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' } })
+      .to([q('.knob'), q('.kglow')], { x: 260 - 24 - 78, duration: 1.1, ease: 'power3.inOut' }, 0)
+      .to(q('.eve'), { keyframes: [{ opacity: 1, duration: 0.45 }, { opacity: 0, duration: 0.55 }] }, 0.05)
+      .to(q('.night'), { opacity: 1, duration: 0.7 }, 0.45)
+      .to(q('.hillN'), { opacity: 1, duration: 0.7 }, 0.4)
+      .to(q('.moon'), { opacity: 1, duration: 0.5 }, 0.55)
+      .to(q('.shade'), { opacity: 1, x: -4, duration: 0.6 }, 0.65)
+      .to(q('.kglow'), { boxShadow: '0 0 26px 3px rgba(235,226,210,0.22)', duration: 0.8 }, 0.4)
+      .to(card.querySelectorAll('.star'), { opacity: function (i) { return 0.55 + (i % 3) * 0.2; }, duration: 0.5, stagger: 0.05 }, 0.7)
+      .to(q('.nightbg'), { opacity: 1, duration: 0.9 }, 0.25)
+      .to(card, { borderColor: 'rgba(235,226,210,0.18)', duration: 0.9 }, 0.25)
+      .to(q('.cap span'), { color: '#F6F3EC', duration: 0.9 }, 0.25)
+      .to(q('.hint'), { color: 'rgba(235,226,210,0.6)', duration: 0.9 }, 0.25)
+      .to(q('.ml'), { opacity: 0, y: -6, duration: 0.35 }, 0.45)
+      .fromTo(q('.md'), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5 }, 0.7);
+    sw.addEventListener('click', function () { dark = !dark; sw.setAttribute('aria-checked', dark); if (dark) tl.timeScale(1).play(); else tl.timeScale(1.4).reverse(); });
+  });
+
+  // ---- 4. upload (JS). Here the bar is a demo; in your site, call setProgress(p) from your real upload (0 to 1) ----
+  document.querySelectorAll('.mx-up').forEach(function (root) {
+    var q = function (s) { return root.querySelector(s); }, btn = q('.btn'), bar = q('.bar'), pct = q('.pct'), state = 'idle';
+    var ckc = q('.chk circle'), ckp = q('.chk path'), LC = 2 * Math.PI * 26, LP = ckp.getTotalLength();
+    gsap.set(ckc, { strokeDasharray: LC, strokeDashoffset: LC }); gsap.set(ckp, { strokeDasharray: LP, strokeDashoffset: LP });
+    var P = { p: 0 };
+    function setProgress(p) { P.p = p; bar.style.transform = 'scaleX(' + p + ')'; pct.textContent = Math.round(p * 100) + '%'; }
+    function finish() {
+      state = 'done';
+      gsap.to(pct, { opacity: 0, scale: 0.8, duration: 0.25 });
+      gsap.set(q('.chk'), { opacity: 1 });
+      gsap.to(ckc, { strokeDashoffset: 0, duration: 0.55, ease: 'power2.inOut', delay: 0.05 });
+      gsap.to(ckp, { strokeDashoffset: 0, duration: 0.35, ease: 'power2.out', delay: 0.43 });
+      gsap.to(q('.busy'), { opacity: 0, duration: 0.25, delay: 0.1 });
+      gsap.to(q('.done'), { opacity: 1, duration: 0.4, delay: 0.3 });
+    }
+    function reset() {
+      state = 'idle'; setProgress(0);
+      gsap.set([q('.chk'), q('.done'), q('.busy'), q('.dv'), pct], { opacity: 0 }); gsap.set(ckc, { strokeDashoffset: LC }); gsap.set(ckp, { strokeDashoffset: LP }); gsap.set(pct, { scale: 1 });
+      gsap.fromTo(btn, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' }); btn.style.pointerEvents = '';
+    }
+    btn.addEventListener('click', function () {
+      if (state !== 'idle') return;
+      state = 'busy'; btn.style.pointerEvents = 'none';
+      gsap.to(btn, { opacity: 0, scale: 0.9, duration: 0.25 });
+      gsap.to(pct, { opacity: 1, duration: 0.25, delay: 0.1 });
+      gsap.to([q('.busy'), q('.dv')], { opacity: 1, duration: 0.3 });
+      gsap.to(P, { keyframes: [{ p: 0.38, duration: 0.5, ease: 'power2.out' }, { p: 0.66, duration: 0.55, ease: 'power1.inOut' }, { p: 1, duration: 0.55, ease: 'power2.inOut' }], onUpdate: function () { setProgress(P.p); }, onComplete: finish });
+    });
+    // click the check (or the card) again to start over
+    root.addEventListener('click', function (e) { if (state === 'done' && e.target !== btn) reset(); });
+  });
+</script>
+</body>
+</html>

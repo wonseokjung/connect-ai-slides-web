@@ -1,0 +1,20 @@
+{
+  "id": "ui/micro-set",
+  "lane": "ui-micro",
+  "order": 8,
+  "title": "UI micro-interactions set",
+  "titleKo": "UI 마이크로 인터랙션 세트",
+  "what": "Four small interactions that make an app feel made with care, played one after another in a 2x2 grid: a subscribe button that turns into subscribed and rings its bell, a heart that bursts while the count rolls up by one, a switch that sets the sun and turns the card dark, an upload bar that ends in a check mark that draws itself. Comes with components.html: the same four as live buttons to copy into your site.",
+  "whatKo": "앱을 정성 들여 만든 것처럼 보이게 하는 작은 움직임 네 가지를 2x2 화면에서 차례로 보여 줘요. 구독 버튼이 구독중으로 바뀌며 종이 울리고, 하트가 터지며 숫자가 하나 올라가고, 스위치를 켜면 해가 지며 카드가 어두워지고, 업로드 막대가 차면 체크 표시가 그려져요. components.html에는 같은 네 가지가 직접 눌러 보고 내 사이트에 가져다 쓰는 버튼으로 들어 있어요.",
+  "size": [1920, 1080],
+  "outputs": ["mp4", "png", "gif", "html"],
+  "say": "Show four UI micro-interactions for my app as a short video, and give me the buttons to use on my site.",
+  "sayKo": "내 앱에 쓸 UI 마이크로 인터랙션 네 가지를 짧은 영상으로 보여 주고, 사이트에 쓸 버튼도 줘.",
+  "data": ["look", "kicker", "title", "subscribe", "like", "dusk", "upload", "sample"],
+  "tags": ["ui", "micro interaction", "button", "subscribe", "like", "heart", "toggle", "switch", "dark mode", "upload", "progress bar", "check mark", "number roll", "component", "app"],
+  "credits": [
+    {"who": "@sou.design (Threads)", "what": "Dusk: a dark-mode switch that sets the sun", "url": "https://www.threads.com/@sou.design/post/DgDqL1cjvfM", "licence": "idea"},
+    {"who": "@Jakubantalik (X)", "what": "transitions.dev UI transitions", "url": "https://x.com/Jakubantalik/status/2127062528018485509", "licence": "idea"},
+    {"who": "barvian/number-flow", "what": "numbers that roll", "url": "https://github.com/barvian/number-flow", "licence": "MIT idea"}
+  ]
+}

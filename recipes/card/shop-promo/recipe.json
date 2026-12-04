@@ -1,0 +1,19 @@
+{
+  "id": "card/shop-promo",
+  "lane": "social-card",
+  "order": 4,
+  "title": "Shop promo carousel",
+  "titleKo": "가게 홍보 카드뉴스",
+  "what": "A 4-slide Instagram carousel for a shop that also plays as one motion piece: a hook, your product drawn in gold line art that draws itself, the offer with the old price struck through and a stamp, then when and where with a booking line. Saved as an mp4 and as 4 slide pngs (4:5).",
+  "whatKo": "가게 홍보용 인스타 카드뉴스 4장이에요. 한 편의 모션 영상으로도 흐르고, 장마다 png로도 저장돼요. 첫 장은 한 줄 훅, 둘째 장은 금색 선으로 그려지는 상품, 셋째 장은 가격 할인과 도장, 넷째 장은 기간과 장소, 예약 안내예요.",
+  "size": [1080, 1350],
+  "outputs": ["mp4", "png"],
+  "say": "Make a 4-slide Instagram carousel for my bakery's croissant sale this week, 20% off.",
+  "sayKo": "우리 빵집 이번 주 크루아상 20% 할인, 인스타 카드뉴스 4장으로 만들어 줘.",
+  "data": ["look", "shop", "shopEn", "hook", "product", "offer", "visit", "sample"],
+  "tags": ["instagram", "carousel", "card news", "shop", "promo", "sale", "discount", "bakery", "cafe", "store", "small business", "4:5", "slides", "price", "coupon", "line art"],
+  "credits": [
+    {"who": "@jane_nbrix (Threads)", "what": "card news steps in Claude Design: topic, audience, ratio, style", "url": "https://www.threads.com/@jane_nbrix/post/DgLxnmTCf6X", "licence": "idea"},
+    {"who": "@brandbuilder_bb (Threads)", "what": "10 named text animations to ask for", "url": "https://www.threads.com/@brandbuilder_bb/post/DgeMGcbFTvS", "licence": "idea"}
+  ]
+}

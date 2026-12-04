@@ -1,0 +1,20 @@
+{
+  "id": "data/bar-race",
+  "lane": "dashboard-data",
+  "order": 13,
+  "title": "Bar chart race",
+  "titleKo": "막대 순위 레이스",
+  "what": "Your items race month by month: bars grow and overtake each other smoothly, every number counts, the period rolls in a big serif in the corner and only the leader wears gold. From a simple CSV (one row per period, one column per item). Monthly numbers add up into a running total.",
+  "whatKo": "상품이나 채널이 달마다 경주해요. 막대가 자라며 부드럽게 자리를 바꾸고, 숫자가 올라가고, 큰 세리프 글씨로 기간이 넘어가고, 1등만 금색을 입어요. 한 줄에 한 기간, 한 칸에 한 항목인 CSV 하나로 만들어요. 월별 숫자는 누적으로 쌓아 줘요.",
+  "size": [1920, 1080],
+  "outputs": ["mp4", "png"],
+  "say": "Make a bar chart race of our monthly sales by product from this CSV.",
+  "sayKo": "이 CSV로 우리 상품별 월 매출 막대 순위 레이스 영상 만들어 줘.",
+  "data": ["look", "kicker", "title", "sub", "unit", "decimals", "accumulate", "items", "frames", "step", "totalLabel", "source", "sample"],
+  "tags": ["bar chart race", "race", "ranking", "bar chart", "animated chart", "sales", "monthly", "products", "top 10", "leaderboard", "csv", "data", "dashboard", "youtube", "infographic"],
+  "credits": [
+    {"who": "@yaksp00n (Threads)", "what": "a pharmacist's stock and margin page from POS exports: shop numbers become a picture", "url": "https://www.threads.com/@yaksp00n/post/DgerydRAVXX", "licence": "idea"},
+    {"who": "@teamjang.kim (Threads)", "what": "Korean real-estate dashboards with trends and new highs from public data", "url": "https://www.threads.com/@teamjang.kim/post/DgH4eA_o0CL", "licence": "idea"},
+    {"who": "@karpathy (X)", "what": "usaciv: public datasets as one picture you can read", "url": "https://x.com/karpathy/status/2125779541952246039", "licence": "idea"}
+  ]
+}

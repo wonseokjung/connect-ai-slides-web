@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email sale banner</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  .mp-stage { width: 1200px; height: 400px; }
+  .glow { position: absolute; inset: 0; background: radial-gradient(34% 70% at 82% 40%, rgba(214,137,42,0.16), transparent 72%); }
+  .look-white .glow { background: radial-gradient(34% 70% at 82% 40%, rgba(214,137,42,0.10), transparent 72%); }
+  .mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.06em; }
+  .mask > span { display: inline-block; }
+
+  .kicker { position: absolute; left: 72px; top: 62px; font: 600 30px/1 var(--sans); letter-spacing: 0.34em; color: var(--gold); white-space: nowrap; }
+  .head { position: absolute; left: 68px; top: 112px; width: 620px; font: 700 80px/1.08 var(--sans); letter-spacing: -0.045em; color: var(--ink); white-space: nowrap; }
+  .lineWrap { position: absolute; left: 72px; top: 236px; width: 580px; height: 2px; overflow: hidden; }
+  .lineWrap .ln { position: absolute; inset: 0; background: var(--gold); transform-origin: 0 50%; }
+  .lineWrap .sh { position: absolute; top: -1px; left: 0; width: 260px; height: 4px; background: linear-gradient(90deg, rgba(255,240,200,0), #FFF1CF 50%, rgba(255,240,200,0)); }
+  .lineGlow { position: absolute; left: 72px; top: 226px; width: 220px; height: 22px; background: radial-gradient(50% 50% at 50% 50%, rgba(242,180,90,0.55), transparent 70%); filter: blur(4px); }
+  .chip { position: absolute; left: 72px; top: 268px; height: 66px; padding: 0 28px; border: 1px solid var(--line); border-radius: 33px; display: flex; align-items: center; gap: 22px; }
+  .chip .dates { font: 500 32px/1 var(--sans); letter-spacing: 0.02em; color: var(--ivory); }
+  .chip .sep { width: 1px; height: 30px; background: var(--line); }
+  .chip .dday { font: 700 32px/1 var(--sans); letter-spacing: 0.04em; color: var(--gold); }
+
+  .vr { position: absolute; left: 740px; top: 64px; width: 1px; height: 272px; background: var(--line); transform-origin: 50% 0; }
+  .big { position: absolute; right: 72px; top: 38px; display: flex; align-items: flex-start; justify-content: flex-end; color: var(--ink); }
+  .big b { font: 400 172px/1 var(--serif); letter-spacing: -0.03em; }
+  .big em { font: 400 84px/1 var(--serif); font-style: normal; margin: 16px 0 0 4px; color: var(--gold); }
+  .cta { position: absolute; right: 72px; top: 262px; height: 72px; padding: 0 34px 0 38px; border-radius: 36px; overflow: hidden; display: flex; align-items: center; gap: 18px; background: var(--ink); color: var(--bg); }
+  .cta span { font: 700 32px/1 var(--sans); letter-spacing: -0.01em; position: relative; }
+  .cta svg { width: 40px; height: 18px; overflow: visible; position: relative; }
+  .cta path { fill: none; stroke: var(--gold); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cta .sh { position: absolute; top: -20px; bottom: -20px; left: 0; width: 70px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,236,200,0.75), rgba(255,255,255,0)); transform: skewX(-20deg); }
+  .look-white .cta .sh { background: linear-gradient(90deg, rgba(255,255,255,0), rgba(242,180,90,0.55), rgba(255,255,255,0)); }
+</style>
+</head>
+<body class="mp-fixed">
+<div class="mp-stage mp-grain" id="stage">
+  <div class="glow"></div>
+  <div class="kicker"><span class="mask"><span id="kicker"></span></span></div>
+  <div class="head" id="head"></div>
+  <div class="lineGlow" id="lineGlow"></div>
+  <div class="lineWrap"><div class="ln" id="ln"></div><div class="sh" id="sh"></div></div>
+  <div class="chip" id="chip"><span class="dates num" id="dates"></span><span class="sep" id="sep"></span><span class="dday" id="dday"></span></div>
+  <div class="vr" id="vr"></div>
+  <div class="big num" id="big"><b id="bigN"></b><em id="bigS"></em></div>
+  <div class="cta" id="cta"><div class="sh" id="ctaSh"></div><span id="ctaT"></span><svg viewBox="0 0 40 18"><path d="M2 9 H37 M29 2 L37 9 L29 16"/></svg></div>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+  var D = window.DATA, MP = window.MotionPage, $ = function (id) { return document.getElementById(id); };
+  if (D.look === 'white') document.body.classList.add('look-white');
+  $('kicker').textContent = D.kicker || '';
+  $('head').innerHTML = String(D.headline || '').split(' ').map(function (w) { return '<span class="mask"><span class="w">' + MP.esc(w) + '</span></span>'; }).join(' ');
+  $('dates').textContent = D.dates || ''; $('dday').textContent = D.dday || ''; $('ctaT').textContent = D.cta || '';
+  if (!D.dday) { $('dday').style.display = 'none'; $('sep').style.display = 'none'; }
+  var hasBig = D.big != null && D.big !== '';
+  if (!hasBig) { $('big').style.display = 'none'; $('vr').style.display = 'none'; }
+  $('bigS').textContent = D.bigSuffix || '';
+  // a long headline shrinks to stay in its column (never below 64 px)
+  var hd = $('head'); hd.style.width = 'auto'; var fs = 80; while (hd.offsetWidth > 640 && fs > 64) { fs -= 2; hd.style.fontSize = fs + 'px'; }
+  if (D.sample) { var sm = document.createElement('div'); sm.className = 'mp-sample'; sm.textContent = 'SAMPLE'; $('stage').appendChild(sm); }
+
+  // A clean loop: frame 0 is the finished banner (mail apps that show one frame show this), the banner gently
+  // clears, builds again, and ends exactly as it started.
+  var OUT = 1.35, IN = 2.0, END = 4.8;
+  var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  gsap.set('#sh', { x: -240 }); gsap.set('#lineGlow', { x: -240, opacity: 0 }); gsap.set('#ctaSh', { x: -120 });
+
+  function shimmer(t) {   // light runs along the gold line, then across the button
+    tl.fromTo('#sh', { x: -240 }, { x: 600, duration: 1.05, ease: 'power2.inOut' }, t)
+      .fromTo('#lineGlow', { x: -240 }, { x: 600, duration: 1.05, ease: 'power2.inOut' }, t)
+      .fromTo('#lineGlow', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'none', immediateRender: false }, t)
+      .to('#lineGlow', { opacity: 0, duration: 0.3, ease: 'none' }, t + 0.75)
+      .fromTo('#ctaSh', { x: -120 }, { x: 320, duration: 0.7, ease: 'power2.inOut' }, t + 0.7);
+  }
+
+  // 0 .. OUT: the finished banner, one shimmer
+  shimmer(0.15);
+  // clear: words drop into their masks, the line retracts, the rest fades
+  tl.to('#head .w', { yPercent: 110, duration: 0.45, stagger: 0.05, ease: 'power3.in' }, OUT)
+    .to('#kicker', { yPercent: 110, duration: 0.4, ease: 'power3.in' }, OUT)
+    .to('#ln', { scaleX: 0, transformOrigin: '100% 50%', duration: 0.5, ease: 'power3.in' }, OUT)
+    .to(['#chip', '#cta', '#big'], { opacity: 0, y: 10, duration: 0.4, stagger: 0.04, ease: 'power2.in' }, OUT)
+    .to('#vr', { scaleY: 0, duration: 0.45, ease: 'power3.in' }, OUT);
+  // build again
+  tl.set('#ln', { transformOrigin: '0% 50%' }, IN)
+    .to('#kicker', { yPercent: 0, duration: 0.7, ease: 'expo.out' }, IN)
+    .fromTo('#kicker', { letterSpacing: '0.6em' }, { letterSpacing: '0.34em', duration: 0.9, ease: 'expo.out', immediateRender: false }, IN)
+    .to('#head .w', { yPercent: 0, duration: 0.8, stagger: 0.1, ease: 'expo.out' }, IN + 0.15)
+    .to('#ln', { scaleX: 1, duration: 0.9, ease: 'expo.inOut' }, IN + 0.3)
+    .to('#vr', { scaleY: 1, duration: 0.8, ease: 'expo.inOut' }, IN + 0.3)
+    .to('#big', { opacity: 1, y: 0, duration: 0.6 }, IN + 0.35)
+    .to('#chip', { opacity: 1, y: 0, duration: 0.6 }, IN + 0.75)
+    .to('#cta', { opacity: 1, y: 0, duration: 0.6 }, IN + 0.95);
+  shimmer(IN + 1.25);
+  tl.to({}, { duration: Math.max(0, END - tl.duration()) });
+
+  // the number is a pure function of time: full at the start, counts up again during the build
+  var bigN = $('bigN');
+  MP.onSeek(function (t) {
+    if (!hasBig) return;
+    var a = IN + 0.35, b = a + 1.1, v = +D.big;
+    if (t > OUT + 0.5 && t < b) { var p = t <= a ? 0 : (t - a) / (b - a); v = Math.round(v * (1 - Math.pow(1 - p, 4))); }
+    bigN.textContent = MP.fmt(v);
+  });
+  MP.ready({ timeline: tl, hold: 0, stills: [{ t: 0, name: 'banner' }] });
+</script>
+</body>
+</html>

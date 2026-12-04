@@ -1,7 +1,7 @@
 {
   "name": "connect-ai-slides-web",
-  "version": "0.6.0",
-  "description": "Your AI agent becomes an AI presentation automation agent: a few lines of markdown become a deck where every slide is a picture or motion first. 3D models and 3D charts on the slide (three.js), living gold light (shaders), kinetic type, charts and formulas that move, neural networks with signals flowing, your clips in frames and devices, and cinematic transitions between slides. The same story is also a one-page website and a real PowerPoint file (editable text boxes, motion clips, speaker notes), checked on the real screen. 114 blocks (three.js, GSAP, Motion, anime.js, Lottie, CSS, HyperFrames, Remotion).",
+  "version": "0.7.0",
+  "description": "The AI Motion Design Agent of CONNECT AI LAB: motion graphics used beyond video. A deck and a real PowerPoint file, landing and product launch pages that move with the scroll, a course page, a YouTube stats dashboard, Instagram cards and carousels, an email banner GIF, a shop menu sign, quote, review and before and after cards, an Instagram story countdown, a bar chart race, a timeline, an AI company org chart, a seminar waiting screen, a store product detail page, UI micro-interactions and docs diagrams, from 19 recipes and 89+ blocks (GSAP, Motion, anime.js, Lottie, CSS, HyperFrames, Remotion), recorded frame by frame to mp4, png and gif and checked on the real screen. Comes with a library of 117 credited community works from X, Threads and GitHub. Open source by CONNECT AI LAB.",
   "type": "module",
   "bin": {
     "connect-ai-slides-web": "bin/cli.mjs"
@@ -66,12 +66,19 @@
     "3d",
     "webgl",
     "shader",
-    "automation-agent"
+    "automation-agent",
+    "dashboard",
+    "instagram",
+    "carousel",
+    "email-banner",
+    "signage",
+    "micro-interactions"
   ],
   "files": [
     "bin/",
     "lib/",
     "runtime/",
+    "recipes/",
     "catalog/",
     "skill/",
     "licenses/",

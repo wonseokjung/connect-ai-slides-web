@@ -1,0 +1,20 @@
+{
+  "id": "card/review",
+  "lane": "social-card",
+  "order": 3,
+  "title": "Customer review card",
+  "titleKo": "고객 후기 카드",
+  "what": "An Instagram 4:5 card for real customer reviews. Five stars draw their outline and fill in gold while the score counts to 5.0, the review rises in line by line, a few words get a gold underline, then the customer's initial in a gold ring, the name and the product. Holds 1 to 3 reviews shown one after another, saved as one mp4 and one png per review (review_1.png ...).",
+  "whatKo": "진짜 고객 후기를 올리는 인스타 4:5 카드예요. 별 다섯 개가 금색 선으로 그려지고 채워지면서 점수가 5.0까지 올라가요. 후기 문장은 한 줄씩 올라오고, 강조할 말에 금색 밑줄이 그어지고, 금색 원 안의 이니셜과 이름, 상품이 내려앉아요. 후기 1개에서 3개까지 차례로 보여 주고, mp4 한 편과 후기마다 png 한 장씩(review_1.png ...) 저장돼요.",
+  "size": [1080, 1350],
+  "outputs": ["mp4", "png"],
+  "say": "Make an Instagram review card from my 3 best customer reviews of our green tea cream, with 5 stars and the key words underlined.",
+  "sayKo": "우리 녹차 수분 크림 고객 후기 3개로 인스타 후기 카드 만들어 줘. 별 다섯 개 나오고 중요한 말엔 밑줄 그어 줘.",
+  "data": ["look", "brand", "brandEn", "kicker", "product", "reviews", "sample"],
+  "tags": ["review", "customer review", "testimonial", "rating", "stars", "5 stars", "instagram", "card news", "carousel", "social proof", "quote card", "smart store", "coupang", "shop", "cosmetics", "4:5", "underline", "line reveal", "counter"],
+  "credits": [
+    {"who": "@jane_nbrix (Threads)", "what": "card news steps in Claude Design: topic, audience, ratio, style", "url": "https://www.threads.com/@jane_nbrix/post/DgLxnmTCf6X", "licence": "idea"},
+    {"who": "@0xNeuroBlue (X)", "what": "Claude Code building every product carousel image for a shop listing", "url": "https://x.com/0xNeuroBlue/status/2126418050228347389", "licence": "idea"},
+    {"who": "@brandbuilder_bb (Threads)", "what": "named text animations to ask for: line reveal, underline draw, number counter", "url": "https://www.threads.com/@brandbuilder_bb/post/DgeMGcbFTvS", "licence": "idea"}
+  ]
+}

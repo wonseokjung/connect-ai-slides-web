@@ -1,0 +1,14 @@
+{
+  "id": "card/milestone",
+  "lane": "social-card", "order": 1,
+  "title": "Milestone card",
+  "titleKo": "달성 카드",
+  "what": "One big number counts up inside a gold ring that fills, light rises, your line lands. Instagram 4:5, a YouTube community post, a Story.",
+  "whatKo": "큰 숫자가 금색 원 안에서 올라가고, 빛이 피어오르고, 내 한 줄이 내려앉아요. 인스타 4:5, 유튜브 커뮤니티, 스토리용.",
+  "size": [1080, 1350],
+  "outputs": ["mp4", "png"],
+  "say": "Make a card for my channel reaching 100,000 subscribers.",
+  "sayKo": "우리 채널 구독자 10만 명 달성 카드 만들어 줘.",
+  "data": ["kicker", "number", "suffix", "label", "line", "name", "date", "look"],
+  "credits": []
+}
