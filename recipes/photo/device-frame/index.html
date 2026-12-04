@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device frame</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  .mp-stage { width: 1920px; height: 1080px; }
+  /* the room: a warm light behind the devices and a soft floor */
+  .room { position: absolute; inset: 0; background:
+      radial-gradient(42% 52% at 69% 46%, rgba(214,137,42,0.13), transparent 72%),
+      radial-gradient(60% 30% at 70% 100%, rgba(235,226,210,0.05), transparent 70%); }
+  .look-white .room { background:
+      radial-gradient(42% 52% at 69% 46%, rgba(214,137,42,0.10), transparent 72%),
+      linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 62%, #F6F2EB 100%); }
+
+  /* brand, top left */
+  .brand { position: absolute; left: 120px; top: 84px; display: flex; align-items: center; gap: 20px; }
+  .brand .bar { width: 44px; height: 2px; background: var(--gold); transform-origin: 0 50%; }
+  .brand .ko { font: 600 26px/1 var(--sans); letter-spacing: 0.04em; color: var(--ink); }
+  .brand .en { font: 500 20px/1 var(--mono); letter-spacing: 0.32em; color: var(--dim); }
+  .brand img { height: 40px; width: auto; display: block; }
+
+  /* the text column */
+  .col { position: absolute; left: 120px; top: 262px; width: 590px; }
+  .kicker { font: 500 22px/1 var(--sans); letter-spacing: 0.42em; color: var(--gold2); white-space: nowrap; }
+  .look-white .kicker { color: var(--gold); }
+  .title { margin-top: 30px; font: 650 76px/1.12 var(--sans); letter-spacing: -0.025em; color: var(--ink); }
+  .title .m { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .title .m > span { display: inline-block; }
+  .meta { margin-top: 64px; display: flex; align-items: baseline; gap: 18px; }
+  .meta .n { font: 400 44px/1 var(--serif); color: var(--gold); font-variant-numeric: lining-nums; }
+  .meta .of { font: 500 22px/1 var(--mono); letter-spacing: 0.2em; color: var(--dim); }
+  .prog { margin-top: 22px; display: flex; gap: 10px; width: 420px; }
+  .prog i { flex: 1; height: 2px; background: var(--faint); position: relative; }
+  .prog i b { position: absolute; inset: 0; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); }
+  .capbox { position: relative; margin-top: 40px; height: 132px; }
+  .cap { position: absolute; left: 0; top: 0; width: 100%; font: 300 52px/1.26 var(--sans); letter-spacing: -0.015em; color: var(--ivory); }
+  .look-white .cap { font-weight: 400; }
+  .cap .w { display: inline-block; }
+  .cap .g { color: var(--gold2); font-weight: 400; }
+  .look-white .cap .g { color: var(--gold); font-weight: 500; }
+  .end { margin-top: 30px; display: flex; align-items: center; gap: 34px; height: 76px; }
+  .price { font: 400 54px/1 var(--serif); color: var(--ink); letter-spacing: -0.01em; white-space: nowrap; }
+  .price .u { font-family: var(--sans); font-size: 30px; font-weight: 500; margin-left: 6px; color: var(--dim); }
+  .cta { position: relative; overflow: hidden; display: flex; align-items: center; gap: 16px; padding: 0 30px; height: 64px; border: 1.5px solid var(--gold); border-radius: 999px; font: 600 25px/1 var(--sans); letter-spacing: 0.02em; color: var(--ink); white-space: nowrap; }
+  .cta svg { width: 30px; height: 14px; overflow: visible; }
+  .cta svg path { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .cta .sheen { position: absolute; top: -20%; bottom: -20%; width: 40%; left: -50%; background: linear-gradient(100deg, transparent, rgba(242,180,90,0.32), transparent); transform: skewX(-18deg); }
+
+  /* the devices: drawn in CSS. Dark glass, hairline edges, a gold hairline, one soft long shadow */
+  .dev { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+  .floor { position: absolute; left: 800px; top: 742px; width: 1080px; height: 120px; border-radius: 50%; background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,0.62), transparent 70%); filter: blur(18px); }
+  .look-white .floor { background: radial-gradient(50% 50% at 50% 50%, rgba(60,40,20,0.22), transparent 70%); }
+
+  .laptop { position: absolute; left: 840px; top: 206px; width: 840px; height: 552px; }
+  .lid { position: absolute; inset: 0; border-radius: 22px 22px 6px 6px; background: linear-gradient(180deg, #17161A, #0B0B0C); border: 1px solid rgba(255,255,255,0.16);
+         box-shadow: 0 40px 90px -10px rgba(0,0,0,0.70), 0 14px 30px rgba(0,0,0,0.40); }
+  .look-white .lid { box-shadow: 0 46px 90px -16px rgba(40,26,10,0.32), 0 14px 30px rgba(40,26,10,0.14); border-color: rgba(0,0,0,0.5); }
+  .lid .cam { position: absolute; left: 50%; top: 7px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #2A2A2E; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.10); }
+  .scr { position: absolute; left: 16px; top: 20px; right: 16px; bottom: 16px; border-radius: 6px; overflow: hidden; background: #050505; }
+  .base { position: absolute; left: 780px; top: 756px; width: 960px; height: 22px; border-radius: 3px 3px 16px 16px;
+          background: linear-gradient(180deg, #3A3835 0%, #24221F 30%, #121110 100%); box-shadow: 0 22px 40px -8px rgba(0,0,0,0.6); }
+  .look-white .base { box-shadow: 0 22px 40px -10px rgba(40,26,10,0.30); }
+  .base .lip { position: absolute; left: 6px; right: 6px; top: 0; height: 1.5px; background: linear-gradient(90deg, transparent, var(--gold) 18%, var(--gold2) 50%, var(--gold) 82%, transparent); transform-origin: 50% 50%; }
+  .base .notch { position: absolute; left: 50%; top: 0; width: 130px; height: 8px; margin-left: -65px; border-radius: 0 0 10px 10px; background: #0E0D0C; }
+
+  .phone { position: absolute; left: 1616px; top: 482px; width: 228px; height: 478px; }
+  .body { position: absolute; inset: 0; border-radius: 42px; background: linear-gradient(160deg, #1B1A1E, #0A0A0B); border: 1px solid rgba(255,255,255,0.20);
+          box-shadow: 0 0 0 3px #0D0D0E, 0 46px 80px -12px rgba(0,0,0,0.75), 0 12px 26px rgba(0,0,0,0.45); }
+  .look-white .body { box-shadow: 0 0 0 3px #0D0D0E, 0 50px 80px -16px rgba(40,26,10,0.36), 0 12px 26px rgba(40,26,10,0.16); }
+  .phone .btn { position: absolute; right: -5px; top: 112px; width: 3px; height: 58px; border-radius: 2px; background: var(--gold); }
+  .pscr { position: absolute; inset: 9px; border-radius: 34px; overflow: hidden; background: #050505; }
+  .island { position: absolute; left: 50%; top: 20px; width: 66px; height: 19px; margin-left: -33px; border-radius: 12px; background: #000; z-index: 6; }
+
+  /* photo layers inside each screen */
+  .ph { position: absolute; inset: 0; overflow: hidden; }
+  .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
+  .edge { position: absolute; z-index: 5; background: var(--gold2); box-shadow: 0 0 14px rgba(242,180,90,0.8); opacity: 0; }
+  .edge.v { top: 0; bottom: 0; width: 2px; margin-left: -1px; }
+  .edge.h { left: 0; right: 0; height: 2px; margin-top: -1px; }
+  .glass { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(118deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.02) 34%, transparent 35%, transparent 100%); }
+  .glare { position: absolute; z-index: 4; top: -10%; bottom: -10%; width: 26%; left: -40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.22), transparent); transform: skewX(-16deg); }
+
+  /* gold corner brackets */
+  svg.corners { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  svg.corners path { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: square; }
+</style>
+</head>
+<body class="mp-fixed">
+<div class="mp-stage mp-grain" id="stage">
+  <div class="room"></div>
+  <div class="dev" id="dev">
+    <div class="floor" id="floor"></div>
+    <div class="laptop" id="laptop">
+      <div class="lid"><div class="cam"></div><div class="scr" id="scr"><div class="glass"></div><div class="glare" id="glare"></div><div class="edge v" id="edgeL"></div></div></div>
+    </div>
+    <div class="base" id="base"><div class="notch"></div><div class="lip" id="lip"></div></div>
+    <div class="phone" id="phone">
+      <div class="body"></div><div class="btn" id="btn"></div>
+      <div class="pscr" id="pscr"><div class="island"></div><div class="glass"></div><div class="edge h" id="edgeP"></div></div>
+    </div>
+  </div>
+  <svg class="corners" id="corners"></svg>
+  <div class="brand" id="brand"><div class="bar" id="bar"></div></div>
+  <div class="col">
+    <div class="kicker" id="kicker"></div>
+    <div class="title" id="title"></div>
+    <div class="meta" id="meta"><span class="n num" id="n">01</span><span class="of num" id="of"></span></div>
+    <div class="prog" id="prog"></div>
+    <div class="capbox" id="capbox"></div>
+    <div class="end" id="end"></div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+  var D = window.DATA, MP = window.MotionPage, $ = function (id) { return document.getElementById(id); }, esc = MP.esc;
+  if (D.look === 'white') document.body.classList.add('look-white');
+  var photos = (D.photos || []).filter(function (p) { return p && p.src; }).slice(0, 4);
+  var N = photos.length;
+
+  // brand: the logo file if there is one, else the name as text
+  var bh = D.logo ? '<img src="' + esc(D.logo) + '" alt="">' : '<span class="ko">' + esc(D.brand) + '</span>';
+  if (D.brandEn) bh += '<span class="en">' + esc(D.brandEn) + '</span>';
+  $('brand').insertAdjacentHTML('beforeend', bh);
+  $('kicker').textContent = D.kicker || '';
+  $('title').innerHTML = String(D.title || '').split(' ').map(function (w) { return '<span class="m"><span>' + esc(w) + '</span></span>'; }).join(' ');
+  $('of').textContent = '/ ' + String(N).padStart(2, '0');
+  for (var i = 0; i < N; i++) $('prog').insertAdjacentHTML('beforeend', '<i><b></b></i>');
+
+  // a caption: words, *one* in gold
+  function words(s) {
+    return String(s || '').split(' ').filter(Boolean).map(function (w) {
+      var m = w.match(/^\*([^*]+)\*(.*)$/);
+      return m ? '<span class="w"><span class="g">' + esc(m[1]) + '</span>' + esc(m[2]) + '</span>' : '<span class="w">' + esc(w.replace(/\*/g, '')) + '</span>';
+    }).join(' ');
+  }
+  photos.forEach(function (p, i) { $('capbox').insertAdjacentHTML('beforeend', '<div class="cap" id="cap' + i + '">' + words(p.caption) + '</div>'); });
+  if (D.tagline) $('capbox').insertAdjacentHTML('beforeend', '<div class="cap" id="capT">' + words(D.tagline) + '</div>');
+
+  // the end row: price (its number counts) and the cta pill
+  var pm = String(D.price || '').match(/^([^0-9]*)([0-9][0-9,.]*)(.*)$/);
+  var eh = '';
+  if (D.price) eh += '<div class="price num" id="price">' + (pm ? esc(pm[1]) + '<span id="pv">' + esc(pm[2]) + '</span><span class="u">' + esc(pm[3].trim()) + '</span>' : esc(D.price)) + '</div>';
+  if (D.cta) eh += '<div class="cta" id="cta"><span>' + esc(D.cta) + '</span><svg viewBox="0 0 30 14"><path id="arrow" d="M1 7 H28 M22 1 L28 7 L22 13"/></svg><div class="sheen" id="sheen"></div></div>';
+  $('end').innerHTML = eh;
+  if (D.sample) { var s = document.createElement('div'); s.className = 'mp-sample'; s.textContent = 'SAMPLE'; $('stage').appendChild(s); }
+
+  // photo layers: the same photo in both screens (the phone shows a narrow crop around focus)
+  // focus = the point of the photo (0 left .. 1 right) that sits in the middle of a narrower box; turned into object-position
+  function opos(im, c, bw, bh) { var ia = (im.naturalWidth || 3) / (im.naturalHeight || 2), v = Math.min(1, (bw / bh) / ia), p = v >= 0.999 ? 0.5 : (c - v / 2) / (1 - v); return (Math.max(0, Math.min(1, p)) * 100).toFixed(1) + '% 50%'; }
+  function layer(host, p, i, focus) {
+    var d = document.createElement('div'); d.className = 'ph'; d.id = host.id + 'p' + i;
+    var im = new Image(); im.alt = ''; im.src = p.src; im.dataset.focus = focus;
+    d.appendChild(im); host.insertBefore(d, host.querySelector('.glass'));
+    return im;
+  }
+  var imgs = [];
+  photos.forEach(function (p, i) {
+    var f = p.focus == null ? 0.5 : Math.max(0, Math.min(1, +p.focus));
+    imgs.push(layer($('scr'), p, i, 0.5), layer($('pscr'), p, i, f));
+  });
+
+  // gold corner brackets around the devices, drawn as one path each
+  var CB = { x0: 768, y0: 166, x1: 1872, y1: 1000, L: 56 };
+  var cp = [[CB.x0, CB.y0, 1, 1], [CB.x1, CB.y0, -1, 1], [CB.x0, CB.y1, 1, -1], [CB.x1, CB.y1, -1, -1]].map(function (c) {
+    return '<path d="M' + c[0] + ' ' + (c[1] + c[3] * CB.L) + ' L' + c[0] + ' ' + c[1] + ' L' + (c[0] + c[2] * CB.L) + ' ' + c[1] + '"/>';
+  }).join('');
+  $('corners').innerHTML = cp;
+
+  // Ken Burns moves inside each screen: scale from, scale to, x% from, x% to, y% from, y% to (one per photo, never the same twice in a row)
+  var KB = [[1.04, 1.13, 0, -2, 0, 0], [1.14, 1.05, -2, 1, 0, 0], [1.08, 1.13, 2.4, -2.4, 0, 0], [1.05, 1.13, 0, 0, 1.6, -1.6]];
+
+  function build() {
+    imgs.forEach(function (im) { var h = im.parentNode.parentNode; im.style.objectPosition = opos(im, +im.dataset.focus, h.clientWidth, h.clientHeight); });
+    var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+    var SEG = 3.0, T0 = 1.85, TE = T0 + (N - 1) * SEG + 2.9, END = TE + 3.2; // change times, the start of the end, the last moment
+    function tChange(i) { return T0 + (i - 1) * SEG; }       // photo i (i >= 1) wipes in here
+
+    // intro: the room, the brand, the devices rise, the title opens
+    tl.from('.room', { opacity: 0, duration: 1.4, ease: 'power2.out' }, 0)
+      .from('#bar', { scaleX: 0, duration: 0.9, ease: 'expo.out' }, 0.15)
+      .from('#brand > :not(.bar)', { opacity: 0, x: -14, duration: 0.8, stagger: 0.08 }, 0.3)
+      .from('#laptop, #base', { y: 70, duration: 1.3, ease: 'expo.out' }, 0.1)
+      .from('#laptop, #base', { opacity: 0, duration: 0.35, ease: 'none' }, 0.1)
+      .from('#floor', { opacity: 0, scaleX: 0.6, duration: 1.4, ease: 'power2.out' }, 0.25)
+      .from('#phone', { y: 110, x: 40, duration: 1.3, ease: 'expo.out' }, 0.38)
+      .from('#phone', { opacity: 0, duration: 0.18, ease: 'none' }, 0.38)
+      .from('#lip', { scaleX: 0, duration: 1.1, ease: 'expo.inOut' }, 0.7)
+      .from('#btn', { scaleY: 0, duration: 0.6 }, 1.1)
+      .from('#kicker', { opacity: 0, letterSpacing: '0.75em', duration: 1.1 }, 0.35)
+      .from('#title .m > span', { yPercent: 108, duration: 1.0, stagger: 0.1, ease: 'expo.out' }, 0.5)
+      .from('#meta, #prog', { opacity: 0, y: 12, duration: 0.8, stagger: 0.08 }, 1.1);
+    // the screens wake: first photo fades up from black, a glare passes once
+    tl.from('#scrp0, #pscrp0', { opacity: 0, duration: 0.9, ease: 'power2.out', stagger: 0.18 }, 0.55)
+      .to('#glare', { left: '120%', duration: 1.4, ease: 'power2.inOut' }, 0.8);
+    // brackets draw in
+    var paths = document.querySelectorAll('#corners path');
+    paths.forEach(function (p) { var l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
+    tl.to(paths, { strokeDashoffset: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08 }, 1.0);
+
+    // each photo: Ken Burns for its whole life, a masked wipe in with a gold edge, its caption word by word
+    for (var i = 0; i < N; i++) {
+      var a = i === 0 ? 0 : tChange(i), b = i === N - 1 ? END : tChange(i + 1) + 1.0;
+      var m = KB[i % KB.length], m2 = KB[(i + 2) % KB.length];
+      tl.fromTo(imgs[2 * i], { scale: m[0], xPercent: m[2], yPercent: m[4] }, { scale: m[1], xPercent: m[3], yPercent: m[5], duration: b - a, ease: 'none' }, a);
+      tl.fromTo(imgs[2 * i + 1], { scale: m2[0], xPercent: m2[2] * 0.6, yPercent: m2[4] }, { scale: m2[1], xPercent: m2[3] * 0.6, yPercent: m2[5], duration: b - a, ease: 'none' }, a);
+      if (i > 0) {
+        var t = tChange(i), ltr = i % 2 === 1;
+        // laptop: a vertical wipe across (direction alternates), the gold edge rides it
+        tl.fromTo('#scrp' + i, { clipPath: ltr ? 'inset(0% 100% 0% 0%)' : 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.0, ease: 'expo.inOut' }, t)
+          .fromTo('#edgeL', { left: ltr ? '0%' : '100%' }, { left: ltr ? '100%' : '0%', duration: 1.0, ease: 'expo.inOut' }, t)
+          .fromTo('#edgeL', { opacity: 0 }, { opacity: 1, duration: 0.15, ease: 'none' }, t)
+          .to('#edgeL', { opacity: 0, duration: 0.2, ease: 'none' }, t + 0.85);
+        // phone: a wipe from the bottom up, a beat later
+        tl.fromTo('#pscrp' + i, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.95, ease: 'expo.inOut' }, t + 0.28)
+          .fromTo('#edgeP', { top: '100%' }, { top: '0%', duration: 0.95, ease: 'expo.inOut' }, t + 0.28)
+          .fromTo('#edgeP', { opacity: 0 }, { opacity: 1, duration: 0.15, ease: 'none' }, t + 0.28)
+          .to('#edgeP', { opacity: 0, duration: 0.2, ease: 'none' }, t + 1.08);
+        // the old caption leaves first, then the new one comes in
+        tl.to('#cap' + (i - 1), { opacity: 0, y: -16, filter: 'blur(6px)', duration: 0.35, ease: 'power2.in' }, t);
+      }
+      var ct = i === 0 ? 1.45 : tChange(i) + 0.42;
+      tl.fromTo('#cap' + i + ' .w', { opacity: 0, y: 28, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.75, stagger: 0.085 }, ct);
+      tl.fromTo('#prog i:nth-child(' + (i + 1) + ') b', { scaleX: 0 }, { scaleX: 1, duration: (i === N - 1 ? TE + 0.6 : tChange(i + 1)) - (i === 0 ? 1.2 : tChange(i)), ease: 'none' }, i === 0 ? 1.2 : tChange(i));
+    }
+
+    // the calm end: the last caption gives way to the tagline, the price counts, the pill lands and shines once
+    tl.to('#cap' + (N - 1), { opacity: 0, y: -16, filter: 'blur(6px)', duration: 0.35, ease: 'power2.in' }, TE);
+    if (D.tagline) tl.fromTo('#capT .w', { opacity: 0, y: 28, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8, stagger: 0.09 }, TE + 0.4);
+    tl.to('#meta, #prog', { opacity: 0.7, duration: 0.6, ease: 'power2.inOut' }, TE);
+    if ($('price')) {
+      tl.from('#price', { opacity: 0, y: 22, duration: 0.8 }, TE + 0.8);
+      if (pm && $('pv')) { var to = parseFloat(pm[2].replace(/,/g, '')), dec = (pm[2].split('.')[1] || '').length; tl.add(MP.count($('pv'), 0, to, 1.2, { decimals: dec, ease: 'expo.out' }), TE + 0.8); }
+    }
+    if ($('cta')) {
+      tl.from('#cta', { opacity: 0, y: 22, duration: 0.8 }, TE + 1.0);
+      var ar = $('arrow'), al = ar.getTotalLength(); ar.style.strokeDasharray = al; ar.style.strokeDashoffset = al;
+      tl.to(ar, { strokeDashoffset: 0, duration: 0.8, ease: 'power2.out' }, TE + 1.4)
+        .to('#sheen', { left: '120%', duration: 1.1, ease: 'power2.inOut' }, TE + 1.9);
+    }
+    // brackets settle a little closer around the devices
+    tl.to('#corners', { scale: 0.985, transformOrigin: '1320px 583px', duration: 1.6, ease: 'power2.inOut' }, TE + 0.3);
+    tl.to({}, { duration: 0.01 }, END - 0.01);
+
+    // the counter is a pure function of time
+    MP.onSeek(function (t) { var k = 0; for (var j = 1; j < N; j++) if (t >= tChange(j) + 0.3) k = j; $('n').textContent = String(k + 1).padStart(2, '0'); });
+    MP.ready({ timeline: tl, hold: 0.6, stills: [{ t: 3.6, name: 'photo1' }, { t: 99, name: 'end' }] });
+  }
+
+  // every picture must be fully loaded before the first frame
+  var all = imgs.slice(); if (D.logo) all.push(document.querySelector('#brand img'));
+  Promise.all(all.map(function (im) { return im.decode().catch(function () { MP.problems.push('a picture did not load: ' + im.getAttribute('src')); }); })).then(build);
+</script>
+</body>
+</html>

@@ -13,6 +13,8 @@
   MP.rand = function (seed) { var s = (seed >>> 0) || 1; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
   // draw something that is a pure function of time (canvas particles, a ticking clock): called on every seek and frame
   MP.onSeek = function (fn) { MP._seekers.push(fn); };
+  // a problem is told once (a drawing step that fails on every frame does not fill the list)
+  MP.problem = function (m) { if (MP.problems.length < 50 && MP.problems.indexOf(m) < 0) MP.problems.push(m); };
   // text: escape what comes from data before it goes into innerHTML
   MP.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   // numbers in the user's own format: 128400 -> 128,400 ; keeps a prefix/suffix
@@ -24,16 +26,23 @@
   };
 
   // a fixed-size stage (a card, a banner, a sign) is scaled to fit the window when you look at it live
+  // on a phone the 1080 px stage would widen the page before it is scaled: keep the page at the phone's width
+  function pinViewport() {
+    var m = document.querySelector('meta[name=viewport]');
+    if (!m) { m = document.createElement('meta'); m.name = 'viewport'; m.content = 'width=device-width, initial-scale=1'; document.head.appendChild(m); }
+    if (!/minimum-scale/.test(m.content)) m.content += ', minimum-scale=1';
+  }
   function fit() {
     var st = document.querySelector('.mp-stage'); if (!st || capture) return;
-    var w = st.offsetWidth, h = st.offsetHeight, s = Math.min(innerWidth / w, innerHeight / h, 1) * 0.96;
+    var vw = Math.min(innerWidth, document.documentElement.clientWidth || innerWidth), vh = innerHeight;
+    var w = st.offsetWidth, h = st.offsetHeight, s = Math.min(vw / w, vh / h, 1) * 0.96;
     st.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
   }
 
   function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
 
   MP.ready = function (cfg) {
-    // cfg: {timeline, loop=true, hold=1.2, scroll: {from, to, seconds} | null, stills: [{t, name}], size: [w, h]}
+    // cfg: {timeline, loop=true, hold=1.2, scroll: {from, to, seconds} | null, stills: [{t, name}], size: [w, h], play: fn (a game)}
     var tl = cfg.timeline || gsap.timeline({ paused: true });
     tl.pause();
     var hold = cfg.hold == null ? 1.2 : cfg.hold;
@@ -54,7 +63,7 @@
       } else {
         tl.seek(Math.min(t, introEnd), false);
       }
-      for (var i = 0; i < MP._seekers.length; i++) { try { MP._seekers[i](t); } catch (e) { MP.problems.push('a drawing step failed: ' + e.message); } }
+      for (var i = 0; i < MP._seekers.length; i++) { try { MP._seekers[i](t); } catch (e) { MP.problem('a drawing step failed: ' + e.message); } }
     }
     MP.seek = seek;
 
@@ -73,7 +82,14 @@
       document.fonts.ready.then(function () { window.__cs_ready = true; window.__mp_ready = true; });
       return;
     }
+    if (document.querySelector('.mp-stage')) pinViewport();
     fit(); addEventListener('resize', fit);
+    // a game: live, the person plays it (cfg.play starts the real game); ?demo=1 or ?capture=1 plays the recorded demo
+    if (cfg.play && !q.has('demo')) {
+      window.__mp_ready = true;
+      try { cfg.play(); } catch (e) { MP.problem('the game did not start: ' + e.message); }
+      return;
+    }
     if (scroll) {
       // a page: the intro plays once, then the reader scrolls
       tl.play(0);
@@ -92,5 +108,5 @@
     window.__mp_ready = true;
   };
 
-  window.addEventListener('error', function (e) { MP.problems.push('page error: ' + (e.message || e)); });
+  window.addEventListener('error', function (e) { MP.problem('page error: ' + (e.message || e)); });
 })();

@@ -1,0 +1,83 @@
+{
+  "id": "photo/story-reel",
+  "lane": "photo",
+  "order": 23,
+  "title": "Photo story reel",
+  "titleKo": "사진 스토리 릴스",
+  "what": "3 to 6 of your own photos as a vertical 9:16 reel for Instagram Reels, Stories, Shorts or TikTok. Each photo fills the screen and moves slowly (push in, pan right, pull out, pan left, in turn), story bars fill at the top under your brand and kicker, a caption rises word by word with its number and one gold word, and every cut is a different mask with a gold edge riding it (wipe up, opening circle, slanted wipe, two doors). It ends on an end card: your first photo in an arch whose gold outline draws itself, the title opening out of a gold line with a light passing once, your line, the price counting up, a booking pill and your brand. Dark and white looks.",
+  "whatKo": "내 사진 3~6장을 세로 9:16 릴스로 만들어요. 인스타 릴스, 스토리, 쇼츠, 틱톡용이에요. 사진마다 화면을 꽉 채우고 천천히 움직여요(다가가기, 오른쪽으로, 물러나기, 왼쪽으로 차례대로). 위에는 브랜드와 작은 영어 한 줄, 스토리 막대가 차오르고, 사진 설명은 번호와 함께 한 단어씩 올라오며 한 단어는 금색이에요. 사진이 바뀔 때마다 다른 모양으로 넘어가고 금색 선이 따라가요(아래에서 위로, 가운데서 열리는 원, 비스듬히, 양쪽 문처럼). 마지막 카드엔 첫 사진이 아치 안에 다시 나오고 금색 테두리가 그려져요. 제목이 금색 선에서 열리며 빛이 한 번 지나가고, 내 한 줄, 올라가는 가격, 예약 버튼, 브랜드로 끝나요. 어두운 룩과 흰 룩이 있어요.",
+  "size": [
+    1080,
+    1920
+  ],
+  "outputs": [
+    "mp4",
+    "png"
+  ],
+  "say": "Make a vertical reel from my 4 bakery photos: brand Morning Oven, one caption per photo, and end on Butter croissant, our line, 4,800 won and a Book now button. My photos are in the media folder.",
+  "sayKo": "[아침 오븐] 사진 4장으로 세로 릴스 만들어 줘. 사진 설명은 차례대로 [겹겹이 접은 버터 크루아상], [매일 굽는 당근 케이크], [따뜻한 차 한 잔과 함께], [창가 자리에서 천천히], 마지막 카드는 제목 [버터 크루아상], 한 줄 [아침 7시, 갓 구운 버터 향], 가격 [4,800원], 버튼 [예약 주문하기]로 끝내 줘. 내 사진은 media 폴더에 넣었어.",
+  "data": [
+    "look",
+    "brand",
+    "brandEn",
+    "logo",
+    "kicker",
+    "photos",
+    "title",
+    "tagline",
+    "price",
+    "cta",
+    "sample"
+  ],
+  "tags": [
+    "instagram reels",
+    "reels",
+    "stories",
+    "story",
+    "shorts",
+    "tiktok",
+    "9:16",
+    "vertical video",
+    "photo slideshow",
+    "slideshow",
+    "ken burns",
+    "photos",
+    "transition",
+    "mask wipe",
+    "clip path",
+    "end card",
+    "shop",
+    "bakery",
+    "cafe",
+    "small business",
+    "promo",
+    "price",
+    "booking"
+  ],
+  "credits": [
+    {
+      "who": "@Voxyz_ai (X)",
+      "what": "Name the motions: Ken Burns, split text, line animation and shine named in the prompt",
+      "url": "https://x.com/Voxyz_ai/status/2127145576324055501",
+      "licence": "idea"
+    },
+    {
+      "who": "@reveon_story (Threads)",
+      "what": "move in only a few places: things appear in turn, a progress line, a number that counts",
+      "url": "https://www.threads.com/@reveon_story/post/DgfQDxpAMzh",
+      "licence": "idea"
+    },
+    {
+      "who": "Poly Haven (polyhaven.com)",
+      "what": "croissant, carrot cake, tea set and table models and the studio HDRI behind the 4 sample photos (our Blender renders)",
+      "url": "https://polyhaven.com/license",
+      "licence": "CC0"
+    },
+    {
+      "who": "@ai_for_success (X)",
+      "what": "one still photo turned into a moving scene (idea)",
+      "url": "https://x.com/ai_for_success/status/2123467103110078747",
+      "licence": "idea"
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Brand quiz</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  body.mp-fixed, body.look-white.mp-fixed { background: var(--bg); }
+  .mp-stage { width: 1080px; height: 1920px; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .glow { position: absolute; inset: 0; background: radial-gradient(60% 34% at 50% 30%, rgba(214,137,42,0.16), transparent 72%); }
+  .look-white .glow { background: radial-gradient(60% 34% at 50% 30%, rgba(214,137,42,0.10), transparent 72%); }
+  #fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
+
+  .top { position: absolute; left: 84px; right: 84px; top: 84px; height: 76px; display: flex; align-items: center; justify-content: space-between; z-index: 20; }
+  .brand { display: flex; flex-direction: column; gap: 12px; }
+  .brand b { font: 700 34px/1 var(--sans); letter-spacing: -0.01em; color: var(--ink); }
+  .brand i { font: 500 20px/1 var(--sans); font-style: normal; letter-spacing: 0.38em; color: var(--gold2); }
+  .brand img { height: 68px; width: auto; display: block; }
+  .top .tag { font: 500 20px/1 var(--sans); letter-spacing: 0.38em; color: var(--dim); }
+
+  .screen { position: absolute; inset: 0; visibility: hidden; }
+  button { appearance: none; -webkit-appearance: none; background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 24px; height: 136px; border-radius: 68px; border: 2px solid var(--gold); color: var(--ink); font: 600 44px/1 var(--sans); letter-spacing: -0.01em; text-decoration: none; }
+  .btn svg { width: 40px; height: 40px; flex: none; }
+  .btn svg path { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .btn.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn.ghost { border-color: var(--line); color: var(--ivory); }
+  .btn.ghost svg path { stroke: var(--dim); }
+
+  /* start */
+  .halo { position: absolute; left: 50%; top: 740px; width: 660px; height: 660px; transform: translate(-50%, -50%); }
+  .halo circle { fill: none; }
+  .halo .tr { stroke: var(--line); stroke-width: 1.5; }
+  .halo .ar { stroke: var(--gold); stroke-width: 3; stroke-linecap: round; }
+  .char { position: absolute; left: 50%; width: 460px; height: 414px; margin-left: -230px; }
+  .char svg, .char img { width: 100%; height: 100%; display: block; object-fit: contain; }
+  .char .shadow { fill: rgba(0,0,0,0.38); }
+  .look-white .char .shadow { fill: rgba(60,40,10,0.12); }
+  #sChar { top: 520px; }
+  .cname { position: absolute; left: 0; right: 0; top: 1112px; text-align: center; font: 500 24px/1 var(--sans); letter-spacing: 0.42em; color: var(--gold2); }
+  .stext { position: absolute; left: 84px; right: 84px; top: 1176px; text-align: center; }
+  .stitle { font: 700 104px/1.12 var(--sans); letter-spacing: -0.035em; color: var(--ink); }
+  .stag { margin-top: 34px; font: 400 42px/1.4 var(--sans); color: var(--dim); }
+  .w { display: inline-block; }
+  #startBtn { position: absolute; left: 50%; bottom: 300px; width: 600px; margin-left: -300px; }
+  .howto { position: absolute; left: 0; right: 0; bottom: 214px; text-align: center; font: 400 34px/1 var(--sans); color: var(--dim); }
+
+  /* question */
+  .hud { position: absolute; left: 84px; right: 84px; top: 210px; height: 150px; display: flex; align-items: flex-end; justify-content: space-between; }
+  .hud .lab { display: block; font: 500 20px/1 var(--sans); letter-spacing: 0.38em; color: var(--dim); margin-bottom: 18px; }
+  .hud .big { font: 400 80px/0.9 var(--serif); color: var(--ink); }
+  .hud .big small { font-size: 40px; color: var(--dim); margin-left: 8px; }
+  .hud .sc { text-align: right; }
+  .hud .sc .lab { color: var(--gold2); }
+  .timer { position: absolute; left: 50%; bottom: -6px; width: 150px; height: 150px; margin-left: -75px; }
+  .timer svg { width: 150px; height: 150px; display: block; }
+  .timer circle { fill: none; }
+  .timer .tr { stroke: var(--faint); stroke-width: 4; }
+  .timer .ring { stroke: var(--gold); stroke-width: 5; stroke-linecap: round; }
+  .timer .sec { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 400 58px/1 var(--serif); color: var(--ink); }
+  .prog { position: absolute; left: 84px; right: 84px; top: 396px; height: 3px; display: flex; gap: 12px; }
+  .prog i { flex: 1; background: var(--faint); position: relative; overflow: hidden; }
+  .prog i b { position: absolute; inset: 0; background: var(--gold); transform-origin: 0 50%; }
+  .qbody { position: absolute; left: 84px; right: 84px; top: 440px; bottom: 70px; display: flex; flex-direction: column; }
+  .photo { position: relative; flex: 0 1 460px; min-height: 240px; border-radius: 30px; overflow: hidden; margin-bottom: 46px; background: var(--bg2); }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .photo::after { content: ""; position: absolute; inset: 0; border-radius: 30px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.10); }
+  .q { font: 700 62px/1.28 var(--sans); letter-spacing: -0.025em; color: var(--ink); margin-bottom: 44px; }
+  .choices { display: flex; flex-direction: column; gap: 22px; }
+  .ch { position: relative; height: 140px; border-radius: 30px; border: 2px solid var(--line); background: var(--card); display: flex; align-items: center; gap: 34px; padding: 0 40px 0 44px; text-align: left; width: 100%; }
+  .ch .k { font: 400 46px/1 var(--serif); color: var(--gold2); width: 36px; flex: none; }
+  .ch .t { flex: 1; font: 500 44px/1.2 var(--sans); color: var(--ink); letter-spacing: -0.015em; }
+  .ch .ring { position: absolute; inset: -2px; border-radius: 30px; border: 4px solid var(--gold); box-shadow: 0 0 0 10px rgba(214,137,42,0.12), 0 18px 60px rgba(214,137,42,0.18); opacity: 0; pointer-events: none; }
+  .ch .mk { width: 60px; height: 60px; flex: none; opacity: 0; }
+  .ch .mk path { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .ch .mk.ok path { stroke: var(--gold); }
+  .ch .mk.no path { stroke: var(--bad); }
+  .ch .pop { position: absolute; right: 128px; top: 50%; margin-top: -30px; font: 400 60px/1 var(--serif); color: var(--gold2); opacity: 0; visibility: hidden; }
+  .why { margin-top: 40px; display: flex; gap: 26px; align-items: stretch; visibility: hidden; }
+  .why .bar { width: 4px; border-radius: 2px; background: var(--gold); flex: none; }
+  .why p { margin: 0; font: 400 38px/1.45 var(--sans); color: var(--ivory); }
+  .next { margin-top: auto; align-self: center; width: 600px; visibility: hidden; }
+
+  /* result */
+  .rk { position: absolute; left: 0; right: 0; top: 270px; text-align: center; font: 500 24px/1 var(--sans); letter-spacing: 0.5em; color: var(--gold2); }
+  #rChar { top: 340px; width: 380px; height: 342px; margin-left: -190px; }
+  .rlab { position: absolute; left: 0; right: 0; top: 726px; text-align: center; font: 500 22px/1 var(--sans); letter-spacing: 0.5em; color: var(--dim); }
+  .rscore { position: absolute; left: 0; right: 0; top: 800px; text-align: center; font: 400 250px/1 var(--serif); letter-spacing: -0.02em; color: var(--ink); }
+  .rof { position: absolute; left: 0; right: 0; top: 1078px; text-align: center; font: 400 38px/1 var(--sans); color: var(--dim); }
+  .rrule { position: absolute; left: 50%; top: 1168px; width: 120px; height: 2px; margin-left: -60px; background: var(--gold); }
+  .rrank { position: absolute; left: 110px; right: 110px; top: 1212px; text-align: center; font: 700 60px/1.3 var(--sans); letter-spacing: -0.03em; color: var(--ink); }
+  #ctaBtn { position: absolute; left: 50%; bottom: 330px; width: 760px; margin-left: -380px; }
+  #againBtn { position: absolute; left: 50%; bottom: 160px; width: 480px; margin-left: -240px; height: 120px; font-size: 40px; }
+
+  /* the demo's finger */
+  .cur { position: absolute; left: 0; top: 0; width: 104px; height: 104px; z-index: 40; pointer-events: none; visibility: hidden; }
+  .cur .o { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--gold2); background: rgba(214,137,42,0.10); }
+  .cur .d { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--gold); }
+  .cur .rip { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--gold); opacity: 0; }
+</style>
+</head>
+<body class="mp-fixed">
+<div class="mp-stage mp-grain" id="stage">
+  <div class="glow"></div>
+  <div class="top"><div class="brand" id="brand"></div><div class="tag" id="tag"></div></div>
+
+  <section class="screen" id="sStart">
+    <svg class="halo" viewBox="0 0 660 660"><circle class="tr" cx="330" cy="330" r="318"/><circle class="ar" id="halo" cx="330" cy="330" r="318" transform="rotate(-90 330 330)"/></svg>
+    <div class="char" id="sChar"></div>
+    <div class="cname" id="cname"></div>
+    <div class="stext"><div class="stitle" id="stitle"></div><div class="stag" id="stag"></div></div>
+    <button class="btn" id="startBtn"><span id="startLab"></span><svg viewBox="0 0 40 40"><path d="M8 20h24M22 10l10 10-10 10"/></svg></button>
+    <div class="howto" id="howto"></div>
+  </section>
+
+  <div id="qs"></div>
+
+  <section class="screen" id="sResult">
+    <div class="rk" id="rk"></div>
+    <div class="char" id="rChar"></div>
+    <div class="rlab" id="rlab"></div>
+    <div class="rscore num" id="rscore">0</div>
+    <div class="rof" id="rof"></div>
+    <div class="rrule" id="rrule"></div>
+    <div class="rrank" id="rrank"></div>
+    <a class="btn solid" id="ctaBtn" target="_blank" rel="noopener"><span id="ctaLab"></span><svg viewBox="0 0 40 40"><path d="M8 20h24M22 10l10 10-10 10"/></svg></a>
+    <button class="btn ghost" id="againBtn"><svg viewBox="0 0 40 40"><path d="M31 21a11 11 0 1 1-3.2-7.8M31 8v6h-6"/></svg><span id="againLab"></span></button>
+  </section>
+
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div class="cur" id="cur"><div class="rip" id="rip"></div><div class="o"></div><div class="d"></div></div>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+(function () {
+  var D = window.DATA, MP = window.MotionPage, esc = MP.esc;
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), UI = D.ui || {};
+  var DEMO = MP.capture || new URLSearchParams(location.search).has('demo');
+  if (D.look === 'white') document.body.classList.add('look-white');
+  var QZ = (D.quiz || []).slice(0, 5), N = QZ.length, PTS = num(D.points, 100), SEC = num(D.seconds, 10);
+  // numbers from data.js: a number or a numeric string; anything else falls back to the default
+  function num(v, d) { var n = Number(v); return isFinite(n) && n > 0 ? n : d; }
+
+  // ---------- 온이, the bakery's character, drawn in code (or the user's own picture) ----------
+  var cid = 0;
+  function character(open) {
+    var ch = D.character || {};
+    if (ch.image) return '<img src="' + esc(ch.image) + '" alt="' + esc(ch.name || '') + '">';
+    var id = 'on' + (cid++), c = ch.color || '#F1DDB5';
+    var body = 'M44 246C44 128 118 64 200 64S356 128 356 246c0 52-44 76-156 76S44 298 44 246Z';
+    return '<svg viewBox="0 0 400 360" aria-hidden="true"><defs>' +
+      '<radialGradient id="' + id + 'b" cx="42%" cy="36%" r="72%"><stop offset="0" stop-color="#FFF7E8"/><stop offset=".55" stop-color="' + esc(c) + '"/><stop offset="1" stop-color="#CF9F62"/></radialGradient>' +
+      '<linearGradient id="' + id + 'c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8742E" stop-opacity=".78"/><stop offset=".46" stop-color="#D9A25E" stop-opacity="0"/></linearGradient></defs>' +
+      '<ellipse class="shadow" cx="200" cy="336" rx="130" ry="14"/>' +
+      '<path d="' + body + '" fill="url(#' + id + 'b)"/><path d="' + body + '" fill="url(#' + id + 'c)"/>' +
+      '<ellipse cx="146" cy="124" rx="56" ry="20" fill="#fff" opacity=".34" transform="rotate(-24 146 124)"/>' +
+      '<g fill="#D6892A"><ellipse cx="174" cy="98" rx="8" ry="3.8" transform="rotate(-20 174 98)"/><ellipse cx="206" cy="88" rx="8" ry="3.8" transform="rotate(4 206 88)"/><ellipse cx="238" cy="100" rx="8" ry="3.8" transform="rotate(24 238 100)"/></g>' +
+      '<ellipse cx="122" cy="248" rx="21" ry="10" fill="#E8946C" opacity=".30"/><ellipse cx="278" cy="248" rx="21" ry="10" fill="#E8946C" opacity=".30"/>' +
+      '<g fill="#2A2118"><circle cx="158" cy="214" r="11.5"/><circle cx="242" cy="214" r="11.5"/></g><g fill="#fff"><circle cx="162" cy="209.5" r="3.6"/><circle cx="246" cy="209.5" r="3.6"/></g>' +
+      '<path class="m0" d="M185 243q15 15 30 0" fill="none" stroke="#2A2118" stroke-width="5.5" stroke-linecap="round" opacity="' + (open ? 0 : 1) + '"/>' +
+      '<path class="m1" d="M183 240q17 34 34 0z" fill="#6E3523" stroke="#2A2118" stroke-width="4.5" stroke-linejoin="round" opacity="' + (open ? 1 : 0) + '"/>' +
+      '</svg>';
+  }
+  function words(s) { return String(s || '').split(' ').map(function (w) { return '<span class="w">' + esc(w) + '</span>'; }).join(' '); }
+  function fill(tpl, o) { return String(tpl || '').replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m; }); }
+  var ARROW = '<svg viewBox="0 0 40 40"><path d="M8 20h24M22 10l10 10-10 10"/></svg>';
+  var OK = '<svg class="mk ok" viewBox="0 0 60 60"><path d="M15 31l10 10 20-22"/></svg>';
+  var NO = '<svg class="mk no" viewBox="0 0 60 60"><path d="M19 19l22 22M41 19L19 41"/></svg>';
+
+  // ---------- the screens, built from DATA ----------
+  $('brand').innerHTML = D.logo ? '<img src="' + esc(D.logo) + '" alt="' + esc(D.brand) + '">' : '<b>' + esc(D.brand) + '</b><i>' + esc(D.brandEn) + '</i>';
+  $('tag').textContent = D.kicker || '';
+  $('sChar').innerHTML = character(false);
+  $('cname').textContent = (D.character && D.character.name) || '';
+  $('stitle').innerHTML = words(D.title);
+  $('stag').textContent = D.tagline || '';
+  $('startLab').textContent = UI.start || '';
+  $('howto').textContent = UI.howto || '';
+  $('rk').textContent = UI.result || '';
+  $('rChar').innerHTML = character(true);
+  $('rlab').textContent = UI.score || '';
+  $('ctaLab').textContent = D.cta || '';
+  $('ctaBtn').setAttribute('href', D.href || '#');
+  $('againLab').textContent = UI.restart || '';
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var Q = QZ.map(function (it, i) {
+    var s = document.createElement('section'); s.className = 'screen'; s.id = 'q' + i;
+    var seg = ''; for (var j = 0; j < N; j++) seg += '<i><b></b></i>';
+    s.innerHTML =
+      '<div class="hud"><div class="qn"><span class="lab">' + esc(UI.question) + '</span><span class="big num">' + pad(i + 1) + '<small>/ ' + pad(N) + '</small></span></div>' +
+      '<div class="timer"><svg viewBox="0 0 150 150"><circle class="tr" cx="75" cy="75" r="66"/><circle class="ring" cx="75" cy="75" r="66" transform="rotate(-90 75 75)"/></svg><div class="sec num">' + esc(SEC) + '</div></div>' +
+      '<div class="sc"><span class="lab">' + esc(UI.score) + '</span><span class="big num score">0</span></div></div>' +
+      '<div class="prog">' + seg + '</div>' +
+      '<div class="qbody">' + (it.photo ? '<div class="photo"><img src="' + esc(it.photo) + '" alt=""></div>' : '') +
+      '<div class="q">' + words(it.q) + '</div><div class="choices">' +
+      (it.choices || []).slice(0, 3).map(function (c, k) { return '<button class="ch" data-k="' + k + '"><span class="ring"></span><span class="k">' + 'ABC'[k] + '</span><span class="t">' + esc(c) + '</span><span class="pop num">+' + esc(PTS) + '</span>' + (k === it.answer ? OK : NO) + '</button>'; }).join('') +
+      '</div><div class="why"><span class="bar"></span><p>' + esc(it.why) + '</p></div>' +
+      '<button class="btn next">' + '<span>' + esc(i === N - 1 ? UI.finish : UI.next) + '</span>' + ARROW + '</button></div>';
+    $('qs').appendChild(s);
+    var ring = s.querySelector('.timer .ring'), C = 2 * Math.PI * 66;
+    ring.setAttribute('stroke-dasharray', C.toFixed(2)); ring.setAttribute('stroke-dashoffset', 0);
+    return { el: s, it: it, ring: ring, C: C, sec: s.querySelector('.sec'), score: s.querySelector('.score'), ch: [].slice.call(s.querySelectorAll('.ch')),
+      why: s.querySelector('.why'), next: s.querySelector('.next'), photo: s.querySelector('.photo img'), segs: [].slice.call(s.querySelectorAll('.prog b')) };
+  });
+  if (D.sample) { var sm = document.createElement('div'); sm.className = 'mp-sample'; sm.textContent = 'SAMPLE'; stage.appendChild(sm); }
+  var HC = 2 * Math.PI * 318; $('halo').setAttribute('stroke-dasharray', HC.toFixed(1)); $('halo').setAttribute('stroke-dashoffset', HC.toFixed(1));
+  function rankLine(f) { var r = (D.ranks || []).slice().sort(function (a, b) { return b.min - a.min; }); for (var i = 0; i < r.length; i++) if (f >= r[i].min - 1e-9) return r[i].line; return ''; }
+
+  // where an element sits on the 1080x1920 stage (layout position, no transforms)
+  function at(el) { var x = 0, y = 0, e = el; while (e && e !== stage) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x: x, y: y, w: el.offsetWidth, h: el.offsetHeight, cx: x + el.offsetWidth / 2, cy: y + el.offsetHeight / 2 }; }
+
+  // ---------- motion pieces (one builder each, used by the demo AND the real game) ----------
+  function revealStart() {
+    var t = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    t.set('#sStart', { autoAlpha: 1, y: 0 }, 0)
+      .fromTo('.top', { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.05)
+      .fromTo('#halo', { attr: { 'stroke-dashoffset': HC } }, { attr: { 'stroke-dashoffset': HC * 0.18 }, duration: 1.8, ease: 'expo.inOut' }, 0.1)
+      .fromTo('#sChar', { autoAlpha: 0, y: 70, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.1, ease: 'expo.out' }, 0.2)
+      .fromTo('#cname', { autoAlpha: 0, letterSpacing: '0.8em' }, { autoAlpha: 1, letterSpacing: '0.42em', duration: 1.0 }, 0.6)
+      .fromTo('#stitle .w', { autoAlpha: 0, y: 46, filter: 'blur(10px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.9, stagger: 0.09 }, 0.7)
+      .fromTo('#stag', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 1.15)
+      .fromTo('#startBtn', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 1.35)
+      .fromTo('#howto', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, 1.55);
+    return t;
+  }
+  function revealQ(i) {
+    var s = Q[i], t = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    t.set(s.el, { autoAlpha: 1, y: 0 }, 0)
+      .fromTo(s.el.querySelectorAll('.hud > div'), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.08 }, 0)
+      .fromTo(s.ring, { attr: { 'stroke-dashoffset': s.C } }, { attr: { 'stroke-dashoffset': 0 }, duration: 0.8, ease: 'expo.out' }, 0.1)
+      .fromTo(s.segs, { scaleX: 0 }, { scaleX: function (k) { return k <= i ? 1 : 0; }, duration: 0.8, ease: 'expo.out' }, 0.1);
+    if (s.photo) {
+      t.fromTo(s.photo.parentNode, { clipPath: 'inset(0% 0% 100% 0% round 30px)' }, { clipPath: 'inset(0% 0% 0% 0% round 30px)', duration: 0.9, ease: 'expo.inOut' }, 0.05)
+        .fromTo(s.photo, { scale: 1.14 }, { scale: 1.02, duration: 1.6, ease: 'power2.out' }, 0.05);
+    }
+    t.fromTo(s.el.querySelectorAll('.q .w'), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.05 }, 0.3)
+      .fromTo(s.ch, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.09 }, 0.5);
+    return t;
+  }
+  // a tap on a choice (pick = -1 means the time ran out)
+  function answerFx(i, pick, from) {
+    var s = Q[i], a = s.it.answer, right = pick === a, t = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    if (pick >= 0) t.to(s.ch[pick], { scale: 0.97, duration: 0.09, ease: 'power2.out' }, 0).to(s.ch[pick], { scale: 1, duration: 0.4, ease: 'expo.out' }, 0.09);
+    s.ch.forEach(function (c, k) { if (k !== a && k !== pick) t.to(c, { opacity: 0.4, duration: 0.5 }, 0.1); });
+    var A = s.ch[a];
+    t.fromTo(A.querySelector('.ring'), { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'expo.out' }, right ? 0.05 : 0.45)
+      .fromTo(A.querySelector('.mk'), { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.6)' }, right ? 0.1 : 0.5);
+    if (right) {
+      var pop = A.querySelector('.pop');
+      t.fromTo(pop, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: -6, duration: 0.45 }, 0.12).to(pop, { autoAlpha: 0, y: -22, duration: 0.5, ease: 'power2.in' }, 1.0)
+        .add(MP.count(s.score, from, from + PTS, 0.8, { ease: 'expo.out' }), 0.15);
+    } else if (pick >= 0) {
+      var P = s.ch[pick];
+      t.to(P, { keyframes: { x: [0, -16, 14, -9, 6, -3, 0] }, duration: 0.5, ease: 'none' }, 0.06)
+        .fromTo(P.querySelector('.mk'), { opacity: 0, scale: 0.6 }, { opacity: 0.9, scale: 1, duration: 0.4 }, 0.12)
+        .to(P, { opacity: 0.55, duration: 0.5 }, 0.5);
+    }
+    t.fromTo(s.why, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.7 }, right ? 0.45 : 0.75)
+      .fromTo(s.next, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.7 }, right ? 0.7 : 1.0);
+    return t;
+  }
+  function leave(el) { return gsap.timeline().to(el, { autoAlpha: 0, y: -50, duration: 0.4, ease: 'power2.in' }); }
+  function revealResult(score, right, total) {
+    var t = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    $('rof').textContent = fill(UI.correctOf, { n: right, total: total });
+    $('rrank').innerHTML = words(rankLine(total ? right / total : 0));
+    $('rscore').textContent = '0';
+    t.set('#sResult', { autoAlpha: 1, y: 0 }, 0)
+      .fromTo('#rk', { autoAlpha: 0, letterSpacing: '0.9em' }, { autoAlpha: 1, letterSpacing: '0.5em', duration: 1.0 }, 0)
+      .fromTo('#rChar', { autoAlpha: 0, y: 60, scale: 0.88 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.0, ease: 'expo.out' }, 0.1)
+      .fromTo('#rlab', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 0.35)
+      .fromTo('#rscore', { autoAlpha: 0, filter: 'blur(14px)', scale: 0.9 }, { autoAlpha: 1, filter: 'blur(0px)', scale: 1, duration: 0.8 }, 0.4)
+      .add(MP.count($('rscore'), 0, score, 1.4, { ease: 'expo.out' }), 0.45)
+      .fromTo('#rof', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 1.0)
+      .fromTo('#rrule', { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: 'expo.out' }, 1.25)
+      .fromTo('#rrank .w', { autoAlpha: 0, y: 30, filter: 'blur(8px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.8, stagger: 0.07 }, 1.35)
+      .fromTo('#ctaBtn', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 1.75)
+      .fromTo('#againBtn', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 1.95);
+    return t;
+  }
+
+  // ---------- a small gold burst, drawn on canvas as a pure function of time ----------
+  var fx = $('fx'), cx = fx.getContext('2d'), COLS = D.look === 'white' ? ['#D6892A', '#B8741A', '#E8B66A'] : ['#D6892A', '#F2B45A', '#F6E7C8'];
+  function drawBursts(now, list) {
+    cx.clearRect(0, 0, 1080, 1920);
+    for (var b = 0; b < list.length; b++) {
+      var B = list[b], dt = now - B.t0; if (dt < 0 || dt > 1.3) continue;
+      var R = MP.rand(B.seed), k = Math.min(1, dt / 0.7), e = 1 - Math.pow(1 - k, 3);
+      cx.globalAlpha = (1 - k) * 0.85; cx.strokeStyle = '#D6892A'; cx.lineWidth = 3;
+      cx.beginPath(); cx.arc(B.x, B.y, 30 + 150 * e * B.s, 0, 6.2832); cx.stroke();
+      for (var i = 0; i < 30; i++) {
+        var ang = R() * 6.2832, sp = (260 + R() * 560) * B.s, life = 0.7 + R() * 0.55, sz = 2.2 + R() * 4.6, col = COLS[(R() * 3) | 0], spin = R() * 6;
+        if (dt > life) continue;
+        var dd = dt * (1 - dt / (2 * life) * 0.9), px = B.x + Math.cos(ang) * sp * dd, py = B.y + Math.sin(ang) * sp * dd + 420 * dt * dt;
+        cx.globalAlpha = Math.pow(1 - dt / life, 1.4); cx.fillStyle = col;
+        cx.save(); cx.translate(px, py); cx.rotate(spin + dt * 5); cx.fillRect(-sz / 2, -sz * 1.4, sz, sz * 2.8); cx.restore();
+      }
+    }
+    cx.globalAlpha = 1;
+  }
+
+  function begin() {
+    var imgs = [].slice.call(document.images);
+    return Promise.all(imgs.map(function (im) { return im.decode ? im.decode().catch(function () {}) : null; })).then(function () { return document.fonts ? document.fonts.ready : null; });
+  }
+
+  // ======================= the DEMO: what `shot` records (15 to 20 s) =======================
+  function demo() {
+    gsap.set('.screen', { autoAlpha: 0 });
+    var tl = gsap.timeline({ paused: true }), cur = $('cur'), bursts = [];
+    gsap.set(cur, { xPercent: -50, yPercent: -50, x: 900, y: 1760 });
+    tl.add(revealStart(), 0)
+      .to('#sChar', { y: -14, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 1.3);
+    function move(el, t, d) { var p = at(el); tl.to(cur, { x: p.cx + (d || 0), y: p.cy, duration: 0.6, ease: 'power3.inOut' }, t); }
+    function tap(t) {
+      tl.to(cur, { scale: 0.82, duration: 0.1, ease: 'power2.out' }, t).to(cur, { scale: 1, duration: 0.35, ease: 'expo.out' }, t + 0.1)
+        .fromTo('#rip', { opacity: 0.9, scale: 0.5 }, { opacity: 0, scale: 2.1, duration: 0.6, ease: 'power2.out', immediateRender: false }, t);
+    }
+    tl.fromTo(cur, { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'power3.out' }, 1.3);
+    move($('startBtn'), 1.5, 120); tap(2.15);
+    tl.add(leave('#sStart'), 2.3);
+    var T = 2.72, score = 0, right = 0, n = Math.min(3, N);
+    // the demo plays the first 3 questions: right, wrong, right
+    for (var i = 0; i < n; i++) {
+      var s = Q[i], a = s.it.answer, pick = (i === 1) ? (a + 1) % 3 : a;
+      // the demo shows its own count of questions
+      s.el.querySelector('.big small').textContent = '/ ' + pad(n);
+      s.score.textContent = MP.fmt(score);
+      s.segs.forEach(function (g, k) { if (k >= n) g.parentNode.style.display = 'none'; });
+      tl.add(revealQ(i), T);
+      var tapT = T + 1.9, run = tapT - (T + 0.9);
+      (function (s, run) {
+        var o = { v: 0 };
+        tl.to(o, { v: run, duration: run, ease: 'none', onUpdate: function () { s.ring.setAttribute('stroke-dashoffset', (s.C * o.v / SEC).toFixed(2)); s.sec.textContent = Math.max(0, Math.ceil(SEC - o.v - 1e-6)); } }, T + 0.9);
+      })(s, run);
+      move(s.ch[pick], T + 1.2, 110); tap(tapT);
+      tl.add(answerFx(i, pick, score), tapT);
+      if (pick === a) { bursts.push({ t0: tapT + 0.08, x: at(s.ch[a]).x + at(s.ch[a]).w - 70, y: at(s.ch[a]).cy, s: 1, seed: 11 + i }); score += PTS; right++; }
+      var nextT = tapT + (pick === a ? 1.0 : 1.25);
+      move(s.next, nextT, 140); tap(nextT + 0.58);
+      tl.add(leave(s.el), nextT + 0.68);
+      T = nextT + 1.1;
+    }
+    tl.add(revealResult(score, right, n), T);
+    bursts.push({ t0: T + 1.9, x: 540, y: 925, s: 1.5, seed: 99 });
+    move($('ctaBtn'), T + 2.3, 150);
+    tl.to(cur, { autoAlpha: 0, duration: 0.5 }, T + 2.8);
+    tl.to({}, { duration: 0.1 }, T + 3.2);
+    MP.onSeek(function (t) { drawBursts(t, bursts); });
+    return tl;
+  }
+
+  // ======================= the REAL game: a person plays it =======================
+  function play() {
+    gsap.set('.screen', { autoAlpha: 0 });
+    var G = { i: -1, score: 0, right: 0, answered: true, t0: 0, mode: 'start' }, bursts = [];
+    var now = function () { return performance.now() / 1000; };
+    revealStart();
+    function reset() {
+      Q.forEach(function (s) {
+        gsap.killTweensOf(s.el.querySelectorAll('*'));
+        gsap.set(s.el, { autoAlpha: 0, y: 0 });
+        gsap.set(s.ch, { opacity: 1, x: 0, scale: 1 });
+        gsap.set(s.el.querySelectorAll('.ring, .mk'), { opacity: 0 });
+        gsap.set(s.el.querySelectorAll('.pop, .why, .next'), { autoAlpha: 0 });
+      });
+      G.score = 0; G.right = 0;
+    }
+    function go(i) {
+      G.i = i; G.answered = false; G.mode = 'q';
+      var s = Q[i]; s.score.textContent = MP.fmt(G.score); s.sec.textContent = SEC;
+      revealQ(i); G.t0 = now() + 0.9;
+    }
+    function answer(pick) {
+      if (G.mode !== 'q' || G.answered) return;
+      G.answered = true; var s = Q[G.i], a = s.it.answer;
+      answerFx(G.i, pick, G.score);
+      if (pick === a) { var p = at(s.ch[a]); bursts.push({ t0: now() + 0.08, x: p.x + p.w - 70, y: p.cy, s: 1, seed: (Math.floor(now() * 1000) % 997) + 1 }); G.score += PTS; G.right++; }
+    }
+    // 'busy' = a screen is changing: no input is taken until the next screen is in
+    function next() {
+      if (G.mode !== 'q' || !G.answered || !Q[G.i]) return;
+      var i = G.i; G.mode = 'busy';
+      leave(Q[i].el);
+      if (i + 1 < N) gsap.delayedCall(0.42, go, [i + 1]);
+      else gsap.delayedCall(0.42, function () { G.mode = 'result'; revealResult(G.score, G.right, N); bursts.push({ t0: now() + 1.9, x: 540, y: 925, s: 1.5, seed: 99 }); });
+    }
+    function start() {
+      if (G.mode !== 'start' && G.mode !== 'result') return;
+      leave(G.mode === 'start' ? '#sStart' : '#sResult');
+      G.mode = 'busy'; G.i = -1; reset();
+      gsap.delayedCall(0.42, go, [0]);
+    }
+    $('startBtn').addEventListener('click', start);
+    $('againBtn').addEventListener('click', start);
+    Q.forEach(function (s, i) {
+      s.ch.forEach(function (c, k) { c.addEventListener('click', function () { if (G.i === i) answer(k); }); });
+      s.next.addEventListener('click', function () { if (G.i === i) next(); });
+    });
+    addEventListener('keydown', function (e) {
+      var k = e.key.toLowerCase(), m = { '1': 0, '2': 1, '3': 2, a: 0, b: 1, c: 2 };
+      if (G.mode === 'q' && !G.answered && k in m) { answer(m[k]); e.preventDefault(); return; }
+      if (k === 'enter' || k === ' ') {
+        e.preventDefault();
+        if (G.mode === 'start' || G.mode === 'result') start(); else if (G.mode === 'q' && G.answered) next();
+      }
+    });
+    (function tick() {
+      var t = now();
+      if (G.mode === 'q' && !G.answered && t >= G.t0) {
+        var s = Q[G.i], used = Math.min(SEC, t - G.t0);
+        s.ring.setAttribute('stroke-dashoffset', (s.C * used / SEC).toFixed(2));
+        s.sec.textContent = Math.max(0, Math.ceil(SEC - used - 1e-6));
+        if (used >= SEC) answer(-1);
+      }
+      drawBursts(t, bursts);
+      if (bursts.length > 8) bursts.splice(0, bursts.length - 8);
+      requestAnimationFrame(tick);
+    })();
+  }
+
+  begin().then(function () {
+    MP.ready({ timeline: DEMO ? demo() : gsap.timeline({ paused: true }), hold: 1.2, stills: [{ t: 99, name: 'result' }], play: play });
+  });
+})();
+</script>
+</body>
+</html>

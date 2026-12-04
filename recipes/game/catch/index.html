@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Catch game</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  body.mp-fixed, body.look-white.mp-fixed { background: var(--bg); }
+  .mp-stage { width: 1080px; height: 1920px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .glow { position: absolute; inset: 0; background: radial-gradient(70% 30% at 50% 100%, rgba(214,137,42,0.16), transparent 72%), radial-gradient(60% 30% at 50% 20%, rgba(214,137,42,0.08), transparent 72%); }
+  .look-white .glow { background: radial-gradient(70% 30% at 50% 100%, rgba(214,137,42,0.10), transparent 72%); }
+  canvas#field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
+
+  .top { position: absolute; left: 84px; right: 84px; top: 84px; height: 76px; display: flex; align-items: center; justify-content: space-between; z-index: 20; }
+  .brand { display: flex; flex-direction: column; gap: 12px; }
+  .brand b { font: 700 34px/1 var(--sans); letter-spacing: -0.01em; color: var(--ink); }
+  .brand i { font: 500 20px/1 var(--sans); font-style: normal; letter-spacing: 0.38em; color: var(--gold2); }
+  .brand img { height: 68px; width: auto; display: block; }
+  .top .tag { font: 500 20px/1 var(--sans); letter-spacing: 0.38em; color: var(--dim); }
+
+  button { appearance: none; -webkit-appearance: none; background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 24px; height: 136px; border-radius: 68px; border: 2px solid var(--gold); color: var(--ink); font: 600 44px/1 var(--sans); letter-spacing: -0.01em; text-decoration: none; }
+  .btn svg { width: 40px; height: 40px; flex: none; }
+  .btn svg path { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .btn.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn.ghost { border-color: var(--line); color: var(--ivory); }
+  .btn.ghost svg path { stroke: var(--dim); }
+  .screen { position: absolute; inset: 0; visibility: hidden; z-index: 10; }
+  .char svg, .char img { width: 100%; height: 100%; display: block; object-fit: contain; }
+  .char .shadow { fill: rgba(0,0,0,0.38); }
+  .look-white .char .shadow { fill: rgba(60,40,10,0.12); }
+
+  /* start */
+  #sChar { position: absolute; left: 50%; top: 330px; width: 420px; height: 378px; margin-left: -210px; }
+  .halo { position: absolute; left: 50%; top: 520px; width: 600px; height: 600px; transform: translate(-50%, -50%); }
+  .halo circle { fill: none; }
+  .halo .tr { stroke: var(--line); stroke-width: 1.5; }
+  .halo .ar { stroke: var(--gold); stroke-width: 3; stroke-linecap: round; }
+  .cname { position: absolute; left: 0; right: 0; top: 862px; text-align: center; font: 500 24px/1 var(--sans); letter-spacing: 0.42em; color: var(--gold2); }
+  .stext { position: absolute; left: 84px; right: 84px; top: 922px; text-align: center; }
+  .stitle { font: 700 96px/1.12 var(--sans); letter-spacing: -0.035em; color: var(--ink); }
+  .stag { margin-top: 30px; font: 400 40px/1.4 var(--sans); color: var(--dim); }
+  .w { display: inline-block; }
+  .legend { position: absolute; left: 84px; right: 84px; top: 1210px; display: flex; justify-content: center; gap: 64px; }
+  .legend .it { width: 210px; display: flex; flex-direction: column; align-items: center; }
+  .legend canvas { width: 180px; height: 180px; display: block; }
+  .legend .lb { margin-top: 6px; font: 500 34px/1.2 var(--sans); color: var(--ivory); text-align: center; white-space: nowrap; }
+  .legend .pt { margin-top: 8px; font: 400 36px/1 var(--serif); color: var(--gold2); }
+  #startBtn { position: absolute; left: 50%; bottom: 250px; width: 600px; margin-left: -300px; }
+  .howto { position: absolute; left: 0; right: 0; bottom: 168px; text-align: center; font: 400 34px/1 var(--sans); color: var(--dim); }
+
+  /* play */
+  .hud { position: absolute; left: 84px; right: 84px; top: 210px; height: 140px; display: flex; align-items: flex-end; justify-content: space-between; z-index: 8; visibility: hidden; }
+  .hud .lab { display: block; font: 500 20px/1 var(--sans); letter-spacing: 0.38em; color: var(--dim); margin-bottom: 18px; }
+  .hud .sc .lab { color: var(--gold2); }
+  .hud .big { display: inline-block; font: 400 96px/0.9 var(--serif); color: var(--ink); transform-origin: 0 80%; }
+  .hud .tm { text-align: right; }
+  .lives { position: absolute; left: 50%; bottom: 16px; display: flex; gap: 20px; transform: translateX(-50%); }
+  .lives i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--gold); background: var(--gold); }
+  .bar { position: absolute; left: 84px; right: 84px; top: 386px; height: 3px; background: var(--faint); z-index: 8; visibility: hidden; }
+  .bar b { position: absolute; inset: 0; background: var(--gold); transform-origin: 0 50%; }
+  .ground { position: absolute; left: 84px; right: 84px; top: 1760px; height: 1px; background: var(--line); z-index: 4; visibility: hidden; }
+  #hero { position: absolute; left: 0; top: 1508px; width: 300px; height: 270px; z-index: 7; visibility: hidden; transform-origin: 50% 93%; }
+  .drag { position: absolute; left: 0; top: 0; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; border: 3px solid var(--gold2); background: rgba(214,137,42,0.10); z-index: 9; opacity: 0; pointer-events: none; }
+  .drag::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--gold); }
+
+  /* end */
+  #sEnd { z-index: 12; }
+  .ek { position: absolute; left: 0; right: 0; top: 270px; text-align: center; font: 500 24px/1 var(--sans); letter-spacing: 0.5em; color: var(--gold2); }
+  #eChar { position: absolute; left: 50%; top: 340px; width: 360px; height: 324px; margin-left: -180px; }
+  .elab { position: absolute; left: 0; right: 0; top: 716px; text-align: center; font: 500 22px/1 var(--sans); letter-spacing: 0.5em; color: var(--dim); }
+  .escore { position: absolute; left: 0; right: 0; top: 790px; text-align: center; font: 400 250px/1 var(--serif); letter-spacing: -0.02em; color: var(--ink); }
+  .ebest { position: absolute; left: 0; right: 0; top: 1070px; display: flex; justify-content: center; align-items: baseline; gap: 18px; }
+  .ebest span { font: 500 22px/1 var(--sans); letter-spacing: 0.42em; color: var(--dim); }
+  .ebest b { font: 400 48px/1 var(--serif); color: var(--gold2); font-weight: 400; }
+  .erule { position: absolute; left: 50%; top: 1166px; width: 120px; height: 2px; margin-left: -60px; background: var(--gold); }
+  .eline { position: absolute; left: 110px; right: 110px; top: 1210px; text-align: center; font: 700 60px/1.3 var(--sans); letter-spacing: -0.03em; color: var(--ink); }
+  #ctaBtn { position: absolute; left: 50%; bottom: 330px; width: 760px; margin-left: -380px; }
+  #againBtn { position: absolute; left: 50%; bottom: 160px; width: 480px; margin-left: -240px; height: 120px; font-size: 40px; }
+
+  .cur { position: absolute; left: 0; top: 0; width: 104px; height: 104px; z-index: 40; pointer-events: none; visibility: hidden; }
+  .cur .o { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--gold2); background: rgba(214,137,42,0.10); }
+  .cur .d { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--gold); }
+  .cur .rip { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--gold); opacity: 0; }
+</style>
+</head>
+<body class="mp-fixed">
+<div class="mp-stage mp-grain" id="stage">
+  <div class="glow"></div>
+  <div class="top"><div class="brand" id="brand"></div><div class="tag" id="tag"></div></div>
+
+  <div class="hud" id="hud">
+    <div class="sc"><span class="lab" id="lScore"></span><span class="big num" id="score">0</span></div>
+    <div class="lives" id="lives"></div>
+    <div class="tm"><span class="lab" id="lTime"></span><span class="big num" id="time">30</span></div>
+  </div>
+  <div class="bar" id="bar"><b id="barFill"></b></div>
+  <div class="ground" id="ground"></div>
+  <div class="char" id="hero"></div>
+  <canvas id="field" width="1080" height="1920"></canvas>
+  <div class="drag" id="drag"></div>
+
+  <section class="screen" id="sStart">
+    <svg class="halo" viewBox="0 0 600 600"><circle class="tr" cx="300" cy="300" r="288"/><circle class="ar" id="halo" cx="300" cy="300" r="288" transform="rotate(-90 300 300)"/></svg>
+    <div class="char" id="sChar"></div>
+    <div class="cname" id="cname"></div>
+    <div class="stext"><div class="stitle" id="stitle"></div><div class="stag" id="stag"></div></div>
+    <div class="legend" id="legend"></div>
+    <button class="btn" id="startBtn"><span id="startLab"></span><svg viewBox="0 0 40 40"><path d="M8 20h24M22 10l10 10-10 10"/></svg></button>
+    <div class="howto" id="howto"></div>
+  </section>
+
+  <section class="screen" id="sEnd">
+    <div class="ek" id="ek"></div>
+    <div class="char" id="eChar"></div>
+    <div class="elab" id="elab"></div>
+    <div class="escore num" id="escore">0</div>
+    <div class="ebest"><span id="eBestLab"></span><b class="num" id="eBest">0</b></div>
+    <div class="erule" id="erule"></div>
+    <div class="eline" id="eline"></div>
+    <a class="btn solid" id="ctaBtn" target="_blank" rel="noopener"><span id="ctaLab"></span><svg viewBox="0 0 40 40"><path d="M8 20h24M22 10l10 10-10 10"/></svg></a>
+    <button class="btn ghost" id="againBtn"><svg viewBox="0 0 40 40"><path d="M31 21a11 11 0 1 1-3.2-7.8M31 8v6h-6"/></svg><span id="againLab"></span></button>
+  </section>
+
+  <div class="cur" id="cur"><div class="rip" id="rip"></div><div class="o"></div><div class="d"></div></div>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+(function () {
+  var D = window.DATA, MP = window.MotionPage, esc = MP.esc;
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), UI = D.ui || {};
+  var DEMO = MP.capture || new URLSearchParams(location.search).has('demo');
+  if (D.look === 'white') document.body.classList.add('look-white');
+  var ITEMS = (D.items || []).slice(0, 5), SEC = num(D.seconds, 30), LIVES = Math.max(1, Math.min(5, Math.round(num(D.lives, 3))));
+  function num(v, d) { var n = Number(v); return isFinite(n) && n > 0 ? n : d; }
+  var KEY_SPEED = 1300, TOP_Y = 430, GROUND = 1760, CATCH_Y = 1585, RAD = 80, HERO_W = 300, REACH = 165, MINX = 160, MAXX = 920;
+
+  // ---------- 온이, the bakery's character, drawn in code (or the user's own picture) ----------
+  var cid = 0;
+  function character(open) {
+    var ch = D.character || {};
+    if (ch.image) return '<img src="' + esc(ch.image) + '" alt="' + esc(ch.name || '') + '">';
+    var id = 'on' + (cid++), c = ch.color || '#F1DDB5';
+    var body = 'M44 246C44 128 118 64 200 64S356 128 356 246c0 52-44 76-156 76S44 298 44 246Z';
+    return '<svg viewBox="0 0 400 360" aria-hidden="true"><defs>' +
+      '<radialGradient id="' + id + 'b" cx="42%" cy="36%" r="72%"><stop offset="0" stop-color="#FFF7E8"/><stop offset=".55" stop-color="' + esc(c) + '"/><stop offset="1" stop-color="#CF9F62"/></radialGradient>' +
+      '<linearGradient id="' + id + 'c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8742E" stop-opacity=".78"/><stop offset=".46" stop-color="#D9A25E" stop-opacity="0"/></linearGradient></defs>' +
+      '<ellipse class="shadow" cx="200" cy="336" rx="130" ry="14"/>' +
+      '<path d="' + body + '" fill="url(#' + id + 'b)"/><path d="' + body + '" fill="url(#' + id + 'c)"/>' +
+      '<ellipse cx="146" cy="124" rx="56" ry="20" fill="#fff" opacity=".34" transform="rotate(-24 146 124)"/>' +
+      '<g fill="#D6892A"><ellipse cx="174" cy="98" rx="8" ry="3.8" transform="rotate(-20 174 98)"/><ellipse cx="206" cy="88" rx="8" ry="3.8" transform="rotate(4 206 88)"/><ellipse cx="238" cy="100" rx="8" ry="3.8" transform="rotate(24 238 100)"/></g>' +
+      '<ellipse cx="122" cy="248" rx="21" ry="10" fill="#E8946C" opacity=".30"/><ellipse cx="278" cy="248" rx="21" ry="10" fill="#E8946C" opacity=".30"/>' +
+      '<g fill="#2A2118"><circle cx="158" cy="214" r="11.5"/><circle cx="242" cy="214" r="11.5"/></g><g fill="#fff"><circle cx="162" cy="209.5" r="3.6"/><circle cx="246" cy="209.5" r="3.6"/></g>' +
+      '<path class="m0" d="M185 243q15 15 30 0" fill="none" stroke="#2A2118" stroke-width="5.5" stroke-linecap="round" opacity="' + (open ? 0 : 1) + '"/>' +
+      '<path class="m1" d="M183 240q17 34 34 0z" fill="#6E3523" stroke="#2A2118" stroke-width="4.5" stroke-linejoin="round" opacity="' + (open ? 1 : 0) + '"/>' +
+      '</svg>';
+  }
+  function words(s) { return String(s || '').split(' ').map(function (w) { return '<span class="w">' + esc(w) + '</span>'; }).join(' '); }
+
+  // ---------- the screens, built from DATA ----------
+  $('brand').innerHTML = D.logo ? '<img src="' + esc(D.logo) + '" alt="' + esc(D.brand) + '">' : '<b>' + esc(D.brand) + '</b><i>' + esc(D.brandEn) + '</i>';
+  $('tag').textContent = D.kicker || '';
+  $('sChar').innerHTML = character(false);
+  $('hero').innerHTML = character(false);
+  $('eChar').innerHTML = character(true);
+  $('cname').textContent = (D.character && D.character.name) || '';
+  $('stitle').innerHTML = words(D.title);
+  $('stag').textContent = D.tagline || '';
+  $('startLab').textContent = UI.start || '';
+  $('howto').textContent = UI.howto || '';
+  $('lScore').textContent = UI.score || '';
+  $('lTime').textContent = UI.time || '';
+  $('time').textContent = SEC;
+  $('elab').textContent = UI.score || '';
+  $('eBestLab').textContent = UI.best || '';
+  $('eline').innerHTML = words(D.tagline);
+  $('ctaLab').textContent = D.cta || '';
+  $('ctaBtn').setAttribute('href', D.href || '#');
+  $('againLab').textContent = UI.restart || '';
+  var dots = ''; for (var i = 0; i < LIVES; i++) dots += '<i></i>';
+  $('lives').innerHTML = dots;
+  var DOTS = [].slice.call($('lives').children);
+  $('legend').innerHTML = ITEMS.map(function (it, k) { return '<div class="it"><canvas width="300" height="300" id="lg' + k + '"></canvas><div class="lb">' + esc(it.label) + '</div><div class="pt num">+' + esc(it.points) + '</div></div>'; }).join('');
+  if (D.sample) { var sm = document.createElement('div'); sm.className = 'mp-sample'; sm.textContent = 'SAMPLE'; stage.appendChild(sm); }
+  var HC = 2 * Math.PI * 288; $('halo').setAttribute('stroke-dasharray', HC.toFixed(1)); $('halo').setAttribute('stroke-dashoffset', HC.toFixed(1));
+  var heroSvg = $('hero').querySelector('svg'), M0 = heroSvg && heroSvg.querySelector('.m0'), M1 = heroSvg && heroSvg.querySelector('.m1');
+
+  // ---------- the falling products: round crops of the user's photos, drawn once into sprites ----------
+  var SPR = [];
+  function loadImg(src) { return new Promise(function (res) { var im = new Image(); im.onload = function () { (im.decode ? im.decode() : Promise.resolve()).then(function () { res(im); }, function () { res(im); }); }; im.onerror = function () { MP.problems.push('a picture is missing: ' + src); res(null); }; im.src = src; }); }
+  function makeSprite(it, im) {
+    var S = 2, r = RAD * S, pad = 26 * S, c = document.createElement('canvas'); c.width = c.height = 2 * (r + pad);
+    var g = c.getContext('2d'), o = r + pad;
+    g.save(); g.shadowColor = 'rgba(0,0,0,0.40)'; g.shadowBlur = 22 * S; g.shadowOffsetY = 10 * S;
+    g.beginPath(); g.arc(o, o, r, 0, 6.2832); g.fillStyle = '#1a140d'; g.fill(); g.restore();
+    g.save(); g.beginPath(); g.arc(o, o, r - 1, 0, 6.2832); g.clip();
+    if (im) {
+      var f = it.focus || [0.5, 0.5], side = im.naturalHeight / Math.max(1, it.zoom || 1.4);
+      side = Math.min(side, im.naturalWidth, im.naturalHeight);
+      var sx = Math.max(0, Math.min(im.naturalWidth - side, f[0] * im.naturalWidth - side / 2)), sy = Math.max(0, Math.min(im.naturalHeight - side, f[1] * im.naturalHeight - side / 2));
+      g.drawImage(im, sx, sy, side, side, o - r, o - r, 2 * r, 2 * r);
+    } else {
+      // a small bread roll drawn in code
+      var bg = g.createRadialGradient(o, o - r * 0.2, r * 0.1, o, o, r); bg.addColorStop(0, '#F6E2BE'); bg.addColorStop(1, '#E9CFA2'); g.fillStyle = bg; g.fillRect(o - r, o - r, 2 * r, 2 * r);
+      var rg = g.createRadialGradient(o - r * 0.22, o - r * 0.28, r * 0.05, o, o, r * 0.7); rg.addColorStop(0, '#F0B66A'); rg.addColorStop(0.55, '#C9822F'); rg.addColorStop(1, '#8E5220');
+      g.fillStyle = 'rgba(0,0,0,0.18)'; g.beginPath(); g.ellipse(o, o + r * 0.5, r * 0.62, r * 0.12, 0, 0, 6.2832); g.fill();
+      g.fillStyle = rg; g.beginPath(); g.ellipse(o, o + r * 0.05, r * 0.66, r * 0.5, 0, 0, 6.2832); g.fill();
+      g.strokeStyle = 'rgba(255,232,190,0.55)'; g.lineWidth = 2.2 * S; g.lineCap = 'round';
+      for (var k = -1; k <= 1; k += 2) { g.beginPath(); g.moveTo(o + k * r * 0.17 - r * 0.12, o - r * 0.26); g.quadraticCurveTo(o + k * r * 0.17 + r * 0.04, o, o + k * r * 0.17 - r * 0.04, o + r * 0.28); g.stroke(); }
+      g.fillStyle = 'rgba(214,137,42,0.9)'; [[-0.3, -0.05], [0.02, -0.3], [0.3, 0.02], [-0.05, 0.22]].forEach(function (q) { g.beginPath(); g.ellipse(o + q[0] * r, o + q[1] * r, r * 0.045, r * 0.022, q[0] * 2, 0, 6.2832); g.fill(); });
+      g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.ellipse(o - r * 0.25, o - r * 0.22, r * 0.18, r * 0.07, -0.5, 0, 6.2832); g.fill();
+    }
+    g.restore();
+    g.lineWidth = 3 * S; g.strokeStyle = '#D6892A'; g.beginPath(); g.arc(o, o, r - 1.5 * S, 0, 6.2832); g.stroke();
+    return { c: c, half: o / S };
+  }
+  function prep() {
+    var imgs = [].slice.call(document.images).map(function (im) { return im.decode ? im.decode().catch(function () {}) : null; });
+    return Promise.all(imgs.concat(ITEMS.map(function (it) { return it.src ? loadImg(it.src) : Promise.resolve(null); }))).then(function (res) {
+      res = res.slice(imgs.length);
+      SPR = ITEMS.map(function (it, k) { return makeSprite(it, res[k]); });
+      SPR.forEach(function (s, k) { $('lg' + k).getContext('2d').drawImage(s.c, 0, 0, 300, 300); });
+      return document.fonts ? document.fonts.ready : null;
+    });
+  }
+
+  // ---------- drawing: one frame of the field from a "view" (the demo and the real game both make one) ----------
+  var white = D.look === 'white', DIM = white ? 'rgba(30,28,24,0.72)' : 'rgba(235,226,210,0.74)', POPC = white ? '#B8741A' : '#F2B45A';
+  var fc = $('field').getContext('2d'), COLS = white ? ['#D6892A', '#B8741A', '#E8B66A'] : ['#D6892A', '#F2B45A', '#F6E7C8'];
+  var SERIF = getComputedStyle(document.body).getPropertyValue('--serif') || 'Georgia, serif', SANS = getComputedStyle(document.body).getPropertyValue('--sans') || 'sans-serif';
+  function burst(now, B) {
+    var dt = now - B.t0; if (dt < 0 || dt > 1.3) return;
+    var R = MP.rand(B.seed), k = Math.min(1, dt / 0.6), e = 1 - Math.pow(1 - k, 3);
+    fc.globalAlpha = (1 - k) * 0.55; fc.strokeStyle = '#D6892A'; fc.lineWidth = 2.5;
+    fc.beginPath(); fc.arc(B.x, B.y, 60 + 60 * e * B.s, Math.PI, 2 * Math.PI); fc.stroke();
+    for (var i = 0; i < 18; i++) {
+      var ang = -Math.PI * (0.15 + R() * 0.7), sp = (260 + R() * 420) * B.s, life = 0.55 + R() * 0.45, sz = 1.8 + R() * 3, col = COLS[(R() * 3) | 0], spin = R() * 6;
+      if (dt > life) continue;
+      var dd = dt * (1 - dt / (2 * life) * 0.9), px = B.x + Math.cos(ang) * sp * dd, py = B.y + Math.sin(ang) * sp * dd + 520 * dt * dt;
+      fc.globalAlpha = Math.pow(1 - dt / life, 1.4); fc.fillStyle = col;
+      fc.save(); fc.translate(px, py); fc.rotate(spin + dt * 5); fc.fillRect(-sz / 2, -sz * 1.4, sz, sz * 2.8); fc.restore();
+    }
+    fc.globalAlpha = 1;
+  }
+  function draw(V) {
+    fc.clearRect(0, 0, 1080, 1920);
+    if (!V) return;
+    for (var i = 0; i < V.items.length; i++) {
+      var it = V.items[i], s = SPR[it.k]; if (!s || it.a <= 0) continue;
+      var h = s.half * (it.sc == null ? 1 : it.sc);
+      fc.globalAlpha = Math.max(0, Math.min(1, it.a)); fc.save(); fc.translate(it.x, it.y); fc.rotate(it.rot || 0);
+      fc.drawImage(s.c, -h, -h, 2 * h, 2 * h); fc.restore();
+    }
+    fc.globalAlpha = 1;
+    for (var b = 0; b < V.bursts.length; b++) burst(V.now, V.bursts[b]);
+    for (var p = 0; p < V.pops.length; p++) {
+      var P = V.pops[p], dt = V.now - P.t0; if (dt < 0 || dt > 1.0) continue;
+      var u = dt / 1.0, y = P.y - 90 * (1 - Math.pow(1 - u, 3)), a = u < 0.15 ? u / 0.15 : Math.pow(1 - (u - 0.15) / 0.85, 1.5);
+      fc.globalAlpha = a; fc.textAlign = 'center';
+      fc.fillStyle = POPC; fc.font = '400 72px ' + SERIF; fc.fillText('+' + P.pts, P.x, y);
+      fc.fillStyle = DIM; fc.font = '500 34px ' + SANS; fc.fillText(P.label, P.x, y + 50);
+    }
+    fc.globalAlpha = 1;
+    // the character, the score, the time and the lives (DOM)
+    var bump = V.now >= V.lastCatch ? Math.exp(-(V.now - V.lastCatch) * 9) : 0;
+    gsap.set('#hero', { x: V.hx - HERO_W / 2, rotation: V.tilt, scaleY: 1 - 0.08 * bump, scaleX: 1 + 0.06 * bump });
+    var open = V.now - V.lastCatch >= 0 && V.now - V.lastCatch < 0.3;
+    if (M0) { M0.setAttribute('opacity', open ? 0 : 1); M1.setAttribute('opacity', open ? 1 : 0); }
+    $('score').textContent = MP.fmt(V.score);
+    gsap.set('#score', { scale: 1 + 0.14 * bump });
+    $('time').textContent = Math.max(0, Math.ceil(V.left - 1e-6));
+    gsap.set('#barFill', { scaleX: Math.max(0, V.left / SEC) });
+    var sh = V.now >= V.lastMiss ? Math.exp(-(V.now - V.lastMiss) * 5) : 0;
+    gsap.set('#lives', { x: Math.sin((V.now - V.lastMiss) * 38) * 12 * sh, xPercent: -50 });
+    DOTS.forEach(function (d, k) { d.style.background = k < V.lives ? 'var(--gold)' : 'transparent'; d.style.borderColor = k < V.lives ? 'var(--gold)' : 'var(--line)'; });
+  }
+
+  // ---------- motion pieces (used by the demo AND the real game) ----------
+  function revealStart() {
+    var t = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    t.set('#sStart', { autoAlpha: 1, y: 0 }, 0)
+      .fromTo('.top', { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.05)
+      .fromTo('#halo', { attr: { 'stroke-dashoffset': HC } }, { attr: { 'stroke-dashoffset': HC * 0.18 }, duration: 1.8, ease: 'expo.inOut' }, 0.1)
+      .fromTo('#sChar', { autoAlpha: 0, y: 70, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.1, ease: 'expo.out' }, 0.2)
+      .fromTo('#cname', { autoAlpha: 0, letterSpacing: '0.8em' }, { autoAlpha: 1, letterSpacing: '0.42em', duration: 1.0 }, 0.5)
+      .fromTo('#stitle .w', { autoAlpha: 0, y: 46, filter: 'blur(10px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.9, stagger: 0.08 }, 0.55)
+      .fromTo('#stag', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.95)
+      .fromTo('#legend .it', { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'expo.out' }, 1.0)
+      .fromTo('#startBtn', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 1.3)
+      .fromTo('#howto', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, 1.45);
+    return t;
+  }
+  function enterPlay() {
+    var t = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    t.to('#sStart', { autoAlpha: 0, y: -50, duration: 0.4, ease: 'power2.in' }, 0)
+      .fromTo('#hud', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 0.3)
+      .fromTo('#bar', { autoAlpha: 0, scaleX: 0 }, { autoAlpha: 1, scaleX: 1, duration: 0.8, ease: 'expo.out', transformOrigin: '0 50%' }, 0.35)
+      .fromTo('#ground', { autoAlpha: 0, scaleX: 0 }, { autoAlpha: 1, scaleX: 1, duration: 0.9, ease: 'expo.out' }, 0.35)
+      .fromTo('#hero', { autoAlpha: 0, y: 120 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'expo.out' }, 0.35);
+    return t;
+  }
+  function revealEnd(score, best, over) {
+    var t = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    $('ek').textContent = over ? (UI.over || '') : (UI.timeUp || '');
+    $('escore').textContent = '0'; $('eBest').textContent = MP.fmt(best);
+    t.to(['#hud', '#bar', '#ground', '#hero'], { autoAlpha: 0, duration: 0.45, ease: 'power2.in' }, 0)
+      .set('#sEnd', { autoAlpha: 1, y: 0 }, 0.3)
+      .fromTo('#ek', { autoAlpha: 0, letterSpacing: '0.9em' }, { autoAlpha: 1, letterSpacing: '0.5em', duration: 1.0 }, 0.3)
+      .fromTo('#eChar', { autoAlpha: 0, y: 60, scale: 0.88 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.0, ease: 'expo.out' }, 0.4)
+      .fromTo('#elab', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 0.6)
+      .fromTo('#escore', { autoAlpha: 0, filter: 'blur(14px)', scale: 0.9 }, { autoAlpha: 1, filter: 'blur(0px)', scale: 1, duration: 0.8 }, 0.65)
+      .add(MP.count($('escore'), 0, score, 1.3, { ease: 'expo.out' }), 0.7)
+      .fromTo('.ebest', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 1.25)
+      .fromTo('#erule', { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: 'expo.out' }, 1.4)
+      .fromTo('#eline .w', { autoAlpha: 0, y: 30, filter: 'blur(8px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.8, stagger: 0.06 }, 1.5)
+      .fromTo('#ctaBtn', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 1.8)
+      .fromTo('#againBtn', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 1.95);
+    return t;
+  }
+  function clampX(x) { return Math.max(MINX, Math.min(MAXX, x)); }
+
+  // ======================= the DEMO: what `shot` records (15 to 20 s) =======================
+  function demo() {
+    gsap.set('.screen', { autoAlpha: 0 });
+    var tl = gsap.timeline({ paused: true }), cur = $('cur');
+    var G0 = 2.95, LEN = 12, G1 = G0 + LEN, V = 900, FALL = (CATCH_Y - TOP_Y) / V, MISS = 6;
+    // a fixed falling pattern: the same every run
+    var R = MP.rand(2026), drops = [], x = 540;
+    for (var k = 0; ; k++) {
+      var s = G0 + 0.3 + k * 0.72 + (R() - 0.5) * 0.12; if (s + FALL > G1 - 0.25) break;
+      var dx = (R() - 0.5) * 2 * 420; if (Math.abs(dx) < 140) dx = dx < 0 ? -200 : 200;
+      var nx = x + dx; if (nx < MINX || nx > MAXX) nx = x - dx; nx = clampX(nx);
+      var d = { s: s, c: s + FALL, k: (k * 2 + ((R() * 3) | 0)) % Math.max(1, ITEMS.length), caught: k !== MISS, seed: 40 + k };
+      if (d.caught) { d.x = nx; x = nx; }
+      drops.push(d);
+    }
+    var keys = [{ t: G0, x: 540 }].concat(drops.filter(function (d) { return d.caught; }).map(function (d) { return { t: d.c - 0.07, x: d.x }; }));
+    function hx(t) {
+      if (t <= keys[0].t) return keys[0].x;
+      for (var i = 0; i < keys.length - 1; i++) if (t < keys[i + 1].t) {
+        var u = Math.min(1, (t - keys[i].t) / (keys[i + 1].t - keys[i].t) * 1.3); u = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        return keys[i].x + (keys[i + 1].x - keys[i].x) * u;
+      }
+      return keys[keys.length - 1].x;
+    }
+    drops.forEach(function (d) { if (!d.caught) { var at = hx(d.c); d.x = at < 540 ? Math.min(MAXX, at + 520) : Math.max(MINX, at - 520); } });
+    var demoScore = drops.reduce(function (a, d) { return a + (d.caught ? (+ITEMS[d.k].points || 0) : 0); }, 0);
+
+    function view(t) {
+      var V0 = { now: t, items: [], pops: [], bursts: [], score: 0, lives: LIVES, lastCatch: -9, lastMiss: -9, hx: hx(t), left: SEC * Math.max(0, Math.min(1, 1 - (t - G0) / LEN)) };
+      var v1 = hx(t + 0.03), v0 = hx(t - 0.03); V0.tilt = Math.max(-9, Math.min(9, (v1 - v0) / 0.06 / 180));
+      drops.forEach(function (d) {
+        if (t < d.s) return;
+        var y = TOP_Y + V * (t - d.s), it = ITEMS[d.k];
+        if (d.caught && t >= d.c) {
+          V0.score += +it.points || 0; V0.lastCatch = Math.max(V0.lastCatch, d.c);
+          V0.pops.push({ t0: d.c, x: d.x, y: CATCH_Y - 170, pts: it.points, label: it.label });
+          V0.bursts.push({ t0: d.c, x: d.x, y: CATCH_Y - 10, s: 0.8, seed: d.seed });
+          var q = (t - d.c) / 0.14; if (q < 1) V0.items.push({ k: d.k, x: d.x + (hx(d.c) - d.x) * q, y: CATCH_Y + 30 * q, a: 1 - q, sc: 1 - 0.5 * q });
+          return;
+        }
+        var mY = GROUND - RAD * 0.5, mT = d.s + (mY - TOP_Y) / V;
+        if (!d.caught && t >= mT) { V0.lives -= 1; V0.lastMiss = mT; var f = (t - mT) / 0.55; if (f < 1) V0.items.push({ k: d.k, x: d.x, y: mY + 26 * f, a: 0.55 * (1 - f), sc: 1 - 0.1 * f }); return; }
+        V0.items.push({ k: d.k, x: d.x, y: y, a: Math.min(1, (y - TOP_Y) / 70), rot: Math.sin(t * 2 + d.seed) * 0.12 });
+      });
+      return V0;
+    }
+
+    gsap.set(cur, { xPercent: -50, yPercent: -50, x: 880, y: 1780 });
+    function tap(t) {
+      tl.to(cur, { scale: 0.82, duration: 0.1, ease: 'power2.out' }, t).to(cur, { scale: 1, duration: 0.35, ease: 'expo.out' }, t + 0.1)
+        .fromTo('#rip', { opacity: 0.9, scale: 0.5 }, { opacity: 0, scale: 2.1, duration: 0.6, ease: 'power2.out', immediateRender: false }, t);
+    }
+    var sb = $('startBtn'), sbx = sb.offsetLeft + sb.offsetWidth / 2 + 120, sby = sb.offsetTop + sb.offsetHeight / 2;
+    tl.add(revealStart(), 0)
+      .to('#sChar', { y: -12, duration: 1.3, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 1.2)
+      .fromTo(cur, { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.5 }, 1.2)
+      .to(cur, { x: sbx, y: sby, duration: 0.6, ease: 'power3.inOut' }, 1.4);
+    tap(2.05);
+    tl.add(enterPlay(), 2.2)
+      .to(cur, { autoAlpha: 0, duration: 0.3 }, 2.4)
+      .fromTo('#drag', { opacity: 0 }, { opacity: 1, duration: 0.4 }, G0 - 0.2)
+      .to('#drag', { opacity: 0, duration: 0.3 }, G1 - 0.1);
+    tl.add(revealEnd(demoScore, demoScore, false), G1);
+    var cta = $('ctaBtn');
+    tl.set(cur, { x: 900, y: 1820 }, G1 + 1.5)
+      .to(cur, { autoAlpha: 1, duration: 0.4 }, G1 + 1.9)
+      .to(cur, { x: cta.offsetLeft + cta.offsetWidth / 2 + 150, y: cta.offsetTop + cta.offsetHeight / 2, duration: 0.7, ease: 'power3.inOut' }, G1 + 2.0)
+      .to(cur, { autoAlpha: 0, duration: 0.5 }, G1 + 2.9)
+      .to({}, { duration: 0.1 }, G1 + 3.3);
+    MP.onSeek(function (t) {
+      if (t < G0 - 0.5) { draw({ now: t, items: [], pops: [], bursts: [], score: 0, lives: LIVES, lastCatch: -9, lastMiss: -9, hx: 540, tilt: 0, left: SEC }); return; }
+      var V0 = view(Math.min(t, G1));
+      V0.now = t; if (t > G1) { V0.items = []; }
+      draw(V0);
+      gsap.set('#drag', { x: V0.hx, y: 1846 });
+    });
+    return tl;
+  }
+
+  // ======================= the REAL game: a person plays it =======================
+  function play() {
+    gsap.set('.screen', { autoAlpha: 0 });
+    var KEY = 'mp-catch-best:' + (D.brandEn || D.brand || ''), R = MP.rand((Date.now() % 100000) + 7);
+    var G = { mode: 'start', t: 0, items: [], pops: [], bursts: [], score: 0, lives: LIVES, x: 540, tx: 540, lastCatch: -9, lastMiss: -9, next: 0.5, vx: 0, keys: {} };
+    var now = function () { return performance.now() / 1000; }, last = now();
+    revealStart();
+    draw({ now: 0, items: [], pops: [], bursts: [], score: 0, lives: LIVES, lastCatch: -9, lastMiss: -9, hx: 540, tilt: 0, left: SEC });
+    function best() { try { return +localStorage.getItem(KEY) || 0; } catch (e) { return 0; } }
+    function start() {
+      if (G.mode === 'play' || G.mode === 'enter') return;
+      var from = G.mode;
+      G.mode = 'enter'; G.t = 0; G.items = []; G.pops = []; G.bursts = []; G.score = 0; G.lives = LIVES; G.x = G.tx = 540; G.lastCatch = G.lastMiss = -9; G.next = 0.6;
+      if (from === 'end') { gsap.to('#sEnd', { autoAlpha: 0, y: -50, duration: 0.4, ease: 'power2.in' }); gsap.delayedCall(0.2, function () { gsap.set('#sStart', { autoAlpha: 0 }); enterPlay(); }); }
+      else enterPlay();
+      gsap.delayedCall(from === 'end' ? 1.2 : 1.0, function () { G.mode = 'play'; last = now(); });
+    }
+    function end() {
+      G.mode = 'end'; G.endAt = now();
+      var b = best(); if (G.score > b) { b = G.score; try { localStorage.setItem(KEY, String(b)); } catch (e) {} }
+      revealEnd(G.score, b, G.lives <= 0);
+    }
+    function step(dt) {
+      G.t += dt;
+      // move: the finger or the mouse sets a target, the arrow keys push it
+      // keys: a fixed speed in px per second (one dt); finger and mouse: eased toward the target
+      var px = G.x, kv = (G.keys.right ? 1 : 0) - (G.keys.left ? 1 : 0);
+      if (kv) { G.x = clampX(G.x + kv * KEY_SPEED * dt); G.tx = G.x; }
+      else G.x = clampX(G.x + (G.tx - G.x) * Math.min(1, dt * 16));
+      G.vx = (G.x - px) / Math.max(dt, 1e-3);
+      // new products fall faster as the round goes on
+      if (G.t >= G.next) {
+        var k = (R() * ITEMS.length) | 0;
+        G.items.push({ k: k, x: MINX + R() * (MAXX - MINX), y: TOP_Y, v: 760 + G.t * 14 + R() * 140, rot0: R() * 6, state: 'fall', t: 0 });
+        G.next = G.t + Math.max(0.48, 0.95 - G.t * 0.016) + R() * 0.25;
+      }
+      var T = G.t;
+      for (var i = G.items.length - 1; i >= 0; i--) {
+        var it = G.items[i];
+        if (it.state === 'fall') {
+          var py = it.y; it.y += it.v * dt;
+          if (py < CATCH_Y && it.y >= CATCH_Y && Math.abs(it.x - G.x) < REACH) {
+            var pts = +ITEMS[it.k].points || 0; G.score += pts; G.lastCatch = T; it.state = 'caught'; it.t = T; it.cx = G.x;
+            G.pops.push({ t0: T, x: it.x, y: CATCH_Y - 170, pts: pts, label: ITEMS[it.k].label });
+            G.bursts.push({ t0: T, x: it.x, y: CATCH_Y - 10, s: 0.8, seed: ((T * 1000) | 0) % 997 + 1 });
+          } else if (it.y >= GROUND - RAD * 0.5) { it.state = 'miss'; it.t = T; G.lives -= 1; G.lastMiss = T; }
+        } else if (T - it.t > 0.6) G.items.splice(i, 1);
+      }
+      if (G.pops.length > 6) G.pops.splice(0, G.pops.length - 6);
+      if (G.bursts.length > 6) G.bursts.splice(0, G.bursts.length - 6);
+      if (G.lives <= 0 || G.t >= SEC) end();
+    }
+    function view() {
+      var T = G.t, items = G.items.map(function (it) {
+        if (it.state === 'caught') { var q = Math.min(1, (T - it.t) / 0.14); return { k: it.k, x: it.x + (G.x - it.x) * q, y: CATCH_Y + 30 * q, a: 1 - q, sc: 1 - 0.5 * q }; }
+        if (it.state === 'miss') { var f = Math.min(1, (T - it.t) / 0.55); return { k: it.k, x: it.x, y: GROUND - RAD * 0.5 + 26 * f, a: 0.55 * (1 - f), sc: 1 - 0.1 * f }; }
+        return { k: it.k, x: it.x, y: it.y, a: Math.min(1, (it.y - TOP_Y) / 70), rot: Math.sin(T * 2 + it.rot0) * 0.12 };
+      });
+      return { now: T, items: items, pops: G.pops, bursts: G.bursts, score: G.score, lives: Math.max(0, G.lives), lastCatch: G.lastCatch, lastMiss: G.lastMiss, hx: G.x, tilt: Math.max(-9, Math.min(9, G.vx / 180)), left: SEC - Math.min(SEC, T) };
+    }
+    // input: drag or touch anywhere, the mouse, the arrow keys (or A / D)
+    function sx(e) { var r = stage.getBoundingClientRect(); return (e.clientX - r.left) * 1080 / r.width; }
+    // one finger steers: the first pointer down owns the drag until it lifts; a second finger is ignored
+    var active = null, playing = function () { return G.mode === 'play' || G.mode === 'enter'; };
+    stage.addEventListener('pointerdown', function (e) {
+      if (!playing() || active !== null) return;
+      active = e.pointerId; try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      G.tx = clampX(sx(e));
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!playing()) return;
+      if (e.pointerId === active || (active === null && e.pointerType === 'mouse')) G.tx = clampX(sx(e));
+    });
+    function lift(e) { if (e.pointerId !== active) return; try { stage.releasePointerCapture(e.pointerId); } catch (err) {} active = null; }
+    stage.addEventListener('pointerup', lift);
+    stage.addEventListener('pointercancel', lift);
+    stage.addEventListener('lostpointercapture', lift);
+    addEventListener('keydown', function (e) {
+      var k = e.key.toLowerCase();
+      if (k === 'arrowleft' || k === 'a') { G.keys.left = true; e.preventDefault(); }
+      if (k === 'arrowright' || k === 'd') { G.keys.right = true; e.preventDefault(); }
+      if ((k === 'enter' || k === ' ') && (G.mode === 'start' || G.mode === 'end')) { e.preventDefault(); start(); }
+    });
+    addEventListener('keyup', function (e) { var k = e.key.toLowerCase(); if (k === 'arrowleft' || k === 'a') G.keys.left = false; if (k === 'arrowright' || k === 'd') G.keys.right = false; });
+    $('startBtn').addEventListener('click', start);
+    $('againBtn').addEventListener('click', start);
+    (function loop() {
+      var t = now(), dt = Math.min(0.05, t - last); last = t;
+      if (G.mode === 'play') step(dt);
+      if (G.mode === 'play' || G.mode === 'enter') { draw(view()); }
+      else if (G.mode === 'end') { var V0 = view(); V0.items = []; V0.now = G.t + (t - G.endAt); draw(V0); }
+      requestAnimationFrame(loop);
+    })();
+    window.__catch = G; // for tests and the curious: the live game's state
+  }
+
+  prep().then(function () {
+    MP.ready({ timeline: DEMO ? demo() : gsap.timeline({ paused: true }), hold: 1.2, stills: [{ t: 99, name: 'score' }], play: play });
+  });
+})();
+</script>
+</body>
+</html>

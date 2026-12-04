@@ -25,6 +25,7 @@ No file in this repository is copied from another project. Every library below i
 - The Lottie files in `catalog/lottie/` are plain shape layers written by our own generator (`tools/make-lottie.mjs`). CC0.
 - The Remotion compositions in `catalog/remotion/` are our own components. MIT. They need Remotion to run.
 - `runtime/three/` is the scene runtime of our own connect-ai-three 0.2.0 (CONNECT AI LAB, MIT; the lessons 6-7 kit): `createStage(spec).render(t)`, objects, materials, looks, camera motions, and its glTF, 3D text and brand adapters. It imports three.js from `node_modules`; three.js itself is not in this repository. Its six typeface files are glyph subsets of Pretendard (Kil Hyung-jin) and Cormorant Garamond (The Cormorant Project Authors) under the SIL Open Font License 1.1, as in connect-ai-three.
+- The recipes in `recipes/` are written by us (MIT). The community works they learned from are credited in each `recipe.json` (`credits`) and in the `CREDITS.md` that `make` writes. One recipe adapts code under a licence that allows it: `recipes/photo/poly-collage/` follows the low-poly model method of run58669-maker/lowpoly-photo-collage (Unlicense, https://github.com/run58669-maker/lowpoly-photo-collage, shared on X by @QQAI2778): the superquadric body, sphere and lathe generators, the face ray-cast onto the surface and the one-crop-per-part texture rule, rewritten for a 2D canvas. No three.js file is copied into it.
 - The blocks in `catalog/vis/` and `catalog/three/` are written by us (MIT). The fragment shaders, the 3D charts, the neural network and the transitions are our own code.
 
 ## Dependencies
@@ -66,6 +67,9 @@ Your `out/deck` and `out/site` folders contain copies of the libraries your stor
 - `examples/media/person.svg` and `examples/media/person.mp4` are a drawn stand-in for a person on camera, made by us. CC0. No real person is in the npm package.
 - `examples/media/croissant.glb` is the Poly Haven croissant model (croissant, 2k textures packed at 1024 px into one glTF binary). CC0 (polyhaven.com/license).
 - `examples/media/photo-croissant.jpg`, `photo-cake.jpg`, `photo-tea.jpg` and `photo-table.jpg` are our own Blender Cycles renders of Poly Haven models (croissant, carrot_cake, tea_set_01, coffee_table_round_01) lit by the Poly Haven HDRI brown_photostudio_02. Models and HDRI are CC0 (polyhaven.com/license); the renders are CC0 too.
+- The recipes `photo/*`, `character/mascot` and `game/*` carry copies of those four photos in their own `media/` folders, so a recipe folder works on its own. CC0, as above.
+- `recipes/photo/cutout/media/croissant-cut.png` is our own three.js render of the Poly Haven croissant model on a transparent background. CC0.
+- 온이, the bread-bun character in `character/mascot`, `game/quiz`, `game/catch` and `photo/poly-collage`, and every other picture in the recipes is drawn in code by us. CC0. The motion of the character recipe ports the ideas of our own earlier Remotion scenes (a props-driven character rig, a beat sheet of walk in, raise an arm, a card pops up, joy); no picture from them is in the kit.
 - The demo videos and pictures in `docs/` (repository only) show the author. They are there with his permission, to show the kit working. They are not licensed for reuse.
 
 ## Fonts

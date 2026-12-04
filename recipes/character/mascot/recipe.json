@@ -1,0 +1,92 @@
+{
+  "id": "character/mascot",
+  "lane": "character",
+  "order": 25,
+  "title": "Character mascot",
+  "titleKo": "브랜드 캐릭터",
+  "what": "Your brand character walks in, waves and talks: its mouth opens on every letter of a speech bubble that types your lines, it blinks, turns and points at a card that pops up (your product photo with name and price, or one big number), jumps for joy, and ends on a calm brand card. Draws the bread-bun 온이 in code, or moves your own character png. Reels, Shorts, Stories 9:16.",
+  "whatKo": "우리 브랜드 캐릭터가 걸어 들어와 손을 흔들고 말해요. 말풍선 글자가 한 자씩 찍힐 때마다 입이 열리고, 눈을 깜빡이고, 돌아서서 튀어나온 카드(내 상품 사진과 이름, 가격 또는 큰 숫자)를 가리키고, 기뻐서 폴짝 뛰고, 차분한 브랜드 카드로 끝나요. 코드로 그린 빵 캐릭터 온이, 또는 내 캐릭터 png를 그대로 움직여요. 릴스, 쇼츠, 스토리 9:16용이에요.",
+  "size": [
+    1080,
+    1920
+  ],
+  "outputs": [
+    "mp4",
+    "png"
+  ],
+  "say": "Make a 9:16 video where our character 온이 walks in, says [안녕하세요, 아침 오븐의 온이예요 / 아침 7시, 갓 구운 버터 향이 나요 / 오늘의 빵은 버터 크루아상이에요 / 지금 예약하면 따뜻하게 받아요], points at the card [media/photo-croissant.jpg, 버터 크루아상, 4,800원] and ends on [아침 오븐] with the button [예약 주문하기].",
+  "sayKo": "우리 캐릭터 [온이]가 걸어 들어와서 [안녕하세요, 아침 오븐의 온이예요 / 아침 7시, 갓 구운 버터 향이 나요 / 오늘의 빵은 버터 크루아상이에요 / 지금 예약하면 따뜻하게 받아요]라고 말하고, [media/photo-croissant.jpg] 사진 카드 [버터 크루아상] [4,800원]을 가리키고, [아침 오븐] [MORNING OVEN] 브랜드 카드와 [예약 주문하기] 버튼으로 끝나는 9:16 영상 만들어 줘.",
+  "data": [
+    "look",
+    "brand",
+    "brandEn",
+    "logo",
+    "tagline",
+    "character",
+    "lines",
+    "kicker",
+    "card",
+    "cta",
+    "sample"
+  ],
+  "tags": [
+    "character",
+    "mascot",
+    "brand character",
+    "talking character",
+    "speech bubble",
+    "typewriter",
+    "lip sync",
+    "blink",
+    "wave",
+    "point",
+    "product card",
+    "price",
+    "reels",
+    "shorts",
+    "story",
+    "9:16",
+    "shop promo",
+    "bakery",
+    "my character png",
+    "rig"
+  ],
+  "credits": [
+    {
+      "who": "@brandbuilder_bb (Threads)",
+      "what": "named text animations to ask for: the typewriter line in the speech bubble",
+      "url": "https://www.threads.com/@brandbuilder_bb/post/DgeMGcbFTvS",
+      "licence": "idea"
+    },
+    {
+      "who": "CONNECT AI LAB (AI Mentor Jay's own Remotion scenes)",
+      "what": "the props-driven mascot rig (walk, stride, look, armUp, wave, joy) and the beat sheet where the mascot raises its arm and its own card pops up; motion ideas only, every picture redrawn",
+      "url": "https://github.com/wonseokjung/connect-ai-slides-web",
+      "licence": "MIT (ours)"
+    },
+    {
+      "who": "Poly Haven (photo-croissant.jpg, our Blender render)",
+      "what": "the sample croissant photo: CC0 croissant model and brown_photostudio_02 HDRI",
+      "url": "https://polyhaven.com/license",
+      "licence": "CC0"
+    },
+    {
+      "who": "@fuckscales (X)",
+      "what": "a code-drawn cartoon short directed by a prompt (idea: every character part drawn in code; our own rig)",
+      "url": "https://x.com/fuckscales/status/2127430511857684982",
+      "licence": "idea"
+    },
+    {
+      "who": "@kevin_t_ngo (X)",
+      "what": "every frame and every character drawn in code (idea)",
+      "url": "https://x.com/kevin_t_ngo/status/2128653127729762324",
+      "licence": "idea"
+    },
+    {
+      "who": "@dextune (X), JDhruv14/line-art-animation",
+      "what": "a line-art character that walks, made in code (idea for the step cycle)",
+      "url": "https://github.com/JDhruv14/line-art-animation",
+      "licence": "MIT"
+    }
+  ]
+}

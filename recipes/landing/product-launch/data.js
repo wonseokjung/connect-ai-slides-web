@@ -1,5 +1,6 @@
 // Change only these words and numbers. Every one of them is yours: never put a number here that is not real.
 // The product itself is drawn in code (a dark glass bottle with a gold rim light), so no photo is needed.
+// Or show your own product photo instead: put it in media/ and write its name in photo (see below).
 window.DATA = {
   look: "dark",                          // "dark" (near black x gold) or "white" (white x gold accents x black)
   brand: "AURUM LAB",                    // your brand, top left and in the footer
@@ -8,6 +9,10 @@ window.DATA = {
   tagline: "한 방울로 피부 결이 달라져요",   // one line under the name
   launch: "2026.12.18",                  // launch date (the chip in the hero)
   launchLabel: "출시",                    // the word after the date
+  photo: "",                             // "" = the bottle drawn in code. Your product photo: put it in media/ and write its name here,
+                                         // e.g. "media/my-product.jpg" (framed with a gold hairline, slow Ken Burns, in the hero and the features)
+  photoPoints: [],                       // with a photo: where the 3 feature lines point, [x, y] from 0..1 of YOUR photo (left/top = 0),
+                                         // e.g. [[0.48, 0.42], [0.86, 0.52], [0.6, 0.63]]; the photo is cropped around their middle
   featureKicker: "WHY IT WORKS",         // small line above the rotating product
   features: [                            // exactly 3: each draws a gold line to a part of the product (cap, shoulder, body)
     { title: "한 방울 펌프", text: "매번 같은 양이 나와요" },

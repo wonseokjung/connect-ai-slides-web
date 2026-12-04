@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut-out card</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  .mp-stage { width: 1080px; height: 1350px; }
+  .layer { position: absolute; inset: 0; }
+  /* depth 0: a calm studio background (grain only here, never over the cut-out) */
+  .bg { position: absolute; inset: -40px; background:
+      radial-gradient(46% 34% at 50% 50%, rgba(214,137,42,0.20), transparent 72%),
+      radial-gradient(80% 50% at 50% 100%, rgba(235,226,210,0.06), transparent 70%),
+      linear-gradient(180deg, #0B0A08 0%, #14110D 62%, #0F0D0A 100%); }
+  .look-white .bg { background:
+      radial-gradient(46% 34% at 50% 50%, rgba(214,137,42,0.13), transparent 72%),
+      radial-gradient(80% 50% at 50% 100%, rgba(30,28,24,0.05), transparent 70%),
+      linear-gradient(180deg, #FFFFFF 0%, #F7F3EC 62%, #F1ECE3 100%); }
+
+  /* top line */
+  .kicker { position: absolute; top: 84px; left: 0; right: 0; text-align: center; font: 500 22px/1 var(--sans); letter-spacing: 0.46em; padding-left: 0.46em; color: var(--gold2); }
+  .kicker img { height: 54px; width: auto; display: inline-block; vertical-align: middle; }
+  .tagline { position: absolute; top: 130px; left: 80px; right: 80px; text-align: center; font: 300 36px/1.3 var(--sans); color: var(--ivory); letter-spacing: -0.01em; }
+  .tagline .t { display: inline-block; }
+
+  /* depth 1: the huge word, behind the subject */
+  .word { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; font-family: var(--serif); font-weight: 400; line-height: 1; letter-spacing: 0.01em; color: var(--ivory); }
+  .look-white .word { color: var(--ink); }
+  .word .ch { display: inline-block; }
+
+  /* depth 2: the subject (your cut-out) */
+  .subj { position: absolute; }
+  .subj img, .subj canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .subj img { filter: drop-shadow(0 26px 34px rgba(0,0,0,0.42)); }
+  .look-white .subj img { filter: drop-shadow(0 24px 30px rgba(60,40,18,0.22)); }
+  .subj canvas { mix-blend-mode: screen; pointer-events: none; }
+  .shadow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,0.55), rgba(0,0,0,0)); }
+  .look-white .shadow { background: radial-gradient(closest-side, rgba(70,48,20,0.28), rgba(70,48,20,0)); }
+  .br { position: absolute; width: 44px; height: 44px; border: 0 solid var(--gold); }
+  .br.tl { border-left-width: 2px; border-top-width: 2px; }
+  .br.tr { border-right-width: 2px; border-top-width: 2px; }
+  .br.bl { border-left-width: 2px; border-bottom-width: 2px; }
+  .br.brr { border-right-width: 2px; border-bottom-width: 2px; }
+
+  /* depth 3: labels with hairline leader lines */
+  svg.leads { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; overflow: visible; pointer-events: none; }
+  svg.leads .ld { fill: none; stroke: var(--gold); stroke-width: 1.6; }
+  svg.leads .ring { fill: none; stroke: #FFF7EA; stroke-width: 2; }
+  svg.leads .halo { fill: rgba(11,10,8,0.28); }
+  svg.leads .dot { fill: var(--gold); stroke: #FFF7EA; stroke-width: 1.5; }
+  .lab { position: absolute; }
+  .lab .hr { height: 1px; background: var(--gold); transform-origin: 0 50%; }
+  .lab .i { margin-top: 18px; font: 500 20px/1 var(--mono); letter-spacing: 0.22em; color: var(--gold2); }
+  .lab h3 { margin: 12px 0 0; font: 500 36px/1.2 var(--sans); letter-spacing: -0.01em; color: var(--ink); }
+  .lab p { margin: 8px 0 0; font: 500 21px/1.2 var(--sans); letter-spacing: 0.2em; color: var(--dim); }
+
+  /* the price line at the end */
+  .rule { position: absolute; left: 80px; right: 80px; top: 1146px; height: 1px; background: var(--line); transform-origin: 0 50%; }
+  .buy { position: absolute; left: 80px; right: 80px; top: 1176px; height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+  .buy .who { min-width: 0; }
+  .buy .prod { font: 500 40px/1.15 var(--sans); color: var(--ink); letter-spacing: -0.01em; }
+  .buy .brand { margin-top: 10px; font: 400 22px/1 var(--sans); letter-spacing: 0.08em; color: var(--dim); }
+  .buy .right { display: flex; align-items: center; gap: 30px; flex: none; }
+  .buy .was { font: 400 26px/1 var(--sans); color: var(--dim); text-decoration: line-through; text-decoration-color: var(--gold); }
+  .buy .price { font-family: var(--serif); font-size: 72px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .cta { position: relative; overflow: hidden; padding: 20px 34px; border: 1.5px solid var(--gold); border-radius: 999px; font: 500 28px/1 var(--sans); color: var(--ink); white-space: nowrap; }
+  .cta .shine { position: absolute; top: 0; bottom: 0; left: 0; width: 45%; background: linear-gradient(100deg, transparent, rgba(242,180,90,0.42), transparent); }
+  .cta span { position: relative; }
+</style>
+</head>
+<body class="mp-fixed">
+<div class="mp-stage" id="stage">
+  <div class="layer" id="pBg"><div class="bg mp-grain" id="bg"></div></div>
+  <div class="layer" id="pWord"><div class="word" id="word"></div></div>
+  <div class="layer" id="pSubj">
+    <div class="shadow" id="shadow"></div>
+    <div class="subj" id="subj"><img id="cut" alt=""><canvas id="sheen"></canvas></div>
+    <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br brr"></i>
+  </div>
+  <div class="layer" id="pLab"><svg class="leads" id="leads" viewBox="0 0 1080 1350"></svg><div id="labs"></div></div>
+  <div class="kicker" id="kicker"></div>
+  <div class="tagline" id="tagline"></div>
+  <div class="rule" id="rule"></div>
+  <div class="buy" id="buy">
+    <div class="who"><div class="prod" id="prod"></div><div class="brand" id="brand"></div></div>
+    <div class="right"><span class="was" id="was"></span><span class="price num" id="price"></span><span class="cta" id="cta"><i class="shine" id="shine"></i><span id="ctaT"></span></span></div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+  var D = window.DATA, MP = window.MotionPage, esc = MP.esc, $ = function (id) { return document.getElementById(id); };
+  if (D.look === 'white') document.body.classList.add('look-white');
+  var W = 1080, H = 1350, SIDE = 80;
+
+  // words from DATA
+  $('kicker').innerHTML = D.logo ? '<img id="logo" src="' + esc(D.logo) + '" alt="' + esc(D.brandEn || D.brand) + '">' : esc(D.brandEn || D.brand);
+  $('tagline').innerHTML = String(D.tagline || '').split(' ').map(function (w) { return '<span class="t">' + esc(w) + '</span>'; }).join(' ');
+  $('word').innerHTML = Array.from(String(D.word || D.brandEn || '')).map(function (c) { return c === ' ' ? ' ' : '<span class="ch">' + esc(c) + '</span>'; }).join('');
+  $('prod').textContent = D.product || ''; $('brand').textContent = D.brand || '';
+  $('was').textContent = D.was || ''; if (!D.was) $('was').style.display = 'none';
+  $('price').textContent = D.price || ''; $('ctaT').textContent = D.cta || ''; if (!D.cta) $('cta').style.display = 'none';
+  if (D.sample) { var s = document.createElement('div'); s.className = 'mp-sample'; s.textContent = 'SAMPLE'; $('stage').appendChild(s); }
+  var PTS = (D.points || []).slice(0, 3);
+
+  var img = $('cut'); img.src = D.cutout;
+  var imgOk = false;   // false when the cut-out did not load: the page still plays, without the picture and its light band
+  var waits = [document.fonts.ready, img.decode().then(function () { imgOk = img.naturalWidth > 0; }, function () { img.style.visibility = 'hidden'; MP.problem('the cut-out picture did not load: ' + D.cutout + ' (put it in media/ and check the name in data.js)'); })];
+  if (D.logo) waits.push($('logo').decode().catch(function () {}));
+  Promise.all(waits).then(build);
+
+  function build() {
+    // 1. place the subject: as big as fits an 800 x 540 box, standing on the floor line
+    var nw = img.naturalWidth || 1000, nh = img.naturalHeight || 600, FLOOR = 890;
+    var sc = Math.min(800 / nw, 540 / nh), iw = Math.round(nw * sc), ih = Math.round(nh * sc), il = Math.round((W - iw) / 2), it = FLOOR - ih;
+    var sj = $('subj'); sj.style.left = il + 'px'; sj.style.top = it + 'px'; sj.style.width = iw + 'px'; sj.style.height = ih + 'px';
+    var sh = $('shadow'); sh.style.left = (W / 2 - iw * 0.42) + 'px'; sh.style.width = (iw * 0.84) + 'px'; sh.style.top = (FLOOR - 26) + 'px'; sh.style.height = '56px';
+    // corner brackets around the subject (FocusBracket idea)
+    var pad = 26, bx0 = il - pad, by0 = it - pad, bx1 = il + iw + pad, by1 = FLOOR + pad;
+    var B = document.querySelectorAll('.br');
+    B[0].style.left = bx0 + 'px'; B[0].style.top = by0 + 'px';
+    B[1].style.left = (bx1 - 44) + 'px'; B[1].style.top = by0 + 'px';
+    B[2].style.left = bx0 + 'px'; B[2].style.top = (by1 - 44) + 'px';
+    B[3].style.left = (bx1 - 44) + 'px'; B[3].style.top = (by1 - 44) + 'px';
+
+    // 2. the huge word: as wide as the card allows, its centre where the subject's top half is, so the subject covers part of it
+    var wd = $('word'), fs = 300; wd.style.fontSize = fs + 'px';
+    fs = Math.floor(fs * Math.min(1, 940 / Math.max(1, wd.scrollWidth))); fs = Math.min(fs, 260); wd.style.fontSize = fs + 'px';
+    // the caps sit so the top of the subject covers about their lower third (more of a tall subject, like a person)
+    var wordMid = Math.max(320, Math.min(it - fs * 0.06, 470));
+    wd.style.top = Math.round(wordMid - fs * 0.5) + 'px';
+
+    // 3. labels: one column each, in a row under the subject, sorted left to right by where they point
+    var n = PTS.length, GAP = 40, colW = n ? (W - SIDE * 2 - GAP * (n - 1)) / n : 0, LT = 950;
+    var order = PTS.map(function (p, i) { return i; }).sort(function (a, b) { return ((PTS[a].at || [0.5])[0]) - ((PTS[b].at || [0.5])[0]); });
+    var A = [];
+    $('labs').innerHTML = order.map(function (k, c) {
+      var p = PTS[k], x = SIDE + c * (colW + GAP);
+      A.push({ ax: il + (p.at ? p.at[0] : 0.5) * iw, ay: it + (p.at ? p.at[1] : 0.5) * ih, x0: x, x1: x + colW, y: LT, ring: { v: 0 }, line: { v: 0 } });
+      return '<div class="lab" id="lab' + c + '" style="left:' + x + 'px;top:' + LT + 'px;width:' + colW + 'px"><div class="hr"></div><div class="i num">' + ('0' + (c + 1)).slice(-2) + '</div><h3>' + esc(p.title) + '</h3>' + (p.text ? '<p>' + esc(p.text) + '</p>' : '') + '</div>';
+    }).join('');
+
+    // 4. the timeline
+    var END = 7.9;
+    var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+    // slight parallax: background, word, subject and labels drift by different amounts (near = more)
+    // (they come to rest on the grid together, so the end hold is calm and everything lines up)
+    tl.fromTo('#pBg', { x: 16, scale: 1.06 }, { x: 0, scale: 1.0, duration: END, ease: 'power2.out' }, 0)
+      .fromTo('#pWord', { x: 70 }, { x: 0, duration: END, ease: 'power2.out' }, 0)
+      .fromTo('#pSubj', { x: -30, y: 12 }, { x: 0, y: 0, duration: END, ease: 'power2.out' }, 0)
+      .fromTo('#pLab', { x: -48 }, { x: 0, duration: END, ease: 'power2.out' }, 0)
+      .from('#bg', { opacity: 0, duration: 1.4, ease: 'power2.inOut' }, 0)
+      .from('#kicker', { opacity: 0, letterSpacing: '0.8em', duration: 1.1 }, 0.15)
+      .from('#tagline .t', { opacity: 0, y: 18, filter: 'blur(6px)', duration: 0.8, stagger: 0.07 }, 0.4)
+      // the word slides in behind
+      .from('#word', { x: 260, duration: 1.6, ease: 'expo.out' }, 0.7)
+      .from('#word .ch', { opacity: 0, x: 90, filter: 'blur(10px)', duration: 1.2, stagger: 0.05, ease: 'expo.out' }, 0.7)
+      // the subject rises onto the floor
+      .from('#subj', { y: 90, opacity: 0, scale: 0.94, filter: 'blur(14px)', transformOrigin: '50% 100%', duration: 1.4, ease: 'expo.out' }, 1.25)
+      .from('#shadow', { opacity: 0, scaleX: 0.5, duration: 1.2 }, 1.35)
+      // corner brackets close on it, then step back
+      .from('.br.tl', { x: -34, y: -34, opacity: 0, duration: 0.7 }, 1.7)
+      .from('.br.tr', { x: 34, y: -34, opacity: 0, duration: 0.7 }, 1.7)
+      .from('.br.bl', { x: -34, y: 34, opacity: 0, duration: 0.7 }, 1.7)
+      .from('.br.brr', { x: 34, y: 34, opacity: 0, duration: 0.7 }, 1.7)
+      .to('.br', { opacity: 0, duration: 0.6, ease: 'power2.in' }, 2.55);
+    var sheen = { v: 0 };
+    tl.to(sheen, { v: 1, duration: 1.3, ease: 'power2.inOut' }, 2.3);
+    // labels: ring on the spot, hairline draws down, the label rises
+    A.forEach(function (a, c) {
+      var t0 = 2.75 + c * 0.75;
+      tl.to(a.ring, { v: 1, duration: 0.45, ease: 'back.out(2)' }, t0)
+        .to(a.line, { v: 1, duration: 0.7, ease: 'power2.inOut' }, t0 + 0.12)
+        .from('#lab' + c + ' .hr', { scaleX: 0, duration: 0.6, ease: 'expo.out' }, t0 + 0.55)
+        .from('#lab' + c + ' > :not(.hr)', { opacity: 0, y: 18, duration: 0.6, stagger: 0.07 }, t0 + 0.6);
+    });
+    // the price line
+    var tp = 2.75 + n * 0.75 + 0.5;
+    tl.from('#rule', { scaleX: 0, duration: 0.9, ease: 'expo.out' }, tp)
+      .from('#buy .who > *', { opacity: 0, y: 20, duration: 0.7, stagger: 0.08 }, tp + 0.15)
+      .from('#was', { opacity: 0, duration: 0.5 }, tp + 0.3)
+      .from('#price', { opacity: 0, y: 20, filter: 'blur(6px)', duration: 0.7 }, tp + 0.3)
+      .from('#cta', { opacity: 0, x: 24, duration: 0.7 }, tp + 0.5)
+      .fromTo('#shine', { xPercent: -130 }, { xPercent: 260, duration: 0.9, ease: 'power2.inOut' }, tp + 1.0);
+    var m = String(D.price || '').match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/);
+    if (m) { var num = Number(m[2].replace(/,/g, '')), dec = (m[2].split('.')[1] || '').length; tl.add(MP.count($('price'), 0, num, 1.1, { prefix: m[1], suffix: m[3], decimals: dec, ease: 'expo.out' }), tp + 0.3); }
+    tl.to({}, { duration: Math.max(0, END - tl.duration()) });
+
+    // leader lines and rings: a pure function of time (they follow the subject and the labels, which drift differently)
+    var svg = $('leads'), NS = 'http://www.w3.org/2000/svg';
+    var G = A.map(function () {
+      var g = document.createElementNS(NS, 'g');
+      g.innerHTML = '<path class="ld"/><circle class="halo"/><circle class="ring"/><circle class="dot"/>';
+      svg.appendChild(g); return g;
+    });
+    function part(pts, f) {   // the first f (0..1) of a polyline, as a path
+      var L = 0, seg = [];
+      for (var i = 1; i < pts.length; i++) { var d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d; }
+      var want = L * f, out = 'M' + pts[0][0] + ',' + pts[0][1];
+      for (var j = 1; j < pts.length && want > 0; j++) {
+        var k = Math.min(1, want / (seg[j - 1] || 1));
+        out += ' L' + (pts[j - 1][0] + (pts[j][0] - pts[j - 1][0]) * k) + ',' + (pts[j - 1][1] + (pts[j][1] - pts[j - 1][1]) * k);
+        want -= seg[j - 1];
+      }
+      return out;
+    }
+    var cv = $('sheen'), cx = cv.getContext('2d'); cv.width = iw; cv.height = ih;
+    MP.onSeek(function () {
+      var sx = gsap.getProperty('#pSubj', 'x'), sy = gsap.getProperty('#pSubj', 'y'), lx = gsap.getProperty('#pLab', 'x');
+      A.forEach(function (a, c) {
+        // in label-layer coordinates
+        var ax = a.ax + sx - lx, ay = a.ay + sy, ey = a.y, dx = Math.max(a.x0 + 1, Math.min(a.x1 - 1, ax));
+        var pts = [[ax, ay + 15], [ax, ey]]; if (Math.abs(dx - ax) > 1) pts.push([dx, ey]);
+        var g = G[c].children, r = a.ring.v, f = a.line.v;
+        g[0].setAttribute('d', f > 0.001 ? part(pts, f) : 'M0,0'); g[0].style.opacity = f > 0.001 ? 1 : 0;
+        g[1].setAttribute('cx', ax); g[1].setAttribute('cy', ay); g[1].setAttribute('r', 22 * r); g[1].style.opacity = r;
+        g[2].setAttribute('cx', ax); g[2].setAttribute('cy', ay); g[2].setAttribute('r', 15 * r); g[2].style.opacity = r;
+        g[3].setAttribute('cx', ax); g[3].setAttribute('cy', ay); g[3].setAttribute('r', 5 * Math.min(1, r * 1.4)); g[3].style.opacity = r;
+      });
+      // one soft band of light across the cut-out only (masked by its own transparency)
+      cx.clearRect(0, 0, iw, ih);
+      var v = sheen.v; if (!imgOk || v <= 0 || v >= 1) return;
+      cx.globalCompositeOperation = 'source-over'; cx.drawImage(img, 0, 0, iw, ih);
+      cx.globalCompositeOperation = 'source-in';
+      var x = -iw * 0.4 + v * iw * 1.8, gr = cx.createLinearGradient(x - iw * 0.22, 0, x + iw * 0.22, ih * 0.25);
+      gr.addColorStop(0, 'rgba(255,236,200,0)'); gr.addColorStop(0.5, 'rgba(255,236,200,0.5)'); gr.addColorStop(1, 'rgba(255,236,200,0)');
+      cx.fillStyle = gr; cx.fillRect(0, 0, iw, ih);
+      cx.globalCompositeOperation = 'source-over';
+    });
+    MP.ready({ timeline: tl, hold: 0.4, stills: [{ t: 99, name: 'card' }] });
+  }
+</script>
+</body>
+</html>

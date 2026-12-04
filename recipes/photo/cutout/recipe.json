@@ -1,0 +1,78 @@
+{
+  "id": "photo/cutout",
+  "lane": "photo",
+  "order": 24,
+  "title": "Cut-out product card",
+  "titleKo": "누끼 제품 카드",
+  "what": "Your cut-out (a png with a transparent background: your product, or a person you photographed) stands on a calm studio floor. A huge word slides in BEHIND it, gold corner brackets close on it, one soft band of light passes over it, then small labels with hairline leader lines point at its parts. Background, word, subject and labels drift at different depths (slight parallax). The price line and the button land at the end, then a calm hold. Instagram 4:5, mp4 and png.",
+  "whatKo": "배경을 지운 내 사진(투명 배경 png: 내 제품, 또는 내가 찍은 사람)이 차분한 스튜디오 바닥 위에 서요. 아주 큰 단어가 그 뒤로 미끄러져 들어오고, 금색 모서리 괄호가 피사체를 잡았다가 물러나고, 부드러운 빛 한 줄이 지나가요. 이어서 가는 선이 그어지며 작은 이름표가 제품의 각 부분을 가리켜요. 배경, 단어, 피사체, 이름표가 서로 다른 깊이로 천천히 움직여요(살짝 시차). 마지막에 가격과 버튼이 내려앉고 차분하게 멈춰요. 인스타 4:5, mp4와 png로 저장해요.",
+  "size": [
+    1080,
+    1350
+  ],
+  "outputs": [
+    "mp4",
+    "png"
+  ],
+  "say": "Make a card with my croissant cut-out, a huge CROISSANT word behind it, three labels pointing at its parts and the price at the end.",
+  "sayKo": "아침 오븐 크루아상 누끼 사진으로 카드 만들어 줘. 뒤에 큰 CROISSANT 글자, 빵을 가리키는 이름표 세 개, 마지막에 가격과 예약 버튼.",
+  "data": [
+    "look",
+    "brand",
+    "brandEn",
+    "logo",
+    "word",
+    "cutout",
+    "tagline",
+    "points",
+    "product",
+    "price",
+    "was",
+    "cta",
+    "sample"
+  ],
+  "tags": [
+    "cutout",
+    "cut-out",
+    "transparent png",
+    "remove background",
+    "product photo",
+    "product card",
+    "text behind subject",
+    "text behind object",
+    "depth",
+    "parallax",
+    "callout",
+    "labels",
+    "leader lines",
+    "annotation",
+    "hotspot",
+    "instagram",
+    "4:5",
+    "shop",
+    "bakery",
+    "price",
+    "magazine cover",
+    "person cutout"
+  ],
+  "credits": [
+    {
+      "who": "CONNECT AI LAB",
+      "what": "motion ideas ported from our past Remotion scenes: CoexistStage (back layer, cut-out, front layer: text behind the person), PointerCallout (ring and dot on the spot, a hairline to the label), FocusBracket (corner brackets that close in)",
+      "url": "https://github.com/wonseokjung/connect-ai-slides-web",
+      "licence": "MIT, our own code"
+    },
+    {
+      "who": "@Voxyz_ai (X)",
+      "what": "name the motions in your prompt: stagger, parallax, split text, sticky...",
+      "url": "https://x.com/Voxyz_ai/status/2127145576324055501",
+      "licence": "idea"
+    },
+    {
+      "who": "Poly Haven",
+      "what": "croissant model; the sample cut-out media/croissant-cut.png is our three.js render of it",
+      "url": "https://polyhaven.com/a/croissant",
+      "licence": "CC0"
+    }
+  ]
+}

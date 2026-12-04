@@ -1,0 +1,20 @@
+{
+  "id": "photo/device-frame",
+  "lane": "photo",
+  "order": 22,
+  "title": "Photos in a laptop and a phone",
+  "titleKo": "노트북과 폰 속 내 사진",
+  "what": "Your own photos or screenshots (3 to 4) inside a laptop and a phone drawn in code: dark glass, hairline edges, a gold hairline on the laptop's front edge, one soft long shadow. Each photo moves slowly inside both screens (Ken Burns), the next one wipes in behind a gold edge (the laptop sideways, the phone a beat later from the bottom), its caption rises word by word with one gold word, gold corner brackets draw in around the devices, and it ends calm on your line, the price counting up and a booking pill. 16:9 for a YouTube intro, a slide or a site header. Dark and white looks.",
+  "whatKo": "내 사진이나 화면 캡처 3~4장을 코드로 그린 노트북과 폰 화면에 담아요. 어두운 유리, 가는 테두리, 노트북 앞쪽의 금색 실선, 길고 부드러운 그림자예요. 사진은 두 화면 안에서 천천히 움직이고(켄 번스), 다음 사진은 금색 선을 따라 밀려 들어와요(노트북은 옆으로, 폰은 한 박자 늦게 아래에서 위로). 사진마다 설명이 한 단어씩 떠오르고 한 단어는 금색이에요. 금색 모서리 괄호가 그려지고, 마지막엔 내 한 줄과 올라가는 가격, 예약 버튼으로 차분히 끝나요. 유튜브 인트로, 발표 슬라이드, 홈페이지 첫 화면용 16:9예요. 어두운 룩과 흰 룩이 있어요.",
+  "size": [1920, 1080],
+  "outputs": ["mp4", "png"],
+  "say": "Put my 4 bakery photos in a laptop and a phone screen as a short 16:9 video: kicker FRESH FROM THE OVEN, title A day at Morning Oven, one caption per photo, and end on our line, the price 4,800 won and a Book now button. My photos are in the media folder.",
+  "sayKo": "[아침 오븐] 사진 4장을 노트북이랑 폰 화면에 담아서 16:9 영상으로 만들어 줘. 작은 영어 한 줄은 [FRESH FROM THE OVEN], 제목은 [아침 오븐의 하루], 사진 설명은 차례대로 [겹겹이 접은 버터 크루아상], [매일 굽는 당근 케이크], [따뜻한 차 한 잔과 함께], [창가 자리에서 천천히], 마지막은 [아침 7시, 갓 구운 버터 향], 가격 [4,800원], 버튼 [예약 주문하기]로 끝내 줘. 내 사진은 media 폴더에 넣었어.",
+  "data": ["look", "brand", "brandEn", "logo", "kicker", "title", "photos", "tagline", "price", "cta", "sample"],
+  "tags": ["device mockup", "laptop mockup", "phone mockup", "iphone frame", "macbook frame", "screenshot", "photo slideshow", "ken burns", "photos", "portfolio", "app showcase", "website showcase", "youtube intro", "16:9", "shop", "bakery", "cafe", "small business", "word by word", "wipe", "corner brackets"],
+  "credits": [
+    {"who": "@Voxyz_ai (X)", "what": "Name the motions: Ken Burns, stagger, split text, line animation and shine named in the prompt", "url": "https://x.com/Voxyz_ai/status/2127145576324055501", "licence": "idea"},
+    {"who": "@mengto (Threads)", "what": "motion skills for animating UI: device and screen motion as a showcase", "url": "https://www.threads.com/@mengto/post/DgAp5VbOucf", "licence": "idea"},
+    {"who": "Poly Haven (polyhaven.com)", "what": "croissant, carrot cake, tea set and table models and the studio HDRI behind the 4 sample photos (our Blender renders)", "url": "https://polyhaven.com/license", "licence": "CC0"}
+  ]
+}

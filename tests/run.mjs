@@ -446,6 +446,49 @@ await test('pptx parts: a measured line becomes runs in points, Pretendard / Hel
   assert.ok(/nodeType="interactiveSeq"/.test(click) && /cmd="togglePause"/.test(click) && /<p:video>/.test(click) && !/playFrom/.test(click) && !/mainSeq/.test(click), 'a clip that plays on a click still has its media node');
 });
 
+await test('recipes keep the contract: every key filled, data.js reads, one paused timeline, no own clock, no em dash or emoji', async () => {
+  const {listRecipes} = await import('../lib/recipes.mjs');
+  const vm = await import('node:vm');
+  const rs = listRecipes(); assert.ok(rs.length >= 26, 'recipes: ' + rs.length);
+  for (const r of rs) {
+    for (const k of ['id', 'lane', 'order', 'title', 'titleKo', 'what', 'whatKo', 'size', 'outputs', 'data', 'tags', 'credits']) assert.ok(r[k] != null && r[k] !== '', `${r.id}: ${k}`);
+    const ctx = {window: {}}; vm.runInNewContext(fs.readFileSync(path.join(r.dir, 'data.js'), 'utf8'), ctx);
+    assert.ok(ctx.window.DATA && ['dark', 'white'].includes(ctx.window.DATA.look), `${r.id}: data.js sets DATA.look`);
+    const html = fs.readFileSync(path.join(r.dir, 'index.html'), 'utf8'), data = fs.readFileSync(path.join(r.dir, 'data.js'), 'utf8');
+    assert.ok(/MotionPage\.ready\(|MP\.ready\(/.test(html), `${r.id}: calls MotionPage.ready`);
+    assert.ok(!/Math\.random\(|setInterval\(|repeat:\s*-1|@keyframes|https?:\/\/[^"' ]+\.(js|css)\b/.test(html), `${r.id}: no own clock, no CDN`);
+    assert.ok(!/[\u2014\u300C\u300D]|(?![\u00A9\u00AE\u2122])\p{Extended_Pictographic}/u.test(html + data), `${r.id}: no em dash, no corner brackets, no emoji`);
+    for (const m of new Set((data.match(/"media\/[^"]+"/g) || []).map((x) => x.slice(1, -1)))) if (!/my-|logo|내사진/.test(m)) assert.ok(fs.existsSync(path.join(r.dir, m)), `${r.id}: ${m} is in the recipe`);
+  }
+});
+
+await test('one: one content.js becomes a reel, a character video, a landing page, a game and deck.md; pack makes one html file', async () => {
+  const {one, pack, deckMarkdown} = await import('../lib/one.mjs');
+  const d = path.join(tmp('one'), 'shop');
+  const r = one(d);
+  for (const f of ['content.js', 'media/photo-croissant.jpg', 'reel/index.html', 'character/index.html', 'web/index.html', 'game/index.html', 'deck.md']) assert.ok(fs.existsSync(path.join(d, f)), f);
+  const vm = await import('node:vm');
+  const read = (f) => { const ctx = {window: {}}; vm.runInNewContext(fs.readFileSync(path.join(d, f), 'utf8'), ctx); return ctx.window.DATA; };
+  assert.equal(read('web/data.js').photo, 'media/photo-croissant.jpg'); assert.equal(read('web/data.js').name, r.content.product);
+  assert.equal(read('game/data.js').quiz.length, r.content.quiz.length); assert.equal(read('reel/data.js').photos.length, 4);
+  assert.equal(read('character/data.js').card.title, r.content.product);
+  assert.ok(fs.existsSync(path.join(d, 'game/media/photo-table.jpg')), 'the pictures each output names travel with it');
+  one(d);  // again: content.js stays, the outputs are made again from it
+  fs.appendFileSync(path.join(d, 'web/data.js'), '// my own change\n');
+  assert.throws(() => one(d), /changed these by hand.*web\/data\.js/, 'a hand change is never written over without --force');
+  one(d, {force: true});
+  assert.throws(() => one(d, {only: ['webb']}), /--only takes/);
+  fs.writeFileSync(path.join(d, 'content.js'), fs.readFileSync(path.join(d, 'content.js'), 'utf8').replace(/media\/photo-tea\.jpg(",\s+caption)/, 'media/gone.jpg$1'));
+  assert.throws(() => one(d), /gone\.jpg/, 'a missing picture is named');
+  const md = deckMarkdown(r.content); assert.ok(md.startsWith('# ' + r.content.product) && /!\[.*\]\(media\/photo-cake\.jpg\)/.test(md));
+  const k = pack(path.join(d, 'game'), path.join(d, 'game.html')), html = fs.readFileSync(k.out, 'utf8');
+  assert.ok(/data:image\/jpeg;base64,/.test(html) && !/<script src=|<link rel="stylesheet"/.test(html), 'everything is inside the one file');
+  assert.throws(() => pack(path.join(d, 'game'), path.join(d, 'game', 'x.html')), /next to the folder/);
+  fs.appendFileSync(path.join(d, 'game/data.js'), 'window.DATA.title = "a </SCRIPT> b";\n');
+  const h2 = fs.readFileSync(pack(path.join(d, 'game'), path.join(d, 'g2.html')).out, 'utf8');
+  assert.ok(h2.includes('a <\\/SCRIPT> b'), 'script text keeps its letters');
+});
+
 await test('the command line answers in sentences', () => {
   const run = (...a) => spawnSync(process.execPath, [path.join(KIT, 'bin', 'cli.mjs'), ...a], {encoding: 'utf8'});
   assert.equal(run('--version').stdout.trim(), JSON.parse(fs.readFileSync(path.join(KIT, 'package.json'), 'utf8')).version);

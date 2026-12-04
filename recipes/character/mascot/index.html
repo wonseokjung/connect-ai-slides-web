@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character mascot</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  .mp-stage { width: 1080px; height: 1920px; --acc: #D6892A; --bub: #16130F; --cardbg: #13110D; }
+  .look-white .mp-stage { --bub: #FFFFFF; --cardbg: #FFFFFF; }
+  .glow { position: absolute; left: 50%; top: 1200px; width: 1500px; height: 1500px; margin: -750px 0 0 -750px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(214,137,42,0.20), rgba(214,137,42,0.06) 55%, transparent 100%); }
+  .look-white .glow { background: radial-gradient(closest-side, rgba(214,137,42,0.10), rgba(214,137,42,0.03) 55%, transparent 100%); }
+  .floor { position: absolute; left: 90px; right: 90px; top: 1460px; height: 2px; background: linear-gradient(90deg, transparent, var(--line) 18%, var(--line) 82%, transparent); }
+  .floorglow { position: absolute; left: 50%; top: 1460px; width: 980px; height: 160px; margin-left: -490px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(214,137,42,0.10), transparent); transform: translateY(-50%); }
+  .look-white .floorglow { background: radial-gradient(closest-side, rgba(30,28,24,0.05), transparent); }
+
+  .top { position: absolute; top: 132px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 18px;
+    font: 600 24px/1 var(--sans); letter-spacing: 0.46em; color: var(--dim); padding-left: 0.46em; }
+  .top i { width: 9px; height: 9px; border-radius: 50%; background: var(--acc); display: block; }
+
+  /* the character: a box of 400 x 384 (svg units = css px before scale), anchored at its feet */
+  .char { position: absolute; left: 0; top: 0; width: 400px; height: 384px; transform-origin: 50% 100%; will-change: transform; }
+  /* a soft floor shadow drawn by a gradient (no blur filter, so every frame paints the same) */
+  .char .shadow { position: absolute; left: 60px; top: 362px; width: 280px; height: 44px; border-radius: 50%; transform-origin: 50% 50%;
+    background: radial-gradient(closest-side, rgba(0,0,0,0.55), rgba(0,0,0,0.28) 55%, rgba(0,0,0,0)); }
+  .look-white .char .shadow { background: radial-gradient(closest-side, rgba(60,40,20,0.30), rgba(60,40,20,0.12) 55%, rgba(60,40,20,0)); }
+  .char .pose { position: absolute; left: 0; top: 0; width: 400px; height: 384px; transform-origin: 50% 100%; }
+  .char .pose svg { position: absolute; left: 0; top: 0; overflow: visible; }
+  .char .pose img { position: absolute; left: 0; top: 0; width: 400px; height: 384px; object-fit: contain; object-position: 50% 100%; }
+  .char .spark { position: absolute; left: 0; top: 0; width: 400px; height: 384px; overflow: visible; }
+
+  /* speech bubbles */
+  .bubble { position: absolute; border-radius: 36px; background: var(--bub); border: 1.5px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,0.45); opacity: 0; }
+  .look-white .bubble { box-shadow: 0 24px 70px rgba(30,28,24,0.10); }
+  .bubble .tail { position: absolute; width: 30px; height: 30px; background: var(--bub); border: 1.5px solid var(--line); transform: rotate(45deg); }
+  .bubble .tailA { left: 50%; bottom: -16px; margin-left: -15px; border-top: 0; border-left: 0; }
+  .bubble .tailB { left: -16px; top: 50%; margin-top: -15px; border-top: 0; border-right: 0; }
+  .bubble .who { position: absolute; left: 48px; top: 36px; display: flex; align-items: center; gap: 12px; font: 600 24px/1 var(--sans); letter-spacing: 0.2em; color: var(--acc); }
+  .bubble .who i { width: 26px; height: 2px; background: var(--acc); display: block; }
+  .bubble .txt { position: absolute; left: 48px; right: 48px; top: 84px; bottom: 36px; }
+  .bubble .ln { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; font: 500 50px/1.34 var(--sans); letter-spacing: -0.02em; color: var(--ink); }
+  .bubble .ln > span { display: block; width: 100%; }
+  .bubble .ln b { font-weight: 500; visibility: hidden; }
+  .bubble .ln b.on { visibility: visible; }
+  /* the typing caret: one real element per line, placed on whole pixels by draw() so every frame paints the same */
+  .bubble .ln .caret { position: absolute; left: 0; top: 0; width: 3px; height: 50px; background: var(--acc); display: none; }
+
+  /* the card the character points at */
+  .card { position: absolute; left: 160px; width: 760px; top: 262px; border-radius: 34px; overflow: hidden; background: var(--cardbg); border: 1.5px solid var(--line); box-shadow: 0 40px 110px rgba(0,0,0,0.55); opacity: 0; }
+  .look-white .card { box-shadow: 0 30px 90px rgba(30,28,24,0.12); }
+  .card .ph { position: relative; width: 760px; height: 507px; overflow: hidden; }
+  .card .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .card .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.25)); }
+  .card .info { position: relative; padding: 40px 52px 46px; }
+  .card .k { font: 600 22px/1 var(--sans); letter-spacing: 0.4em; color: var(--acc); }
+  .card .tt { margin-top: 22px; font: 700 70px/1.12 var(--sans); letter-spacing: -0.03em; color: var(--ink); }
+  .card .row { margin-top: 24px; display: flex; align-items: baseline; justify-content: space-between; }
+  .card .pr { position: relative; font: 300 64px/1 var(--sans); letter-spacing: -0.02em; color: var(--ink); }
+  .card .pr u { position: absolute; left: 0; right: 0; bottom: -14px; height: 3px; background: var(--acc); transform-origin: 0 50%; text-decoration: none; }
+  .card .dot { width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid var(--line); position: relative; }
+  .card .dot svg { position: absolute; inset: 0; }
+  .card .bigN { padding: 90px 52px 10px; font-family: var(--serif); font-size: 230px; line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+  .card .bigN small { font: 500 70px/1 var(--sans); margin-left: 10px; color: var(--dim); }
+  .card .lab { padding: 0 52px 70px; font: 400 46px/1.3 var(--sans); color: var(--dim); }
+  .card .w { display: inline-block; }
+
+  /* the end card */
+  .end { position: absolute; left: 0; right: 0; top: 0; height: 1920px; pointer-events: none; }
+  .end .logo { position: absolute; left: 50%; top: 470px; transform: translateX(-50%); max-width: 520px; max-height: 200px; }
+  .end .bk { position: absolute; left: 60px; right: 60px; top: 500px; text-align: center; font: 700 112px/1.1 var(--sans); letter-spacing: -0.04em; color: var(--ink); }
+  .end .bk .w { display: inline-block; }
+  .end .rule { position: absolute; left: 50%; top: 682px; width: 120px; height: 2px; margin-left: -60px; background: var(--acc); }
+  .end .be { position: absolute; left: 0; right: 0; top: 724px; text-align: center; font: 400 34px/1 var(--serif); letter-spacing: 0.42em; padding-left: 0.42em; color: var(--ivory); }
+  .end .tg { position: absolute; left: 80px; right: 80px; top: 806px; text-align: center; font: 400 40px/1.3 var(--sans); color: var(--dim); }
+  .end .cta { position: absolute; left: 50%; top: 1580px; transform: translateX(-50%); height: 112px; padding: 0 64px 0 72px; border-radius: 56px; display: flex; align-items: center; gap: 22px; overflow: hidden;
+    border: 2px solid var(--acc); font: 600 44px/1 var(--sans); letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+  .end .cta svg { flex: none; }
+  .end .cta .sheen { position: absolute; top: -20px; bottom: -20px; width: 120px; left: -160px; background: linear-gradient(90deg, transparent, rgba(242,180,90,0.35), transparent); transform: skewX(-20deg); }
+</style>
+</head>
+<body class="mp-fixed">
+<div class="mp-stage mp-grain" id="stage">
+  <div class="glow" id="glow"></div>
+  <div class="floorglow" id="floorglow"></div>
+  <div class="floor" id="floor"></div>
+  <div class="top" id="top"><i></i><span id="topTxt"></span></div>
+  <div class="card" id="card"></div>
+  <div class="end" id="end"></div>
+  <div class="char" id="char">
+    <div class="shadow" id="shadowE"></div>
+    <div class="pose" id="pose"></div>
+    <svg class="spark" id="spark" viewBox="-200 -250 400 384"></svg>
+  </div>
+  <div class="bubble" id="bubA"><div class="tail tailA"></div><div class="who"><i></i><span class="nm"></span></div><div class="txt"></div></div>
+  <div class="bubble" id="bubB"><div class="tail tailB"></div><div class="who"><i></i><span class="nm"></span></div><div class="txt"></div></div>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+(function () {
+  var D = window.DATA, MP = window.MotionPage, esc = MP.esc, $ = function (id) { return document.getElementById(id); };
+  var CH = D.character || {}, CARD = D.card || {};
+  if (D.look === 'white') document.body.classList.add('look-white');
+  var white = D.look === 'white';
+  // the accent colour goes into SVG markup: accept only #rgb, #rrggbb, #rrggbbaa or a plain colour word
+  var ACC = /^(#[0-9a-f]{3}|#[0-9a-f]{6}|#[0-9a-f]{8}|[a-z]+)$/i.test(String(CH.color || '')) ? CH.color : '#D6892A';
+  $('stage').style.setProperty('--acc', ACC);
+  var words = function (s) { return String(s || '').split(' ').map(function (w) { return '<span class="w">' + esc(w) + '</span>'; }).join(' '); };
+
+  $('topTxt').textContent = D.brandEn || D.brand || '';
+  if (D.sample) { var sm = document.createElement('div'); sm.className = 'mp-sample'; sm.textContent = 'SAMPLE'; $('stage').appendChild(sm); }
+
+  // ---------------- the character ----------------
+  // 온이: a round bread bun drawn in code. Every part is its own group so the timeline can move it (a rig of props).
+  var useImage = !!CH.image;
+  var pose = $('pose');
+  if (useImage) {
+    pose.innerHTML = '<img id="cimg" alt="" src="' + esc(CH.image) + '">';
+  } else {
+    pose.innerHTML =
+      '<svg viewBox="-200 -250 400 384" width="400" height="384">' +
+      '<defs>' +
+      '<linearGradient id="gBody" gradientUnits="userSpaceOnUse" x1="0" y1="-132" x2="0" y2="112">' +
+        '<stop offset="0" stop-color="#B0682A"/><stop offset="0.2" stop-color="#CC8B45"/><stop offset="0.42" stop-color="#E9C287"/>' +
+        '<stop offset="0.62" stop-color="#F6E4C4"/><stop offset="0.86" stop-color="#F3DDB8"/><stop offset="1" stop-color="#DDBA86"/></linearGradient>' +
+      '<radialGradient id="gSheen" gradientUnits="userSpaceOnUse" cx="-62" cy="-78" r="120"><stop offset="0" stop-color="#FFF6E2" stop-opacity="0.55"/><stop offset="1" stop-color="#FFF6E2" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="gAO" gradientUnits="userSpaceOnUse" cx="0" cy="-10" r="175"><stop offset="0.72" stop-color="#8A5A2B" stop-opacity="0"/><stop offset="1" stop-color="#8A5A2B" stop-opacity="0.22"/></radialGradient>' +
+      '<linearGradient id="gArm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3DDB6"/><stop offset="1" stop-color="#DDB884"/></linearGradient>' +
+      '<linearGradient id="gFoot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98A48"/><stop offset="1" stop-color="#A9672B"/></linearGradient>' +
+      '<linearGradient id="gBow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + ACC + '"/><stop offset="1" stop-color="#8E5418"/></linearGradient>' +
+      '<clipPath id="cMouth"><path id="mouthClip" d=""/></clipPath>' +
+      '</defs>' +
+      '<g id="rig">' +
+        '<ellipse id="footL" cx="-54" cy="121" rx="34" ry="14" fill="url(#gFoot)"/>' +
+        '<ellipse id="footR" cx="54" cy="121" rx="34" ry="14" fill="url(#gFoot)"/>' +
+        '<g id="armL"><rect x="-16" y="-8" width="32" height="78" rx="16" fill="url(#gArm)"/></g>' +
+        '<g id="armR"><rect x="-16" y="-8" width="32" height="78" rx="16" fill="url(#gArm)"/></g>' +
+        '<g id="bodyG">' +
+          '<path id="body" d="M-152 40 C-152 -78 -86 -132 0 -132 C86 -132 152 -78 152 40 C152 96 112 114 0 114 C-112 114 -152 96 -152 40 Z" fill="url(#gBody)"/>' +
+          '<path d="M-152 40 C-152 -78 -86 -132 0 -132 C86 -132 152 -78 152 40 C152 96 112 114 0 114 C-112 114 -152 96 -152 40 Z" fill="url(#gAO)"/>' +
+          '<path d="M-152 40 C-152 -78 -86 -132 0 -132 C86 -132 152 -78 152 40 C152 96 112 114 0 114 C-112 114 -152 96 -152 40 Z" fill="url(#gSheen)"/>' +
+          // the baked top: a soft crust edge and one light score, like a real bun
+                    '<path d="M-58 -98 C-30 -112 30 -112 58 -98" fill="none" stroke="#F8E3BC" stroke-width="7" stroke-linecap="round" opacity="0.85"/>' +
+          '<path d="M-58 -98 C-30 -112 30 -112 58 -98" fill="none" stroke="#9A5A22" stroke-width="2" stroke-linecap="round" opacity="0.35" transform="translate(0 5)"/>' +
+        '</g>' +
+        '<g id="face">' +
+          '<ellipse id="ckL" cx="-84" cy="34" rx="20" ry="11" fill="#EE9F86" opacity="0.38"/>' +
+          '<ellipse id="ckR" cx="84" cy="34" rx="20" ry="11" fill="#EE9F86" opacity="0.38"/>' +
+          '<g id="eyeL" transform="translate(-48 6)"><g class="eo"><ellipse rx="11.5" ry="15.5" fill="#2A1A0F"/><circle cx="-3.5" cy="-6" r="3.8" fill="#FFFFFF" opacity="0.92"/></g>' +
+            '<path class="lid" d="M-13 0 Q0 6 13 0" stroke="#2A1A0F" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+            '<path class="joyE" d="M-14 4 Q0 -14 14 4" stroke="#2A1A0F" stroke-width="5" fill="none" stroke-linecap="round"/></g>' +
+          '<g id="eyeR" transform="translate(48 6)"><g class="eo"><ellipse rx="11.5" ry="15.5" fill="#2A1A0F"/><circle cx="-3.5" cy="-6" r="3.8" fill="#FFFFFF" opacity="0.92"/></g>' +
+            '<path class="lid" d="M-13 0 Q0 6 13 0" stroke="#2A1A0F" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+            '<path class="joyE" d="M-14 4 Q0 -14 14 4" stroke="#2A1A0F" stroke-width="5" fill="none" stroke-linecap="round"/></g>' +
+          '<g id="mouth" transform="translate(0 40)">' +
+            '<path id="mouthP" d="" fill="#3A1F12"/>' +
+            '<g clip-path="url(#cMouth)"><ellipse id="tongue" cx="0" cy="18" rx="11" ry="8" fill="#D9776A"/></g>' +
+            '<path id="smile" d="M-13 0 Q0 9 13 0" stroke="#3A1F12" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+          '</g>' +
+          // a small gold bow tie: the host of the shop
+          '<g id="bow" transform="translate(0 84)">' +
+            '<path d="M-3 0 L-27 -12 Q-31 0 -27 12 Z" fill="url(#gBow)"/><path d="M3 0 L27 -12 Q31 0 27 12 Z" fill="url(#gBow)"/>' +
+            '<rect x="-6" y="-7" width="12" height="14" rx="4" fill="' + ACC + '"/></g>' +
+        '</g>' +
+      '</g></svg>';
+  }
+  // sparkles for joy (both modes)
+  var sp = '';
+  var SPK = [[-150, -150, -0.8], [-178, -60, -0.3], [150, -150, 0.8], [180, -60, 0.3], [0, -200, 0]];
+  SPK.forEach(function (s, i) {
+    var a = Math.atan2(s[1] + 20, s[0]), L = 26;
+    var x2 = s[0] + Math.cos(a) * L, y2 = s[1] + Math.sin(a) * L;
+    sp += '<line class="sk" x1="' + s[0] + '" y1="' + s[1] + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + ACC + '" stroke-width="5" stroke-linecap="round"/>';
+  });
+  $('spark').innerHTML = sp;
+
+  // ---------------- the bubbles (lines typed one letter at a time) ----------------
+  var lines = (D.lines || []).slice(0, 4);
+  var nA = Math.min(2, Math.max(1, lines.length - 1));   // lines before the card
+  var BUB = {
+    A: { el: $('bubA'), left: 110, width: 860, bottom: 958 },
+    B: { el: $('bubB'), left: 522, width: 500, bottom: 1452 }
+  };
+  ['A', 'B'].forEach(function (k) { BUB[k].el.querySelector('.nm').textContent = CH.name || ''; });
+  var L = lines.map(function (s, i) {
+    var k = i < nA ? 'A' : 'B', b = BUB[k];
+    var chars = Array.from(String(s));
+    var div = document.createElement('div'); div.className = 'ln';
+    div.innerHTML = '<span>' + chars.map(function (c) { return c === ' ' ? '<b> </b>' : '<b>' + esc(c) + '</b>'; }).join('') + '</span><i class="caret"></i>';
+    b.el.querySelector('.txt').appendChild(div);
+    return { k: k, el: div, b: [].slice.call(div.querySelectorAll('b')), caret: div.querySelector('.caret'), n: chars.length, shown: -1 };
+  });
+  // size each bubble to its longest line (letters are laid out even while hidden)
+  ['A', 'B'].forEach(function (k) {
+    var b = BUB[k], el = b.el; el.style.left = b.left + 'px'; el.style.width = b.width + 'px';
+    var h = 0;
+    L.forEach(function (l) { if (l.k === k) { var sp = l.el.firstChild; h = Math.max(h, sp.getBoundingClientRect().height); } });
+    var H = Math.max(200, Math.round(h + 84 + 40));
+    el.style.height = H + 'px'; el.style.top = (b.bottom - H) + 'px';
+    b.h = H;
+  });
+  if (!L.some(function (l) { return l.k === 'B'; })) BUB.B.el.style.display = 'none';
+
+  // ---------------- the card ----------------
+  var card = $('card'), hasPhoto = !!CARD.photo;
+  if (hasPhoto) {
+    var pm = String(CARD.price || '').match(/^(\D*)([\d,\.]+)(.*)$/);
+    card.innerHTML = '<div class="ph" id="ph"><img id="phImg" alt="" src="' + esc(CARD.photo) + '"></div>' +
+      '<div class="info">' + (D.kicker ? '<div class="k" id="ck">' + esc(D.kicker) + '</div>' : '') +
+      '<div class="tt" id="ctt">' + words(CARD.title) + '</div>' +
+      '<div class="row"><div class="pr num" id="cpr">' + esc(CARD.price || '') + '<u id="cul"></u></div>' +
+      '<div class="dot" id="cdot"><svg viewBox="0 0 56 56"><path d="M22 18 L32 28 L22 38" stroke="' + ACC + '" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div>';
+    card.dataset.pm = pm ? JSON.stringify([pm[1], pm[2], pm[3]]) : '';
+  } else {
+    card.innerHTML = '<div class="info" style="padding-bottom:0">' + (D.kicker ? '<div class="k" id="ck">' + esc(D.kicker) + '</div>' : '') + '</div>' +
+      '<div class="bigN num"><span id="cnum">0</span><small>' + esc(CARD.suffix || '') + '</small></div>' +
+      '<div class="lab" id="clab">' + words(CARD.label) + '</div>';
+    card.style.top = '560px';
+  }
+
+  // ---------------- the end card ----------------
+  var end = $('end');
+  end.innerHTML = (D.logo ? '<img class="logo" id="elogo" alt="" src="' + esc(D.logo) + '">' : '<div class="bk" id="ebk">' + words(D.brand) + '</div>') +
+    '<div class="rule" id="erule"></div>' +
+    (D.brandEn ? '<div class="be" id="ebe">' + esc(D.brandEn) + '</div>' : '') +
+    (D.tagline ? '<div class="tg" id="etg">' + words(D.tagline) + '</div>' : '') +
+    (D.cta ? '<div class="cta" id="ecta"><div class="sheen" id="esheen"></div><span>' + esc(D.cta) + '</span>' +
+      '<svg width="34" height="34" viewBox="0 0 34 34"><path d="M6 17 H27 M19 9 L27 17 L19 25" stroke="' + ACC + '" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' : '');
+  end.style.visibility = 'hidden';
+
+  // ---------------- rig state (the timeline moves these numbers; draw() turns them into the picture) ----------------
+  var R = { x: -320, y: 1460, s: 1.75, stride: 0, dir: 1, look: 0.4, lookUp: 0, armUp: 0, wave: 0, point: 0, joy: 0, hop: 0, squash: 0, arms2: 0, spark: 0 };
+  var blinks = [], talks = [];
+  var FLOOR = 1460;
+
+  var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  // 0.0 the room: light, a floor that draws, the brand on top
+  tl.from('#glow', { opacity: 0, scale: 0.8, duration: 1.4, ease: 'power2.out' }, 0)
+    .from('#floor', { scaleX: 0, duration: 1.3, ease: 'expo.out' }, 0.15)
+    .from('#floorglow', { opacity: 0, duration: 1.2 }, 0.2)
+    .from('#top', { opacity: 0, y: -18, letterSpacing: '0.7em', duration: 1.1 }, 0.3);
+  // 0.3 walks in from the left, steps tied to the distance (feet never slide)
+  tl.to(R, { x: 540, duration: 1.8, ease: 'power1.out' }, 0.3)
+    .to(R, { stride: 1, duration: 0.25, ease: 'none' }, 0.3)
+    .to(R, { stride: 0, duration: 0.35, ease: 'power2.out' }, 1.75)
+    // 2.1 lands: a small squash, then looks at you
+    .to(R, { squash: 1, duration: 0.12, ease: 'power2.out' }, 2.05)
+    .to(R, { squash: 0, duration: 0.5, ease: 'power3.out' }, 2.17)
+    .to(R, { look: 0, duration: 0.45, ease: 'power2.inOut' }, 2.15);
+  blinks.push(2.55);
+  // 2.6 waves hello
+  tl.to(R, { armUp: 1, duration: 0.38, ease: 'back.out(1.4)' }, 2.6)
+    .to(R, { wave: 2, duration: 1.0, ease: 'sine.inOut' }, 2.75)
+    .to(R, { armUp: 0, duration: 0.45, ease: 'power2.inOut' }, 3.75);
+
+  // talk: one bubble, lines typed letter by letter, the mouth opens on every letter
+  function speak(i, at) {
+    var l = L[i], dur = Math.max(0.8, Math.min(1.9, l.n * 0.068));
+    talks.push({ i: i, a: at, d: dur });
+    return at + dur;
+  }
+  function bubIn(k, at) {
+    var el = BUB[k].el;
+    tl.fromTo(el, { opacity: 0, scale: 0.92, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: 'expo.out', immediateRender: false,
+      transformOrigin: k === 'A' ? '50% 100%' : '0% 50%' }, at);
+  }
+  function bubOut(k, at) { tl.to(BUB[k].el, { opacity: 0, y: -14, scale: 0.97, duration: 0.35, ease: 'power2.in' }, at); }
+  function lineOut(i, at) { tl.to(L[i].el, { opacity: 0, y: -16, duration: 0.28, ease: 'power2.in' }, at); }
+
+  var t = 3.1;
+  bubIn('A', t);
+  t = speak(0, t + 0.3);
+  blinks.push(t + 0.25);
+  for (var i = 1; i < nA; i++) { lineOut(i - 1, t + 0.55); t = speak(i, t + 0.9); }
+  var tA = t;
+  bubOut('A', tA + 0.55);
+
+  // the turn: walks to the left, turns to the card, the card pops up, points at it
+  var tc = tA + 0.6;
+  tl.to(R, { look: -0.7, duration: 0.3, ease: 'power2.out' }, tc)
+    .to(R, { x: 270, s: 1.15, duration: 0.95, ease: 'power2.inOut' }, tc + 0.1)
+    .to(R, { stride: 0.85, duration: 0.2, ease: 'none' }, tc + 0.1)
+    .to(R, { stride: 0, duration: 0.3 }, tc + 0.8)
+    .to(R, { squash: 0.7, duration: 0.1, ease: 'power2.out' }, tc + 1.05)
+    .to(R, { squash: 0, duration: 0.45 }, tc + 1.15)
+    .to(R, { look: 1, duration: 0.45, ease: 'power3.inOut' }, tc + 1.0)
+    .to(R, { point: 1, lookUp: 1, duration: 0.5, ease: 'back.out(1.6)' }, tc + 1.35);
+  var tk = tc + 0.75;
+  tl.fromTo(card, { opacity: 1, y: 80, clipPath: 'inset(100% 0% 0% 0% round 34px)' }, { opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 34px)', duration: 1.0, ease: 'expo.out', immediateRender: false }, tk);
+  if (hasPhoto) {
+    tl.fromTo('#phImg', { scale: 1.22 }, { scale: 1.0, duration: 2.6, ease: 'power2.out', immediateRender: false }, tk + 0.1);
+    if (D.kicker) tl.from('#ck', { opacity: 0, x: -20, duration: 0.6 }, tk + 0.4);
+    tl.from('#ctt .w', { opacity: 0, y: 36, filter: 'blur(8px)', duration: 0.7, stagger: 0.1 }, tk + 0.5);
+    var pm = card.dataset.pm ? JSON.parse(card.dataset.pm) : null;
+    var cprText = $('cpr').firstChild;
+    if (pm) {
+      var num = parseFloat(pm[1].replace(/,/g, '')), dec = (pm[1].split('.')[1] || '').length;
+      var o = { v: 0 };
+      tl.fromTo(o, { v: 0 }, { v: num, duration: 1.1, ease: 'expo.out', immediateRender: false, onUpdate: function () { cprText.nodeValue = pm[0] + MP.fmt(o.v, dec) + pm[2]; } }, tk + 1.25);
+    }
+    tl.from('#cpr', { opacity: 0, duration: 0.5 }, tk + 1.2)
+      .from('#cul', { scaleX: 0, duration: 0.9, ease: 'expo.out' }, tk + 1.9)
+      .from('#cdot', { opacity: 0, scale: 0.6, duration: 0.6, ease: 'back.out(2)' }, tk + 2.1);
+  } else {
+    if (D.kicker) tl.from('#ck', { opacity: 0, x: -20, duration: 0.6 }, tk + 0.5);
+    tl.add(MP.count($('cnum'), 0, Number(CARD.number) || 0, 1.6, { ease: 'expo.out' }), tk + 0.6)
+      .from('#clab .w', { opacity: 0, y: 26, duration: 0.6, stagger: 0.08 }, tk + 1.1);
+  }
+  blinks.push(tc + 1.9);
+
+  // the rest of the lines, in the bubble next to the character
+  var tb = tc + 1.6;
+  var lastB = -1;
+  if (lines.length > nA) {
+    bubIn('B', tb);
+    t = speak(nA, tb + 0.3); lastB = nA; var TCARD = t + 0.35;
+    for (var j = nA + 1; j < lines.length; j++) { lineOut(j - 1, t + 0.55); t = speak(j, t + 0.9); lastB = j; }
+  } else t = tb + 0.6;
+
+  // joy: a happy hop, eyes curve, arms go up, small gold sparks
+  var tj = t + 0.45;
+  tl.to(R, { point: 0, lookUp: 0, duration: 0.3, ease: 'power2.in' }, tj - 0.05)
+    .to(R, { joy: 1, arms2: 1, duration: 0.3, ease: 'back.out(1.6)' }, tj)
+    .to(R, { hop: 2, duration: 1.0, ease: 'none' }, tj + 0.05)
+    .to(R, { spark: 1, duration: 0.9, ease: 'power2.out' }, tj + 0.15)
+    .to(R, { joy: 0, arms2: 0, duration: 0.45, ease: 'power2.inOut' }, tj + 1.3);
+  if (hasPhoto) tl.to('#cpr', { color: ACC, duration: 0.4, yoyo: true, repeat: 1 }, tj + 0.1);
+
+  // the end card: everything clears, the character walks back to the middle, the brand lands, the button
+  var te = tj + 1.6;
+  if (lastB >= 0) bubOut('B', te - 0.1);
+  tl.to(card, { opacity: 0, y: -40, scale: 0.97, duration: 0.42, ease: 'power2.in' }, te)
+    .to('#top', { opacity: 0, duration: 0.5, ease: 'power2.in' }, te)
+    .to(R, { look: 0.6, duration: 0.3 }, te + 0.2)
+    .to(R, { x: 540, s: 1.35, duration: 1.1, ease: 'power2.inOut' }, te + 0.25)
+    .to(R, { stride: 0.8, duration: 0.2, ease: 'none' }, te + 0.25)
+    .to(R, { stride: 0, duration: 0.3 }, te + 1.05)
+    .to(R, { look: 0, duration: 0.5, ease: 'power2.inOut' }, te + 1.25)
+    .to(R, { squash: 0.6, duration: 0.1 }, te + 1.3)
+    .to(R, { squash: 0, duration: 0.5 }, te + 1.4)
+    .set(end, { visibility: 'visible' }, te + 0.6);
+  var tE = te + 0.7;
+  if (D.logo) tl.from('#elogo', { opacity: 0, y: 30, duration: 0.9 }, tE);
+  else tl.from('#ebk .w', { opacity: 0, y: 60, filter: 'blur(10px)', duration: 0.9, stagger: 0.1 }, tE);
+  tl.from('#erule', { scaleX: 0, duration: 0.9, ease: 'expo.out' }, tE + 0.5);
+  if (D.brandEn) tl.from('#ebe', { opacity: 0, letterSpacing: '0.8em', duration: 1.1 }, tE + 0.6);
+  if (D.tagline) tl.from('#etg .w', { opacity: 0, y: 20, duration: 0.7, stagger: 0.06 }, tE + 0.95);
+  if (D.cta) tl.from('#ecta', { opacity: 0, y: 30, duration: 0.8 }, tE + 1.5)
+    .to('#esheen', { left: '110%', duration: 1.1, ease: 'power2.inOut' }, tE + 2.1);
+  blinks.push(tE + 1.2, tE + 2.9);
+  tl.to({}, { duration: 1.4 }, tE + 2.4);
+
+  // ---------------- draw: a pure function of time + the rig numbers ----------------
+  var ch = $('char'), poseEl = $('pose'), shadowE = $('shadowE');
+  var g = useImage ? null : {
+    rig: $('rig'), footL: $('footL'), footR: $('footR'), armL: $('armL'), armR: $('armR'), face: $('face'), bodyG: $('bodyG'),
+    eyes: [$('eyeL'), $('eyeR')], mouthP: $('mouthP'), mouthClip: $('mouthClip'), smile: $('smile'), tongue: $('tongue'), ck: [$('ckL'), $('ckR')]
+  };
+  var sk = [].slice.call(document.querySelectorAll('#spark .sk'));
+  sk.forEach(function (l) { l.setAttribute('stroke-dasharray', '40'); });
+  var lastX = R.x, dirNow = 1;
+  function tri(x) { return x <= 0 || x >= 1 ? 0 : 1 - Math.abs(2 * x - 1); }
+  function draw(t) {
+    // speech: which letters are on, how open the mouth is
+    var mouth = 0;
+    for (var i = 0; i < talks.length; i++) {
+      var T = talks[i], l = L[T.i];
+      var p = Math.max(0, Math.min(1, (t - T.a) / T.d)), k = t < T.a ? 0 : Math.ceil(p * l.n);
+      // letters on + where the caret is: both from t alone, so a seek backward gives the same frame
+      var cur = p < 1 ? k - 1 : -1, key = k + ':' + cur;
+      if (key !== l.shown) {
+        for (var c = 0; c < l.b.length; c++) { l.b[c].className = c < k ? 'on' : ''; }
+        if (cur >= 0) {
+          // the caret sits right after the last letter, on whole pixels (letters are laid out even while hidden)
+          var lb = l.b[cur], lr = lb.getBoundingClientRect(), pr = l.el.getBoundingClientRect(), sc = pr.width / l.el.offsetWidth || 1;
+          l.caret.style.left = Math.round((lr.right - pr.left) / sc + 6) + 'px';
+          l.caret.style.top = Math.round((lr.top - pr.top) / sc + lr.height / sc * 0.14) + 'px';
+          l.caret.style.height = Math.round(lr.height / sc * 0.76) + 'px';
+          l.caret.style.display = 'block';
+        } else l.caret.style.display = 'none';
+        l.shown = key;
+      }
+      if (t > T.a && t < T.a + T.d) {
+        var env = Math.min(1, (t - T.a) / 0.06, (T.a + T.d - t) / 0.1);
+        mouth = Math.max(mouth, env * (0.18 + 0.82 * Math.abs(Math.sin(Math.PI * p * l.n * 0.55))));
+      }
+    }
+    var blink = 0;
+    for (var b = 0; b < blinks.length; b++) blink = Math.max(blink, tri((t - blinks[b]) / 0.18));
+    // walk phase from the distance walked: one full step cycle every 150 px
+    var ph = (R.x / 150) * Math.PI * 2;
+    var dir = R.look < -0.05 ? -1 : 1;
+    var bob = -Math.abs(Math.sin(ph)) * 16 * R.stride;
+    var hopH = 0, hp = R.hop;
+    if (hp > 0 && hp < 2) hopH = Math.sin(Math.PI * (hp % 1)) * 54;
+    var sq = R.squash;
+    if (hp > 0 && hp < 2) { var f = hp % 1; if (f > 0.85 || f < 0.06) sq = Math.max(sq, 0.6); }
+    var sx = 1 + 0.07 * sq - 0.03 * (hopH / 54), sy = 1 - 0.08 * sq + 0.05 * (hopH / 54);
+    var tilt = dir * 2.5 * R.stride + R.look * (useImage ? 5 : 2);
+    if (useImage) sy *= 1 + 0.02 * mouth;
+    // place the character: (x, floor) is its feet
+    ch.style.transform = 'translate(' + (R.x - 200).toFixed(1) + 'px,' + (FLOOR - 384).toFixed(1) + 'px) scale(' + R.s.toFixed(4) + ')';
+    poseEl.style.transform = 'translateY(' + (bob - hopH).toFixed(2) + 'px) rotate(' + tilt.toFixed(2) + 'deg) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
+    var shK = 1 - 0.35 * (hopH / 54);
+    shadowE.style.transform = 'scaleX(' + shK.toFixed(3) + ')'; shadowE.style.opacity = (0.5 + 0.5 * shK).toFixed(2);
+    // sparks
+    for (var s = 0; s < sk.length; s++) {
+      var sp2 = Math.max(0, Math.min(1, R.spark * 1.4 - s * 0.08));
+      sk[s].setAttribute('stroke-dashoffset', (40 - 40 * Math.min(1, sp2 * 1.6)).toFixed(1));
+      sk[s].setAttribute('opacity', (sp2 > 0 && sp2 < 1 ? Math.min(1, (1 - sp2) * 2.5) : 0).toFixed(2));
+    }
+    if (useImage) return;
+    // feet: lift one at a time while walking, plus during the hop they tuck
+    var lift = 14 * R.stride;
+    g.footL.setAttribute('transform', 'translate(' + (Math.cos(ph) * 10 * R.stride * dir).toFixed(1) + ' ' + (-Math.max(0, Math.sin(ph)) * lift).toFixed(1) + ')');
+    g.footR.setAttribute('transform', 'translate(' + (-Math.cos(ph) * 10 * R.stride * dir).toFixed(1) + ' ' + (-Math.max(0, -Math.sin(ph)) * lift).toFixed(1) + ')');
+    // arms: swing while walking, the right arm waves or points, both go up for joy
+    var swing = Math.sin(ph) * 16 * R.stride;
+    var aR = -28 + swing;
+    aR = aR + (-170 - aR) * R.armUp + Math.sin(R.wave * Math.PI * 2) * 22 * R.armUp;
+    aR = aR + (-158 - aR) * R.point;
+    aR = aR + (-128 - aR) * R.arms2;
+    var aL = 28 + swing;
+    aL = aL + (128 - aL) * R.arms2;
+    // shoulders sit just inside the body so the arm grows out of it
+    var upR = Math.max(R.armUp, R.point, R.arms2), upL = R.arms2;
+    g.armL.setAttribute('transform', 'translate(' + (-128 - 20 * upL).toFixed(1) + ' ' + (26 - 6 * upL).toFixed(1) + ') rotate(' + aL.toFixed(1) + ')');
+    g.armR.setAttribute('transform', 'translate(' + (128 + 20 * upR).toFixed(1) + ' ' + (26 - 6 * upR).toFixed(1) + ') rotate(' + aR.toFixed(1) + ')');
+    // face turns with look
+    var fx = R.look * 30;
+    g.face.setAttribute('transform', 'translate(' + fx.toFixed(1) + ' ' + (-R.joy * 3 - R.lookUp * 9).toFixed(1) + ')');
+    var eyeOpen = Math.max(0.06, 1 - blink) * (1 - R.joy);
+    for (var e = 0; e < 2; e++) {
+      var ey = g.eyes[e];
+      ey.querySelector('.eo').setAttribute('transform', 'translate(' + (R.look * 6).toFixed(1) + ' ' + (-R.lookUp * 4).toFixed(1) + ') scale(1 ' + eyeOpen.toFixed(3) + ')');
+      ey.querySelector('.lid').setAttribute('opacity', blink > 0.55 && R.joy < 0.5 ? 1 : 0);
+      ey.querySelector('.joyE').setAttribute('opacity', Math.max(0, R.joy * 2 - 1).toFixed(2));
+      g.ck[e].setAttribute('opacity', (0.38 + 0.25 * R.joy).toFixed(2));
+    }
+    // mouth: a smile when quiet, opens on every letter, wide open in joy
+    var m = Math.max(mouth, R.joy * 0.75);
+    var w = 13 + 4 * m, h = 3 + 26 * m;
+    var d = 'M' + (-w) + ' 0 Q0 ' + (3 + 2 * m).toFixed(1) + ' ' + w + ' 0 Q' + (w * 0.9).toFixed(1) + ' ' + (h * 0.9).toFixed(1) + ' 0 ' + h.toFixed(1) + ' Q' + (-w * 0.9).toFixed(1) + ' ' + (h * 0.9).toFixed(1) + ' ' + (-w) + ' 0 Z';
+    g.mouthP.setAttribute('d', d); g.mouthClip.setAttribute('d', d);
+    g.mouthP.setAttribute('opacity', m > 0.04 ? 1 : 0);
+    g.smile.setAttribute('opacity', m > 0.04 ? 0 : 1);
+    g.tongue.setAttribute('cy', (h * 0.86).toFixed(1));
+    g.tongue.setAttribute('opacity', m > 0.3 ? 1 : 0);
+  }
+  MP.onSeek(draw);
+
+  // pictures must be fully loaded before the first frame is taken
+  var imgs = [].slice.call(document.querySelectorAll('#stage img'));
+  Promise.all(imgs.map(function (im) { return (im.decode ? im.decode() : Promise.resolve()).catch(function () { MP.problems.push('a picture did not load: ' + im.getAttribute('src')); }); }))
+    .then(function () {
+      draw(0);
+      MP.ready({ timeline: tl, hold: 0.2, stills: [{ t: (TCARD || tb + 1.6), name: 'card' }, { t: 999, name: 'end' }] });
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+{
+  "id": "game/quiz",
+  "lane": "game",
+  "order": 26,
+  "title": "Brand quiz game",
+  "titleKo": "브랜드 퀴즈 게임",
+  "what": "A small quiz game about your brand that opens in any browser, on a phone or a computer: a start screen with your character, 3 to 5 questions with your photos and a draining timer ring, a gold ring and a light burst for a right answer, a soft shake for a wrong one, then a score that counts up, a rank line and your order button. Shot as a 9:16 demo video of someone playing, plus a png of the result screen.",
+  "whatKo": "내 가게나 브랜드로 만드는 작은 퀴즈 게임이에요. 휴대폰과 컴퓨터 브라우저에서 바로 열려요. 캐릭터가 있는 시작 화면, 사진과 줄어드는 타이머가 있는 3에서 5문제, 정답이면 금색 테두리와 작은 빛 터짐, 오답이면 살짝 흔들리고 정답이 켜져요. 끝에는 점수가 올라가고 한 줄 평가와 주문 버튼이 나와요. 누군가 플레이하는 9:16 데모 영상과 결과 화면 png로도 저장돼요.",
+  "size": [
+    1080,
+    1920
+  ],
+  "outputs": [
+    "mp4",
+    "png",
+    "html"
+  ],
+  "say": "Make a 3-question quiz game about my bakery MORNING OVEN with our character Oni, ending with a booking button.",
+  "sayKo": "우리 빵집 아침 오븐 퀴즈 게임 만들어 줘. 캐릭터 온이가 나오고, 세 문제 풀고 마지막에 예약 주문하기 버튼이 나오게.",
+  "data": [
+    "look",
+    "brand",
+    "brandEn",
+    "logo",
+    "kicker",
+    "title",
+    "tagline",
+    "character",
+    "seconds",
+    "points",
+    "quiz",
+    "ranks",
+    "cta",
+    "href",
+    "ui",
+    "sample"
+  ],
+  "tags": [
+    "quiz",
+    "game",
+    "trivia",
+    "brand quiz",
+    "mini game",
+    "browser game",
+    "html game",
+    "mobile game",
+    "playable ad",
+    "interactive",
+    "shop",
+    "bakery",
+    "cafe",
+    "small business",
+    "marketing",
+    "event",
+    "character",
+    "mascot",
+    "9:16",
+    "story",
+    "reels",
+    "timer",
+    "score"
+  ],
+  "credits": [
+    {
+      "who": "catdad (GitHub)",
+      "what": "canvas-confetti: a light burst drawn on a canvas (idea for the right-answer burst, our own code)",
+      "url": "https://github.com/catdad/canvas-confetti",
+      "licence": "ISC (idea only)"
+    },
+    {
+      "who": "@MengTo (X), MengTo/Skills",
+      "what": "a browser game built step by step with an agent and shared skills (idea for the demo + real game split)",
+      "url": "https://x.com/MengTo/status/2121896633848017145",
+      "licence": "MIT (skills), idea"
+    },
+    {
+      "who": "@MikaelDewabrata (X)",
+      "what": "one artifact as a website, a tool, a deck or a game (idea for one content, many outputs)",
+      "url": "https://x.com/MikaelDewabrata/status/2127937040251597071",
+      "licence": "idea"
+    }
+  ]
+}

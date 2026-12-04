@@ -1,0 +1,82 @@
+{
+  "id": "game/catch",
+  "lane": "game",
+  "order": 27,
+  "title": "Catch game",
+  "titleKo": "빵 받기 게임",
+  "what": "A small arcade game made from your shop: your character slides left and right at the bottom (drag, touch or arrow keys) and catches your products as they fall, shown as round crops of your own photos. A catch pops the points and a light burst, three misses end the round, a 30 second round ends on a score screen with your best score and your order button. Opens in any browser on a phone or a computer; shot as a 9:16 demo video of a round, plus a png of the score screen.",
+  "whatKo": "내 가게로 만드는 작은 아케이드 게임이에요. 아래에 있는 캐릭터를 손가락이나 마우스로 밀거나 화살표 키로 움직여서, 위에서 떨어지는 내 상품을 받아요. 상품은 내 사진을 동그랗게 잘라 보여 줘요. 받으면 점수가 뜨고 빛이 살짝 터지고, 세 번 놓치면 끝나요. 30초가 지나면 점수, 최고 기록, 주문 버튼이 나와요. 휴대폰과 컴퓨터 브라우저에서 바로 열리고, 한 판을 보여 주는 9:16 데모 영상과 점수 화면 png로도 저장돼요.",
+  "size": [
+    1080,
+    1920
+  ],
+  "outputs": [
+    "mp4",
+    "png",
+    "html"
+  ],
+  "say": "Make a catch game for my bakery MORNING OVEN: our character Oni catches falling croissants and cakes, 30 seconds, then a booking button.",
+  "sayKo": "우리 빵집 아침 오븐으로 빵 받기 게임 만들어 줘. 온이가 떨어지는 크루아상이랑 케이크를 받고, 30초 끝나면 예약 주문하기 버튼이 나오게.",
+  "data": [
+    "look",
+    "brand",
+    "brandEn",
+    "logo",
+    "kicker",
+    "title",
+    "tagline",
+    "character",
+    "items",
+    "seconds",
+    "lives",
+    "cta",
+    "href",
+    "ui",
+    "sample"
+  ],
+  "tags": [
+    "game",
+    "arcade",
+    "catch game",
+    "mini game",
+    "browser game",
+    "html game",
+    "mobile game",
+    "playable ad",
+    "interactive",
+    "canvas",
+    "shop",
+    "bakery",
+    "cafe",
+    "product",
+    "small business",
+    "marketing",
+    "event",
+    "character",
+    "mascot",
+    "high score",
+    "9:16",
+    "story",
+    "reels"
+  ],
+  "credits": [
+    {
+      "who": "catdad (GitHub)",
+      "what": "canvas-confetti: a light burst drawn on a canvas (idea for the catch burst, our own code)",
+      "url": "https://github.com/catdad/canvas-confetti",
+      "licence": "ISC (idea only)"
+    },
+    {
+      "who": "@MengTo (X), MengTo/Skills",
+      "what": "a browser game built step by step with an agent and shared skills (idea)",
+      "url": "https://x.com/MengTo/status/2121896633848017145",
+      "licence": "MIT (skills), idea"
+    },
+    {
+      "who": "@raraband.app (Threads)",
+      "what": "a small Korean web game themed on a real place (idea: a game themed on your own shop)",
+      "url": "https://www.threads.com/@raraband.app/post/DgDHesWE6-8",
+      "licence": "idea"
+    }
+  ]
+}

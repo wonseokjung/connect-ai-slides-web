@@ -1,0 +1,19 @@
+{
+  "id": "photo/poly-collage",
+  "lane": "photo", "order": 28,
+  "title": "Low-poly photo collage",
+  "titleKo": "로우폴리 사진 콜라주",
+  "what": "Your own photos become the skin of a small low-poly 3D model: each part takes one tiny soft crop of one photo, stretched once (never tiled), on flat facets under almost flat light. The sample is the bakery character 온이 as a low-poly bun (a crop of the croissant photo, small bean eyes and a mouth printed on the front, little feet and hands) on a round stone stand with a layered cake slice and a teacup made from the other photos. The pieces fly in and assemble, the stand turns once slowly, the character blinks and hops with happy eyes, your title and caption reveal, then a calm hold with its name. Instagram 4:5. You change the photos and the crop boxes in data.js. Dark and white looks.",
+  "whatKo": "내 사진이 작은 로우폴리 3D 모형의 겉면이 돼요. 부품마다 사진 한 장의 작은 조각을 부드럽게 한 번만 늘려 입히고(반복해서 깔지 않아요), 면이 살짝 보이는 거의 평평한 빛으로 비춰요. 예시는 빵집 캐릭터 온이예요. 크루아상 사진 조각을 입은 로우폴리 빵 몸통에 작은 콩 눈과 입이 앞면에 찍히고, 작은 발과 손이 있어요. 둥근 돌 받침 위에 다른 사진으로 만든 층층 케이크 조각과 찻잔이 함께 놓여요. 조각들이 날아와 맞춰지고, 받침이 천천히 한 바퀴 돌고, 캐릭터가 눈을 깜빡이고 웃는 눈으로 폴짝 뛰어요. 제목과 한 줄 설명이 나타나고, 이름표와 함께 차분하게 멈춰요. 인스타 4:5용이에요. data.js에서 사진과 자를 칸만 바꾸면 돼요. 어두운 룩과 흰 룩이 있어요.",
+  "size": [1080, 1350],
+  "outputs": ["mp4", "png"],
+  "say": "Make a low-poly photo collage from my bakery photos: our character [온이] as a little bun wearing a crop of [media/photo-croissant.jpg], with a cake slice and a teacup from my other photos, brand [아침 오븐] [MORNING OVEN], kicker [FRESH FROM THE OVEN], title [버터 크루아상] and caption [오늘 아침 구운 빵 사진으로 빚은 온이예요]. Fill in anything I did not give with examples and keep the SAMPLE mark.",
+  "sayKo": "내 빵집 사진으로 로우폴리 사진 콜라주 만들어 줘. 우리 캐릭터 [온이]가 [media/photo-croissant.jpg] 조각을 입은 작은 빵이 되고, 다른 사진으로 케이크 조각과 찻잔도 만들어 주고, 브랜드 [아침 오븐] [MORNING OVEN], 작은 영어 한 줄 [FRESH FROM THE OVEN], 제목 [버터 크루아상], 한 줄 설명 [오늘 아침 구운 빵 사진으로 빚은 온이예요]로 해 줘. 내가 안 준 칸은 예시로 채우고 SAMPLE 표시는 남겨 줘.",
+  "data": ["look", "brand", "brandEn", "kicker", "title", "caption", "character", "photos", "sample"],
+  "tags": ["low poly", "lowpoly", "3d", "photo collage", "photo texture", "ps1 style", "retro 3d", "character", "mascot", "brand character", "turnaround", "turntable", "product", "bakery", "cafe", "food", "small business", "instagram", "4:5", "my photos", "papercraft"],
+  "credits": [
+    {"who": "run58669-maker (GitHub), lowpoly-photo-collage", "what": "the low-poly photo collage method and style rules, ported: a squashed superquadric body with its P numbers, the ink face ray-cast onto the surface and lifted along the normal, one small soft crop per part stretched once (mirrored twice only to close a round seam, per-copy sub-regions for repeated small parts), lathe cups and stacked layers, almost flat light (ambient 1.0 + sun 0.14, flat facets, no post effects), the turnaround", "url": "https://github.com/run58669-maker/lowpoly-photo-collage", "licence": "Unlicense"},
+    {"who": "@QQAI2778 (X)", "what": "shared the lowpoly-photo-collage skill and its photo-textured low-poly characters", "url": "https://x.com/QQAI2778/status/2128376676317028647", "licence": "idea"},
+    {"who": "Poly Haven (polyhaven.com)", "what": "croissant, carrot cake, tea set and table models and the studio HDRI behind the 4 sample photos (our Blender renders)", "url": "https://polyhaven.com/license", "licence": "CC0"}
+  ]
+}

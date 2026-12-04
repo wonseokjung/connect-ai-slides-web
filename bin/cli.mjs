@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
 import {spawn} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {KIT, NAME, RUN, readJson, findChrome, findFfmpeg} from '../lib/tools.mjs';
 import {NODE_FLOOR} from '../lib/name.mjs';
 import {banner, gold, dimmed} from '../lib/banner.mjs';
@@ -58,12 +59,15 @@ One story, a deck and a website. Motion from GSAP, Motion, anime.js, Lottie, CSS
   npx ${NAME} remove-skill                  take it out again
   npx ${NAME} doctor                        is this computer ready?
 
-Motion beyond video (recipes: cards, carousels, banners, signs, dashboards, UI motion, landing pages)
+Motion beyond video (recipes: cards, carousels, banners, signs, dashboards, UI motion, landing pages, photos, characters, games)
   npx ${NAME} recipes [--lane x] [--json]                every recipe: what it makes, its size, what to say
   npx ${NAME} make <recipe> <folder> [--look dark|white] a recipe -> your folder (index.html + data.js to change)
   npx ${NAME} shot <folder> [--gif] [--phone] [--fps 30] record it: out/*.mp4, out/*.png, out/sheet.jpg (--gif: email banner)
   npx ${NAME} shot <folder> --at 0.5,2,4 [--phone]       quick look: png stills at those seconds only (no video)
   npx ${NAME} check <folder>                             measure it on the real screen (works for recipes and stories)
+  npx ${NAME} one [folder] [--render] [--only reel,web]    one content.js (words, photos, character, quiz) -> a 9:16 video,
+                                            a character video, a landing page, deck.md -> PowerPoint, a quiz game
+  npx ${NAME} pack <folder> [file.html]                  a recipe folder -> ONE html file (code + photos inside; send it, open it on a phone)
   npx ${NAME} find "<what you want>" [--lane x] [--json] the closest recipes + community works (X, Threads, GitHub), with credit
   npx ${NAME} library [--lane x] [--json]                the community library: who made it, licence, reuse or idea only
 
@@ -214,6 +218,41 @@ async function main() {
     say(`Next: ${RUN} shot ${rel(dir)}${(r.outputs || []).includes('gif') ? ' --gif' : ''}   then   ${RUN} check ${rel(dir)}`);
     return;
   }
+  if (cmd === 'one') {
+    // one content file -> a vertical video, a character video, a landing page, a PowerPoint deck and a game
+    const {one, pack, TARGETS} = await import('../lib/one.mjs');
+    const p = argv.find((a, i) => !a.startsWith('-') && argv[i - 1] !== '--only') || 'my-shop';
+    const onlyV = val('--only'), only = onlyV ? onlyV.split(',').map((x) => x.trim()).filter(Boolean) : null;
+    const r = one(p, {force: has('--force'), only});
+    say(`From ${rel(path.join(r.dir, 'content.js'))} (${r.content.product || r.content.brand}):`);
+    for (const m of r.made) say(`  ${rel(path.join(r.dir, m.dir)).padEnd(30)} ${m.what}${m.recipe ? '  (' + m.recipe + ')' : ''}`);
+    if (!has('--render')) {
+      say(`Next: ${RUN} one ${rel(r.dir)} --render   (records the videos and the game, makes deck.pptx and game.html)`);
+      say(`Or one by one: ${RUN} shot ${rel(path.join(r.dir, 'reel'))}  |  ${RUN} ppt ${rel(path.join(r.dir, 'deck.md'))}  |  ${RUN} pack ${rel(path.join(r.dir, 'game'))}`);
+      return;
+    }
+    const {spawnSync} = await import('node:child_process');
+    const cli = fileURLToPath(import.meta.url), times = [];
+    const step = (label, args) => {
+      const t0 = Date.now();
+      const x = spawnSync(process.execPath, [cli, ...args], {stdio: 'inherit', shell: false});
+      times.push(`${label.padEnd(10)} ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+      if (x.status !== 0) throw new Error(`${label} did not finish (${args.join(' ')}).`);
+    };
+    for (const t of TARGETS) { if (only && !only.includes(t.dir)) continue; step(t.dir, ['shot', path.join(r.dir, t.dir)]); }
+    if (!only || only.includes('deck')) step('deck', ['ppt', path.join(r.dir, 'deck.md'), '--out', path.join(r.dir, 'deck')]);
+    if (!only || only.includes('game')) { const k = pack(path.join(r.dir, 'game'), path.join(r.dir, 'game.html')); say(`  ${rel(k.out)}   one file, ${(k.bytes / 1024).toFixed(0)} KB: send it or open it on a phone`); }
+    say('Times:'); for (const x of times) say('  ' + x);
+    return;
+  }
+  if (cmd === 'pack') {
+    const {pack} = await import('../lib/one.mjs');
+    const [p, out] = argv.filter((a) => !a.startsWith('-'));
+    if (!p) throw new Error(`Which folder? ${RUN} pack my-game   (makes my-game.html: one file with everything inside)`);
+    const k = pack(p, out);
+    say(`  ${rel(k.out)}   one file, ${(k.bytes / 1024).toFixed(0)} KB. It opens by double click, on a phone too, with no other files.`);
+    return;
+  }
   if (cmd === 'shot' || (cmd === 'record' && argv[0] && fs.existsSync(path.join(path.resolve(argv[0]), 'recipe.json')))) {
     const gif = has('--gif'), phone = has('--phone'), fpsRaw = val('--fps', '30'), fps = Number(fpsRaw), sz = val('--size'), atv = val('--at'), stillsOnly = has('--stills');
     const p = argv.find((a) => !a.startsWith('-'));
@@ -254,7 +293,9 @@ async function main() {
     if (!q) throw new Error(`Say what you want: ${RUN} find "shop promo card for instagram"`);
     const r = findWorks(q, {lane, k});
     if (json) return say(JSON.stringify(r, null, 2));
-    say(`For: ${q}\n\nStart from a recipe (ours, MIT):`);
+    say(`For: ${q}\n`);
+    if (/하나로|한 번에|원소스|전부|다 만들|one (content|file|data)|all (the )?outputs|many outputs/i.test(q)) say(`One content file for all of them (video, character video, landing page, PowerPoint, game):\n  ${RUN} one my-shop   then change my-shop/content.js and run: ${RUN} one my-shop --render\n`);
+    say(`Start from a recipe (ours, MIT):`);
     for (const x of r.recipes) say(`  ${x.id.padEnd(26)} ${x.title}  ${x.titleKo || ''}   score ${x.score}`);
     say(`\nCommunity works that fit (credit them; reuse only where it says reuse):`);
     if (!r.works.length) say('  (nothing in the library fits these words: try other words, or look on X and Threads)');

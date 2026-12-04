@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low-poly photo collage</title>
+<link rel="stylesheet" href="mp/recipe.css">
+<style>
+  .mp-stage { width: 1080px; height: 1350px; background: var(--bg); }
+  .glow { position: absolute; inset: 0; pointer-events: none;
+          background: radial-gradient(48% 34% at 50% 40%, rgba(214,137,42,0.17), rgba(214,137,42,0.05) 55%, transparent 78%),
+                      linear-gradient(180deg, #0B0A08 0%, #100D0A 58%, #0B0A08 100%); }
+  .look-white .glow { background: radial-gradient(52% 36% at 50% 40%, rgba(214,137,42,0.10), rgba(214,137,42,0.03) 60%, transparent 80%),
+                      linear-gradient(180deg, #FFFFFF 0%, #FBF8F3 62%, #FFFFFF 100%); }
+  #cv { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; display: block; }
+
+  .brand { position: absolute; left: 80px; top: 76px; display: flex; align-items: center; gap: 18px; }
+  .brand .bar { width: 34px; height: 2px; background: var(--gold); transform-origin: 0 50%; }
+  .brand .ko { font: 650 32px/1 var(--sans); letter-spacing: 0.02em; color: var(--ink); }
+  .brand .en { font: 500 20px/1 var(--mono); letter-spacing: 0.3em; color: var(--dim); }
+
+  .tag { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+  .tag i { display: block; width: 64px; height: 2px; background: var(--gold); transform-origin: 0 50%; }
+  .tag span { font: 600 30px/1 var(--sans); letter-spacing: 0.04em; color: var(--ink); }
+
+  .txt { position: absolute; left: 80px; right: 80px; top: 1012px; }
+  .kick { display: flex; align-items: center; gap: 20px; height: 26px; }
+  .kick i { display: block; width: 56px; height: 2px; background: var(--gold); transform-origin: 0 50%; }
+  .kick span { font: 500 22px/1 var(--sans); letter-spacing: 0.34em; color: var(--gold2); white-space: nowrap; }
+  .look-white .kick span { color: var(--gold); }
+  .title { margin-top: 26px; font: 700 104px/1.08 var(--sans); letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
+  .title .m { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .title .m > span { display: inline-block; }
+  .cap { margin-top: 22px; font: 400 36px/1.35 var(--sans); color: var(--dim); }
+</style>
+</head>
+<body class="mp-fixed">
+<div class="mp-stage" id="stage">
+  <div class="glow" id="glow"></div>
+  <canvas id="cv"></canvas>
+  <div class="brand" id="brand"></div>
+  <div class="tag" id="tag"><i></i><span id="tagname"></span></div>
+  <div class="txt">
+    <div class="kick" id="kick"><i></i><span id="kicker"></span></div>
+    <div class="title" id="title"></div>
+    <div class="cap" id="cap"></div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mp/motion-page.js"></script>
+<script>
+/* Low-poly photo collage. Your own photos, cropped small and soft, wrapped one crop per part on a low-poly model.
+   The modelling and style rules (superquadric body, projected ink face, one crop per part never tiled, tiny crops
+   magnified with a linear filter, almost flat light: ambient 1.0 + one 0.14 sun, flat facets, no post effects) are
+   adapted from the skill lowpoly-photo-collage by run58669-maker (The Unlicense).
+   Why no WebGL here: a page opened from a file (double click) may not hand your local photos to WebGL (the browser
+   calls them cross-origin), so the facets are drawn on a 2D canvas instead: each triangle gets its photo crop by an
+   affine map, the way the first PlayStation drew textures. Works offline, from a double click, and frame by frame. */
+var D = window.DATA, MP = window.MotionPage, $ = function (id) { return document.getElementById(id); }, esc = MP.esc;
+var WHITE = D.look === 'white';
+if (WHITE) document.body.classList.add('look-white');
+
+// ---------- words ----------
+$('brand').innerHTML = '<span class="bar"></span><span class="ko">' + esc(D.brand || '') + '</span>' + (D.brandEn ? '<span class="en">' + esc(D.brandEn) + '</span>' : '');
+$('kicker').textContent = D.kicker || '';
+if (!D.kicker) $('kick').style.display = 'none';
+$('title').innerHTML = String(D.title || '').split(' ').filter(Boolean).map(function (w) { return '<span class="m"><span>' + esc(w) + '</span></span>'; }).join(' ');
+$('cap').textContent = D.caption || '';
+var NAME = D.character && D.character.name ? D.character.name : '';
+$('tagname').textContent = NAME;
+if (!NAME) $('tag').style.display = 'none';
+if (D.sample) { var smp = document.createElement('div'); smp.className = 'mp-sample'; smp.textContent = 'SAMPLE'; $('stage').appendChild(smp); }
+
+// ---------- the canvas (drawn at 2x, shown at 1x: soft edges without any post effect) ----------
+var SS = 2, W = 1080, H = 1350, CW = W * SS, CH = H * SS;
+var cv = $('cv'); cv.width = CW; cv.height = CH;
+var ctx = cv.getContext('2d');
+
+// one P object: every shape and camera number, tuned by looking at stills
+var P = {
+  fov: 22, dist: 18.6, pitch: 0.36, yaw: 0, ty: 0.95, cy: 528,                // camera; cy = where the target sits on the 1350 px stage
+  sun: [1.2, 2.5, 2.0], sunK: 0.14, ambient: 1.0,                             // almost flat light (the photo carries the shading)
+  bodyS: [1.16, 1.0, 1.06], bodyPow: 0.80, bodyBulge: 0.12, bottomFlat: 0.55, // the bun: a squashed superquadric
+  eyeX: 0.30, eyeY: 0.0, eyeR: 0.078, mouthY: -0.17,
+  stageR: 2.3, stageH: 0.34
+};
+
+// ---------- textures: a tiny crop of your photo, padded so the soft edge never shows ----------
+var PAD = 2;
+function cropTex(img, crop, tw, th, mirror, turn, cap) {
+  var iw = img.naturalWidth, ih = img.naturalHeight, cr = crop || [0, 0, 1, 1];
+  var sx = cr[0] * iw, sy = cr[1] * ih, sw = Math.max(2, cr[2] * iw), sh = Math.max(2, cr[3] * ih);
+  // 1) the crop, shrunk hard to a few dozen pixels (turned a quarter if asked: stripes that ran up and down run around)
+  var b = document.createElement('canvas'); b.width = tw; b.height = th;
+  var bg = b.getContext('2d'); bg.imageSmoothingEnabled = true; bg.imageSmoothingQuality = 'high';
+  var q = ((+turn || 0) % 360 + 360) % 360;
+  if (q === 90 || q === 270) { bg.translate(tw / 2, th / 2); bg.rotate(q * Math.PI / 180); bg.drawImage(img, sx, sy, sw, sh, -th / 2, -tw / 2, th, tw); }
+  else { bg.translate(tw / 2, th / 2); bg.rotate(q * Math.PI / 180); bg.drawImage(img, sx, sy, sw, sh, -tw / 2, -th / 2, tw, th); }
+  // 2) round parts: the very top and bottom rows fade to the crop's own average colour, so the poles show no star
+  if (cap) {
+    var one = document.createElement('canvas'); one.width = one.height = 1; var og = one.getContext('2d'); og.imageSmoothingQuality = 'high'; og.drawImage(b, 0, 0, 1, 1);
+    var f = document.createElement('canvas'); f.width = tw; f.height = th; var fg = f.getContext('2d');
+    fg.drawImage(one, 0, 0, tw, th); fg.globalCompositeOperation = 'destination-in';
+    var gr = fg.createLinearGradient(0, 0, 0, th); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(cap, 'rgba(0,0,0,0)'); gr.addColorStop(1 - cap * 0.8, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.9)');
+    fg.fillStyle = gr; fg.fillRect(0, 0, tw, th); bg.setTransform(1, 0, 0, 1, 0, 0); bg.drawImage(f, 0, 0);
+  }
+  // 3) padded copy (mirrored once for a closed round part), edges clamped into the padding: no soft border shows
+  var c = document.createElement('canvas'), w = mirror ? tw * 2 : tw;
+  c.width = w + PAD * 2; c.height = th + PAD * 2;
+  var g = c.getContext('2d'); g.imageSmoothingEnabled = true;
+  g.drawImage(b, PAD, PAD);
+  if (mirror) { g.save(); g.translate(PAD * 2 + tw * 2, 0); g.scale(-1, 1); g.drawImage(b, PAD, PAD); g.restore(); }
+  g.drawImage(c, PAD, PAD, 1, th, 0, PAD, PAD, th); g.drawImage(c, PAD + w - 1, PAD, 1, th, PAD + w, PAD, PAD, th);
+  g.drawImage(c, 0, PAD, w + PAD * 2, 1, 0, 0, w + PAD * 2, PAD); g.drawImage(c, 0, PAD + th - 1, w + PAD * 2, 1, 0, PAD + th, w + PAD * 2, PAD);
+  return { c: c, w: w, h: th };
+}
+
+// ---------- tiny 3D maths (3x4 matrices: [m00 m01 m02 tx, m10 m11 m12 ty, m20 m21 m22 tz]) ----------
+function trs(p, r, s) {
+  var cx = Math.cos(r.x), sx = Math.sin(r.x), cy = Math.cos(r.y), sy = Math.sin(r.y), cz = Math.cos(r.z), sz = Math.sin(r.z);
+  // R = Ry * Rx * Rz (turn, then tilt, then roll)
+  var a = [cy * cz + sy * sx * sz, -cy * sz + sy * sx * cz, sy * cx,
+           cx * sz,               cx * cz,                -sx,
+           -sy * cz + cy * sx * sz, sy * sz + cy * sx * cz, cy * cx];
+  return [a[0] * s.x, a[1] * s.y, a[2] * s.z, p.x, a[3] * s.x, a[4] * s.y, a[5] * s.z, p.y, a[6] * s.x, a[7] * s.y, a[8] * s.z, p.z];
+}
+function mul(A, B) {
+  var o = new Array(12);
+  for (var i = 0; i < 3; i++) {
+    for (var j = 0; j < 3; j++) o[i * 4 + j] = A[i * 4] * B[j] + A[i * 4 + 1] * B[4 + j] + A[i * 4 + 2] * B[8 + j];
+    o[i * 4 + 3] = A[i * 4] * B[3] + A[i * 4 + 1] * B[7] + A[i * 4 + 2] * B[11] + A[i * 4 + 3];
+  }
+  return o;
+}
+function xf(M, v) { return [M[0] * v[0] + M[1] * v[1] + M[2] * v[2] + M[3], M[4] * v[0] + M[5] * v[1] + M[6] * v[2] + M[7], M[8] * v[0] + M[9] * v[1] + M[10] * v[2] + M[11]]; }
+function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+function norm(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+
+// ---------- geometry (the same generators and winding as three.js, so the source's numbers carry over) ----------
+function G() { return { pos: [], uv: [], idx: [] }; }
+function sphere(ws, hs) {
+  var g = G(), grid = [];
+  for (var iy = 0; iy <= hs; iy++) {
+    var row = [], v = iy / hs, uo = iy === 0 ? 0.5 / ws : iy === hs ? -0.5 / ws : 0;
+    for (var ix = 0; ix <= ws; ix++) {
+      var u = ix / ws, ph = u * Math.PI * 2, th = v * Math.PI;
+      g.pos.push([-Math.cos(ph) * Math.sin(th), Math.cos(th), Math.sin(ph) * Math.sin(th)]); g.uv.push([u + uo, v]); row.push(g.pos.length - 1);
+    }
+    grid.push(row);
+  }
+  for (iy = 0; iy < hs; iy++) for (ix = 0; ix < ws; ix++) {
+    var a = grid[iy][ix + 1], b = grid[iy][ix], c = grid[iy + 1][ix], d = grid[iy + 1][ix + 1];
+    if (iy !== 0) g.idx.push([a, b, d]);
+    if (iy !== hs - 1) g.idx.push([b, c, d]);
+  }
+  return g;
+}
+function lathe(pts, segs) {
+  var g = G(), n = pts.length;
+  for (var i = 0; i <= segs; i++) {
+    var ph = i / segs * Math.PI * 2, s = Math.sin(ph), c = Math.cos(ph);
+    for (var j = 0; j < n; j++) { g.pos.push([pts[j][0] * s, pts[j][1], pts[j][0] * c]); g.uv.push([i / segs, 1 - j / (n - 1)]); }
+  }
+  for (i = 0; i < segs; i++) for (j = 0; j < n - 1; j++) {
+    var a = j + i * n, b = j + (i + 1) * n, cc = j + 1 + (i + 1) * n, d = j + 1 + i * n;
+    g.idx.push([a, b, d]); g.idx.push([cc, d, b]);
+  }
+  return g;
+}
+function disc(r, y, segs, up) { // a flat cap, planar UV: one copy of the crop across the whole top
+  var g = G(); g.pos.push([0, y, 0]); g.uv.push([0.5, 0.5]);
+  for (var i = 0; i <= segs; i++) { var a = i / segs * Math.PI * 2, x = Math.sin(a) * r, z = Math.cos(a) * r; g.pos.push([x, y, z]); g.uv.push([0.5 + x / (2 * r), 0.5 + z / (2 * r)]); }
+  for (i = 1; i <= segs; i++) g.idx.push(up === false ? [0, i + 1, i] : [0, i, i + 1]);
+  return g;
+}
+function wedge(R, ang, n, y0, y1, uA, uB) { // a cake layer: a slice of a round cake, sides take the crop once around
+  var g = G(), fp = [[0, 0]];
+  for (var k = 0; k <= n; k++) { var a = -ang / 2 + ang * k / n; fp.push([Math.sin(a) * R, -Math.cos(a) * R]); }
+  var m = fp.length, per = 0, L = [0];
+  for (k = 0; k < m; k++) { var p = fp[k], q = fp[(k + 1) % m]; per += Math.hypot(q[0] - p[0], q[1] - p[1]); L.push(per); }
+  var cen = [0, (y0 + y1) / 2, -R * 0.55];
+  function tri(A, B, C, ua, ub, uc) { var i0 = g.pos.length; g.pos.push(A, B, C); g.uv.push(ua, ub, uc); var nn = cross(sub(B, A), sub(C, A)), mid = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3, (A[2] + B[2] + C[2]) / 3]; g.idx.push(dot(nn, sub(mid, cen)) >= 0 ? [i0, i0 + 1, i0 + 2] : [i0, i0 + 2, i0 + 1]); }
+  for (k = 0; k < m; k++) { // sides
+    var p0 = fp[k], p1 = fp[(k + 1) % m], u0 = uA + (uB - uA) * L[k] / per, u1 = uA + (uB - uA) * L[k + 1] / per;
+    var A = [p0[0], y0, p0[1]], B = [p1[0], y0, p1[1]], C = [p1[0], y1, p1[1]], Dd = [p0[0], y1, p0[1]];
+    tri(A, B, C, [u0, 1], [u1, 1], [u1, 0]); tri(A, C, Dd, [u0, 1], [u1, 0], [u0, 0]);
+  }
+  var cap = [];
+  for (k = 1; k < m - 1; k++) cap.push([fp[0], fp[k], fp[k + 1]]);
+  cap.forEach(function (c3) { // top and bottom, planar
+    var uv = c3.map(function (p) { return [0.5 + p[0] / (2 * R), 1 + p[1] / R]; });
+    tri([c3[0][0], y1, c3[0][1]], [c3[1][0], y1, c3[1][1]], [c3[2][0], y1, c3[2][1]], uv[0], uv[1], uv[2]);
+    tri([c3[0][0], y0, c3[0][1]], [c3[1][0], y0, c3[1][1]], [c3[2][0], y0, c3[2][1]], uv[0], uv[1], uv[2]);
+  });
+  return g;
+}
+function handle(cx, cy, Rm, tr, seg, sides) { // a cup handle: half a torus, 4-sided tube
+  var g = G(), rings = [];
+  for (var i = 0; i <= seg; i++) {
+    var a = -Math.PI / 2 + Math.PI * i / seg, ca = Math.cos(a), sa = Math.sin(a), c = [cx + Rm * ca, cy + Rm * sa, 0], ring = [];
+    for (var j = 0; j <= sides; j++) { var b = j / sides * Math.PI * 2, d = [Math.cos(b) * ca, Math.cos(b) * sa, Math.sin(b)]; g.pos.push([c[0] + tr * d[0], c[1] + tr * d[1], c[2] + tr * d[2]]); g.uv.push([i / seg, j / sides]); ring.push(g.pos.length - 1); }
+    rings.push({ c: c, r: ring });
+  }
+  for (i = 0; i < seg; i++) for (j = 0; j < sides; j++) {
+    var A = rings[i].r[j], B = rings[i + 1].r[j], C = rings[i + 1].r[j + 1], Dd = rings[i].r[j + 1], mid = [(rings[i].c[0] + rings[i + 1].c[0]) / 2, (rings[i].c[1] + rings[i + 1].c[1]) / 2, 0];
+    [[A, B, C], [A, C, Dd]].forEach(function (t) { var P0 = g.pos[t[0]], nn = cross(sub(g.pos[t[1]], P0), sub(g.pos[t[2]], P0)); g.idx.push(dot(nn, sub(P0, mid)) >= 0 ? t : [t[0], t[2], t[1]]); });
+  }
+  return g;
+}
+function merge(a, b) { var o = a.pos.length; b.pos.forEach(function (p) { a.pos.push(p); }); b.uv.forEach(function (u) { a.uv.push(u); }); b.idx.forEach(function (t) { a.idx.push([t[0] + o, t[1] + o, t[2] + o]); }); return a; }
+function scaleG(g, s, off) { off = off || [0, 0, 0]; g.pos = g.pos.map(function (p) { return [p[0] * s[0] + off[0], p[1] * s[1] + off[1], p[2] * s[2] + off[2]]; }); return g; }
+function uvWin(g, u0, v0, u1, v1) { g.uv = g.uv.map(function (t) { return [u0 + t[0] * (u1 - u0), v0 + t[1] * (v1 - v0)]; }); return g; } // a copy shows its own sub-region
+
+// ---------- the scene graph ----------
+var objs = [];
+function node(name, parent, opt) {
+  opt = opt || {};
+  var o = { name: name, parent: parent, pos: { x: 0, y: 0, z: 0 }, rot: { x: 0, y: 0, z: 0 }, scl: { x: 1, y: 1, z: 1 }, a: 1, g: opt.g || null, tex: opt.tex || null, layer: opt.layer == null ? 1 : opt.layer, ink: [] };
+  if (opt.pos) { o.pos.x = opt.pos[0]; o.pos.y = opt.pos[1]; o.pos.z = opt.pos[2]; }
+  if (opt.rot) { o.rot.x = opt.rot[0]; o.rot.y = opt.rot[1]; o.rot.z = opt.rot[2]; }
+  objs.push(o); return o;
+}
+function chain(o) { return o.parent ? chain(o.parent) * o.a : o.a; }
+
+function build(T) {
+  var root = node('root', null, { rot: [0, -0.32, 0] });
+
+  // the stand: one round stone, sides mirror the crop once to close the seam, the top shows one copy of it
+  var R = P.stageR, h = P.stageH;
+  var side = lathe([[R * 0.96, -h], [R, -h + 0.05], [R, -0.035], [R * 0.988, 0]], 18);
+  side.uv = side.uv.map(function (t) { return [t[0], 0.62 + t[1] * 0.38]; });
+  var top = uvWin(disc(R * 0.988, 0, 18), 0, 0, 1, 1);
+  var stage = node('stage', root, { g: merge(side, top), tex: T.stage, layer: 0 });
+
+  // the character: feet, a bun body, little hands, an ink face
+  var ch = node('char', root, { pos: [0.05, 0, -0.35] });
+  var foot = function (s, i) { return node('foot' + i, ch, { g: uvWin(scaleG(sphere(8, 5), [0.27, 0.17, 0.33]), i * 0.45, 0, i * 0.45 + 0.55, 1), tex: T.limbs, pos: [s * 0.44, 0.16, 0.26], rot: [0, s * 0.25, 0] }); };
+  var feet = [foot(-1, 0), foot(1, 1)];
+
+  var bg = sphere(16, 10), S = P.bodyS;
+  bg.pos = bg.pos.map(function (p) {
+    var x = p[0], y = p[1], z = p[2], r = Math.hypot(x, z);
+    var y2 = Math.sign(y) * Math.pow(Math.abs(y), P.bodyPow), r2 = Math.pow(r, P.bodyPow) * (1 - P.bodyBulge * y2);
+    if (y2 < 0) y2 *= P.bottomFlat;
+    var f = r > 1e-6 ? r2 / r : 0; return [x * f * S[0], y2 * S[1], z * f * S[2]];
+  });
+  var minY = Math.min.apply(null, bg.pos.map(function (p) { return p[1]; }));
+  bg.pos = bg.pos.map(function (p) { return [p[0], p[1] - minY, p[2]]; });   // origin at the bottom: squash keeps it on its feet
+  var body = node('body', ch, { g: bg, tex: T.body, pos: [0, 0.2, 0] });
+  var hand = function (s, i) { return node('hand' + i, body, { g: uvWin(scaleG(sphere(7, 5), [0.15, 0.18, 0.14]), i * 0.45, 0, i * 0.45 + 0.55, 1), tex: T.limbs, pos: [s * 1.16, 0.42, 0.28], rot: [0, 0, s * 0.85] }); };
+  var hands = [hand(-1, 0), hand(1, 1)];
+  inkFace(body);
+
+  // a cake slice: sponge, cream, sponge, cream, stacked (copies of one crop show different parts of it)
+  var cake = node('cake', root, { pos: [-1.45, 0, 0.66], rot: [0, 0.62, 0] });
+  var CR = 0.95, CA = 0.92, lay = [];
+  [[0, 0.22, 'cake', 0, 0.62], [0.22, 0.29, 'cream', 0, 1], [0.29, 0.51, 'cake', 0.38, 1], [0.51, 0.61, 'cream', 0, 1]].forEach(function (L, i) {
+    var gg = wedge(L[2] === 'cream' ? CR * 1.03 : CR, CA, 3, 0, L[1] - L[0], L[3], L[4]);
+    lay.push(node('layer' + i, cake, { g: gg, tex: T[L[2]], pos: [0, L[0], 0.55] }));
+  });
+
+  // a teacup on its saucer, tea inside
+  var cupset = node('cupset', root, { pos: [1.5, 0, 0.6], rot: [0, -0.5, 0] });
+  var saucer = node('saucer', cupset, { g: uvWin(lathe([[0, 0], [0.48, 0], [0.64, 0.04], [0.76, 0.1], [0.72, 0.11], [0.5, 0.065], [0, 0.065]], 14), 0, 0, 1, 1), tex: T.cup });
+  var cupG = lathe([[0, 0], [0.2, 0], [0.25, 0.035], [0.34, 0.2], [0.42, 0.44], [0.405, 0.46], [0.385, 0.44], [0.31, 0.21], [0.21, 0.08], [0, 0.08]], 12);
+    merge(cupG, uvWin(handle(0.37, 0.25, 0.12, 0.034, 6, 4), 0.1, 0.1, 0.5, 0.6));
+  var cup = node('cup', cupset, { g: cupG, tex: T.cup, pos: [0, 0.065, 0] });
+  var tea = node('tea', cup, { g: disc(0.355, 0, 12), tex: T.tea, pos: [0, 0.34, 0] });
+
+  return { root: root, stage: stage, ch: ch, body: body, feet: feet, hands: hands, cake: cake, lay: lay, cupset: cupset, saucer: saucer, cup: cup, tea: tea };
+}
+
+// ---------- the ink face: flat dark shapes drawn in a plane, each point ray-cast onto the body ----------
+function inkFace(body) {
+  var g = body.g, tris = g.idx.map(function (t) { return [g.pos[t[0]], g.pos[t[1]], g.pos[t[2]]]; });
+  var cen = [0, P.bodyS[1] * 0.92, 0], fwd = norm([0, 0.14, 1]), rt = norm(cross([0, 1, 0], fwd)), up = cross(fwd, rt);
+  function hit(o, d) { // Moller-Trumbore, nearest hit
+    var best = null;
+    for (var i = 0; i < tris.length; i++) {
+      var a = tris[i][0], e1 = sub(tris[i][1], a), e2 = sub(tris[i][2], a), p = cross(d, e2), det = dot(e1, p);
+      if (Math.abs(det) < 1e-9) continue;
+      var inv = 1 / det, s = sub(o, a), u = dot(s, p) * inv; if (u < 0 || u > 1) continue;
+      var q = cross(s, e1), v = dot(d, q) * inv; if (v < 0 || u + v > 1) continue;
+      var tt = dot(e2, q) * inv; if (tt > 0 && (!best || tt < best.t)) best = { t: tt, i: i, n: norm(cross(e1, e2)) };
+    }
+    return best;
+  }
+  function proj(x, y) {
+    var o = [cen[0] + rt[0] * x + up[0] * y + fwd[0] * 4, cen[1] + rt[1] * x + up[1] * y + fwd[1] * 4, cen[2] + rt[2] * x + up[2] * y + fwd[2] * 4];
+    var h = hit(o, [-fwd[0], -fwd[1], -fwd[2]]); if (!h) return null;
+    var p = [o[0] - fwd[0] * h.t, o[1] - fwd[1] * h.t, o[2] - fwd[2] * h.t];
+    return { p: [p[0] + h.n[0] * 0.008, p[1] + h.n[1] * 0.008, p[2] + h.n[2] * 0.008], host: h.i };
+  }
+  function shape(kind, tris2d, fill) {
+    var pts = [], hosts = {};
+    tris2d.forEach(function (q) { var r = proj(q[0], q[1]); if (r) { pts.push(r.p); hosts[r.host] = 1; } else pts.push(null); });
+    body.ink.push({ kind: kind, pts: pts, hosts: Object.keys(hosts).map(Number), fill: fill });
+  }
+  function ellipse(cx, cy, rx, ry, n) { var t = []; for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2, b = (i + 1) / n * Math.PI * 2; t.push([cx, cy], [cx + rx * Math.cos(a), cy + ry * Math.sin(a)], [cx + rx * Math.cos(b), cy + ry * Math.sin(b)]); } return t; }
+  function strip(path, w) { // a thick line along a path, as triangles
+    var t = [];
+    for (var i = 0; i < path.length - 1; i++) {
+      var a = path[i], b = path[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * w / 2, ny = dx / l * w / 2;
+      var A1 = [a[0] + nx, a[1] + ny], A2 = [a[0] - nx, a[1] - ny], B1 = [b[0] + nx, b[1] + ny], B2 = [b[0] - nx, b[1] - ny];
+      t.push(A1, A2, B2, A1, B2, B1);
+    }
+    path.forEach(function (p) { t = t.concat(ellipse(p[0], p[1], w / 2, w / 2, 6)); }); // round joints and caps
+    return t;
+  }
+  function arc(cx, cy, rx, ry, a0, a1, n) { var p = []; for (var i = 0; i <= n; i++) { var a = a0 + (a1 - a0) * i / n; p.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]); } return p; }
+  var ex = P.eyeX, ey = P.eyeY, er = P.eyeR;
+  [-1, 1].forEach(function (s) {
+    shape('open', ellipse(s * ex, ey, er * 0.78, er, 12), 'ink');
+    shape('closed', strip(arc(s * ex, ey - er * 0.2, er * 0.95, er * 0.5, Math.PI * 1.08, Math.PI * 1.92, 6), 0.026), 'ink');   // a soft line, lids down
+    shape('happy', strip(arc(s * ex, ey - er * 0.55, er * 0.95, er * 1.05, Math.PI * 0.12, Math.PI * 0.88, 6), 0.028), 'ink'); // ^ ^
+    shape('blush', ellipse(s * (ex + 0.17), ey - 0.12, 0.11, 0.06, 12), 'blush');
+  });
+  shape('mouth', strip(arc(0, P.mouthY + 0.045, 0.07, 0.05, Math.PI * 1.15, Math.PI * 1.85, 6), 0.024), 'ink');
+  shape('open-mouth', ellipse(0, P.mouthY + 0.0, 0.055, 0.045, 12), 'ink');
+}
+
+// ---------- drawing: project, cull back faces, shade the facet, sort far to near, paint ----------
+var SUN = norm(P.sun), cam = { dist: P.dist, pitch: P.pitch, yaw: P.yaw };
+var face = { a: 0, mode: 'open', mouth: 'mouth' };
+var shadows = [];
+function render(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, CW, CH);
+  var cp = Math.cos(cam.pitch), eye = [Math.sin(cam.yaw) * cp * cam.dist, P.ty + Math.sin(cam.pitch) * cam.dist, Math.cos(cam.yaw) * cp * cam.dist];
+  var fw = norm(sub([0, P.ty, 0], eye)), rt = norm(cross(fw, [0, 1, 0])), upv = cross(rt, fw);
+  var F = (CH / 2) / Math.tan(P.fov * Math.PI / 360), CX = CW / 2, CY = P.cy * SS;
+  function toView(w) { var d = sub(w, eye); return [dot(d, rt), dot(d, upv), dot(d, fw)]; }
+  function toScreen(v) { return [CX + F * v[0] / v[2], CY - F * v[1] / v[2]]; }
+  var items = [];
+  // world matrices
+  objs.forEach(function (o) { var L = trs(o.pos, o.rot, o.scl); o.M = o.parent ? mul(o.parent.M, L) : L; });
+  objs.forEach(function (o) {
+    var al = chain(o); if (!o.g || al < 0.004) return;
+    var wv = o.g.pos.map(function (p) { return xf(o.M, p); }), vv = wv.map(toView), sv = vv.map(toScreen);
+    o.depth = [];
+    o.g.idx.forEach(function (tr, k) {
+      var A = wv[tr[0]], B = wv[tr[1]], C = wv[tr[2]], n = cross(sub(B, A), sub(C, A)), ln = Math.hypot(n[0], n[1], n[2]);
+      var z = (vv[tr[0]][2] + vv[tr[1]][2] + vv[tr[2]][2]) / 3; o.depth[k] = z;
+      if (ln < 1e-10) return;
+      if (dot(n, sub(eye, A)) <= 0) return;                                        // back face
+      var nd = Math.max(0, dot([n[0] / ln, n[1] / ln, n[2] / ln], SUN));
+      items.push({ k: 0, o: o, tr: tr, s: [sv[tr[0]], sv[tr[1]], sv[tr[2]]], z: z, L: o.layer, sh: P.ambient + P.sunK * nd, a: al });
+    });
+    o.ink.forEach(function (ik) {
+      var vis = (ik.kind === 'open' || ik.kind === 'closed' || ik.kind === 'happy') ? ik.kind === face.mode : ik.kind === 'blush' ? true : ik.kind === face.mouth;
+      if (!vis || face.a < 0.01) return;
+      var zz = Infinity; ik.hosts.forEach(function (hh) { if (o.depth[hh] < zz) zz = o.depth[hh]; });
+      var pts = ik.pts.map(function (p) { return p ? toScreen(toView(xf(o.M, p))) : null; });
+      // facing the camera? (the shape's host normals)
+      var hn = 0; ik.hosts.forEach(function (hh) { var tr = o.g.idx[hh], A = wv[tr[0]], n = cross(sub(wv[tr[1]], A), sub(wv[tr[2]], A)); hn += dot(norm(n), norm(sub(eye, A))); });
+      if (hn / Math.max(1, ik.hosts.length) < 0.08) return;
+      items.push({ k: 1, ik: ik, pts: pts, z: zz - 1e-3, L: o.layer, a: al * face.a * Math.min(1, (hn / ik.hosts.length - 0.08) * 6) });
+    });
+  });
+  // soft blob shadows on the stand (under the character and each prop) and a soft shadow under the stand itself
+  shadows.forEach(function (sd) {
+    var a = sd.a(); if (a < 0.004) return;
+    var M = sd.M(), c = xf(M, [0, sd.y, 0]), ax = xf(M, [sd.rx, sd.y, 0]), az = xf(M, [0, sd.y, sd.rz]);
+    var sc = toScreen(toView(c)), sx = toScreen(toView(ax)), sz = toScreen(toView(az));
+    items.push({ k: 2, c: sc, u: [sx[0] - sc[0], sx[1] - sc[1]], v: [sz[0] - sc[0], sz[1] - sc[1]], z: toView(c)[2], L: sd.L, a: a, col: sd.col });
+  });
+  items.sort(function (p, q) { return p.L - q.L || q.z - p.z; });
+
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'low';             // linear magnification of the tiny crops
+  var inkCol = WHITE ? '#16110D' : '#120E0B';
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i];
+    if (it.k === 0) drawTri(it);
+    else if (it.k === 1) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = it.a;
+      ctx.beginPath();
+      for (var j = 0; j + 2 < it.pts.length; j += 3) { var a = it.pts[j], b = it.pts[j + 1], c = it.pts[j + 2]; if (!a || !b || !c) continue; ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.closePath(); }
+      if (it.ik.fill === 'blush') { ctx.filter = 'blur(' + (7 * SS) + 'px)'; ctx.fillStyle = 'rgba(226,120,86,0.34)'; ctx.fill('nonzero'); ctx.filter = 'none'; }
+      else { ctx.fillStyle = inkCol; ctx.fill('nonzero'); ctx.lineWidth = 0.8 * SS; ctx.strokeStyle = inkCol; ctx.stroke(); }
+    } else {
+      ctx.setTransform(it.u[0], it.u[1], it.v[0], it.v[1], it.c[0], it.c[1]); ctx.globalAlpha = it.a;
+      var gr = ctx.createRadialGradient(0, 0, 0, 0, 0, 1); gr.addColorStop(0, it.col); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, 1, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1; ctx.setTransform(1, 0, 0, 1, 0, 0);
+  return { toScreen: toScreen, toView: toView };
+}
+function drawTri(it) {
+  var o = it.o, tx = o.tex, uv = o.g.uv, s = it.s;
+  // grow the triangle by a hair around its centre so neighbours overlap (no hairline gaps between facets)
+  var mx = (s[0][0] + s[1][0] + s[2][0]) / 3, my = (s[0][1] + s[1][1] + s[2][1]) / 3, e = [];
+  for (var i = 0; i < 3; i++) { var dx = s[i][0] - mx, dy = s[i][1] - my, l = Math.hypot(dx, dy) || 1; e.push([s[i][0] + dx / l * 0.9 * SS, s[i][1] + dy / l * 0.9 * SS]); }
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = it.a;
+  ctx.beginPath(); ctx.moveTo(e[0][0], e[0][1]); ctx.lineTo(e[1][0], e[1][1]); ctx.lineTo(e[2][0], e[2][1]); ctx.closePath(); ctx.clip();
+  // texture pixel -> screen: the affine map through the 3 corners
+  var t0 = uv[it.tr[0]], t1 = uv[it.tr[1]], t2 = uv[it.tr[2]];
+  var u0 = PAD + t0[0] * tx.w, v0 = PAD + t0[1] * tx.h, u1 = PAD + t1[0] * tx.w, v1 = PAD + t1[1] * tx.h, u2 = PAD + t2[0] * tx.w, v2 = PAD + t2[1] * tx.h;
+  var du1 = u1 - u0, dv1 = v1 - v0, du2 = u2 - u0, dv2 = v2 - v0, det = du1 * dv2 - du2 * dv1;
+  if (Math.abs(det) > 1e-6) {
+    var px1 = s[1][0] - s[0][0], py1 = s[1][1] - s[0][1], px2 = s[2][0] - s[0][0], py2 = s[2][1] - s[0][1];
+    var a = (px1 * dv2 - px2 * dv1) / det, c = (px2 * du1 - px1 * du2) / det, b = (py1 * dv2 - py2 * dv1) / det, d = (py2 * du1 - py1 * du2) / det;
+    ctx.setTransform(a, b, c, d, s[0][0] - a * u0 - c * v0, s[0][1] - b * u0 - d * v0);
+    ctx.drawImage(tx.c, 0, 0);
+  }
+  // flat facet light: brighter where the facet faces the sun (Phong with ambient 1.0 + sun 0.14, flat shading)
+  var k = it.sh - 1.07;
+  ctx.fillStyle = k > 0 ? 'rgba(255,248,236,' + (k * 1.6).toFixed(3) + ')' : 'rgba(20,12,6,' + (-k * 1.5).toFixed(3) + ')';
+  ctx.fill();
+  ctx.restore();
+}
+
+// ---------- motion: one paused timeline, the drawing is a pure function of time ----------
+function photoFor(part) { var ps = D.photos || []; for (var i = 0; i < ps.length; i++) if (ps[i] && ps[i].part === part && ps[i].src) return ps[i]; return ps[0] || null; }
+var SIZES = { body: [64, 36, true, 0.2], limbs: [28, 24], cake: [48, 20], cream: [40, 22], cup: [40, 28, true], tea: [16, 16], stage: [72, 40, true] }; // [w, h] in texture pixels, closed round part, pole fade
+var parts = Object.keys(SIZES), imgs = {};
+parts.forEach(function (k) { var p = photoFor(k); if (p && !imgs[p.src]) { var im = new Image(); im.alt = ''; im.src = p.src; imgs[p.src] = im; } });
+
+function start() {
+  var T = {};
+  parts.forEach(function (k) {
+    var p = photoFor(k), sz = SIZES[k];
+    T[k] = p && imgs[p.src] && imgs[p.src].naturalWidth ? cropTex(imgs[p.src], p.crop, sz[0], sz[1], sz[2], p.turn, sz[3]) : (function () { var c = document.createElement('canvas'); c.width = c.height = 8; var g = c.getContext('2d'); g.fillStyle = '#C9A27A'; g.fillRect(0, 0, 8, 8); return { c: c, w: 4, h: 4 }; })();
+  });
+  var S = build(T);
+
+  shadows = [
+    { L: -1, y: -P.stageH - 0.32, rx: P.stageR * 1.12, rz: P.stageR * 1.0, col: WHITE ? 'rgba(96,66,36,0.34)' : 'rgba(0,0,0,0.55)', M: function () { return S.root.M; }, a: function () { return chain(S.stage); } },
+    { L: 0.5, y: 0.006, rx: 1.45, rz: 1.05, col: WHITE ? 'rgba(80,50,25,0.30)' : 'rgba(10,6,3,0.55)', M: function () { return mul(S.root.M, trs({ x: S.ch.pos.x, y: 0, z: S.ch.pos.z }, { x: 0, y: 0, z: 0 }, { x: 1, y: 1, z: 1 })); }, a: function () { return chain(S.body) * Math.max(0, 1 - S.ch.pos.y * 0.9) * Math.min(1, 1.2 - Math.min(1.2, S.body.pos.y - 0.2) * 0.4); } },
+    { L: 0.5, y: 0.006, rx: 0.95, rz: 0.8, col: WHITE ? 'rgba(80,50,25,0.26)' : 'rgba(10,6,3,0.5)', M: function () { return mul(S.root.M, trs({ x: S.cake.pos.x, y: 0, z: S.cake.pos.z + 0.1 }, { x: 0, y: 0, z: 0 }, { x: 1, y: 1, z: 1 })); }, a: function () { return chain(S.lay[0]) * Math.max(0, 1 - S.cake.pos.y * 0.6); } },
+    { L: 0.5, y: 0.006, rx: 0.95, rz: 0.85, col: WHITE ? 'rgba(80,50,25,0.24)' : 'rgba(10,6,3,0.5)', M: function () { return mul(S.root.M, trs({ x: S.cupset.pos.x, y: 0, z: S.cupset.pos.z }, { x: 0, y: 0, z: 0 }, { x: 1, y: 1, z: 1 })); }, a: function () { return chain(S.saucer) * Math.max(0, 1 - S.cupset.pos.y * 0.6); } }
+  ];
+
+  var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  var E = 'expo.out', IR = { immediateRender: false };
+  function ft(target, from, to, at) { tl.fromTo(target, from, Object.assign({}, to), at); }
+  function ftl(target, from, to, at) { tl.fromTo(target, Object.assign({}, from), Object.assign({}, IR, to), at); }
+
+  // 0.0 light and brand
+  ft('#glow', { opacity: 0 }, { opacity: 1, duration: 1.4, ease: 'power2.out' }, 0);
+  ft('#brand .bar', { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: E }, 0.2);
+  ft('#brand .ko, #brand .en', { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.8, stagger: 0.08 }, 0.3);
+  // the camera comes in very slowly over the whole piece
+  ft(cam, { dist: P.dist * 1.08 }, { dist: P.dist, duration: 9.6, ease: 'power2.out' }, 0);
+
+  // 0.25 the stand rises and turns into place
+  ft(S.stage, { a: 0 }, { a: 1, duration: 0.16, ease: 'none' }, 0.25);   // short fades: facets overlap a hair
+  ft(S.stage.pos, { y: -1.4 }, { y: 0, duration: 1.2, ease: E }, 0.25);
+  ft(S.stage.scl, { x: 0.82, y: 0.82, z: 0.82 }, { x: 1, y: 1, z: 1, duration: 1.2, ease: E }, 0.25);
+  ft(S.stage.rot, { y: -1.1 }, { y: 0, duration: 1.4, ease: E }, 0.25);
+
+  // 0.75 feet land, the body drops onto them, hands pop out, the face appears
+  S.feet.forEach(function (f, i) {
+    var bx = f.pos.x;
+    ft(f, { a: 0 }, { a: 1, duration: 0.1, ease: 'none' }, 0.75 + i * 0.1);
+    ft(f.pos, { y: 2.2, x: bx * 2.2 }, { y: 0.16, x: bx, duration: 0.8, ease: E }, 0.75 + i * 0.1);
+  });
+  ft(S.body, { a: 0 }, { a: 1, duration: 0.1, ease: 'none' }, 1.0);
+  ft(S.body.pos, { y: 4.6 }, { y: 0.2, duration: 0.75, ease: 'power3.in' }, 1.0);
+  ft(S.body.rot, { y: -2.4, z: 0.18 }, { y: 0, z: 0, duration: 1.1, ease: E }, 1.0);
+  // a soft settle on landing (no cartoon bounce)
+  ft(S.body.scl, { y: 1, x: 1, z: 1 }, { y: 0.9, x: 1.05, z: 1.05, duration: 0.14, ease: 'power2.out' }, 1.75);
+  ftl(S.body.scl, { y: 0.9, x: 1.05, z: 1.05 }, { y: 1, x: 1, z: 1, duration: 0.7, ease: 'power3.out' }, 1.89);
+  S.hands.forEach(function (hd, i) {
+    ft(hd, { a: 0 }, { a: 1, duration: 0.1, ease: 'none' }, 1.95 + i * 0.06);
+    ft(hd.scl, { x: 0.01, y: 0.01, z: 0.01 }, { x: 1, y: 1, z: 1, duration: 0.6, ease: 'back.out(1.6)' }, 1.95 + i * 0.06);
+  });
+  ft(face, { a: 0 }, { a: 1, duration: 0.35, ease: 'power1.out' }, 2.15);
+
+  // 1.45 the cake slice: layer by layer it stacks itself
+  ft(S.cake.pos, { x: -3.6 }, { x: -1.45, duration: 1.2, ease: E }, 1.45);
+  ft(S.cake.rot, { y: 2.2 }, { y: 0.62, duration: 1.4, ease: E }, 1.45);
+  S.lay.forEach(function (ly, i) {
+    var by = ly.pos.y;
+    ft(ly, { a: 0 }, { a: 1, duration: 0.1, ease: 'none' }, 1.45 + i * 0.12);
+    ft(ly.pos, { y: by + 2.6 + i * 0.5 }, { y: by, duration: 0.75, ease: E }, 1.45 + i * 0.12);
+  });
+
+  // 1.75 the saucer slides in, the cup lands on it, the tea fills
+  ft(S.cupset.pos, { x: 3.8 }, { x: 1.5, duration: 1.2, ease: E }, 1.75);
+  ft(S.cupset.rot, { y: -2.0 }, { y: -0.5, duration: 1.4, ease: E }, 1.75);
+  ft(S.saucer, { a: 0 }, { a: 1, duration: 0.1, ease: 'none' }, 1.75);
+  ft(S.cup, { a: 0 }, { a: 1, duration: 0.1, ease: 'none' }, 2.0);
+  ft(S.cup.pos, { y: 2.4 }, { y: 0.065, duration: 0.8, ease: E }, 2.0);
+  ft(S.tea, { a: 0 }, { a: 1, duration: 0.1, ease: 'none' }, 2.55);
+  ft(S.tea.pos, { y: 0.1 }, { y: 0.34, duration: 0.9, ease: 'power2.out' }, 2.55);
+  ft(S.tea.scl, { x: 0.62, z: 0.62 }, { x: 1, z: 1, duration: 0.9, ease: 'power2.out' }, 2.55);
+
+  // 3.1 a slow turnaround: the whole stand turns once
+  ft(S.root.rot, { y: -0.32 }, { y: -0.32 + Math.PI * 2, duration: 4.0, ease: 'power2.inOut' }, 3.1);
+
+  // 3.3 the words
+  ft('#kick i', { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: E }, 3.3);
+  ft('#kicker', { opacity: 0, letterSpacing: '0.6em' }, { opacity: 1, letterSpacing: '0.34em', duration: 1.1, ease: E }, 3.4);
+  ft('#title .m > span', { yPercent: 110 }, { yPercent: 0, duration: 1.0, stagger: 0.09, ease: E }, 3.6);
+  ft('#cap', { opacity: 0, y: 18, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.0 }, 4.2);
+
+  // 7.3 a gentle hop: crouch, up with the hands raised, a soft landing
+  ft(S.body.scl, { y: 1, x: 1, z: 1 }, Object.assign({}, IR, { y: 0.92, x: 1.04, z: 1.04, duration: 0.2, ease: 'power2.inOut' }), 7.3);
+  ftl(S.body.scl, { y: 0.92, x: 1.04, z: 1.04 }, { y: 1.04, x: 0.98, z: 0.98, duration: 0.24, ease: 'power2.out' }, 7.5);
+  ft(S.ch.pos, { y: 0 }, { y: 0.5, duration: 0.34, ease: 'power2.out' }, 7.5);
+  ftl(S.ch.pos, { y: 0.5 }, { y: 0, duration: 0.32, ease: 'power2.in' }, 7.84);
+  ftl(S.body.scl, { y: 1.04, x: 0.98, z: 0.98 }, { y: 0.94, x: 1.03, z: 1.03, duration: 0.12, ease: 'power2.out' }, 8.16);
+  ftl(S.body.scl, { y: 0.94, x: 1.03, z: 1.03 }, { y: 1, x: 1, z: 1, duration: 0.6, ease: 'power3.out' }, 8.28);
+  S.hands.forEach(function (hd, i) {
+    var s = i ? 1 : -1, by = hd.pos.y, bz = hd.rot.z;
+    ft(hd.pos, { y: by }, { y: by + 0.24, duration: 0.3, ease: 'power2.out' }, 7.45);
+    ft(hd.rot, { z: bz }, { z: bz + s * 0.5, duration: 0.3, ease: 'power2.out' }, 7.45);
+    ftl(hd.pos, { y: by + 0.24 }, { y: by, duration: 0.6, ease: 'power3.inOut' }, 8.1);
+    ftl(hd.rot, { z: bz + s * 0.5 }, { z: bz, duration: 0.6, ease: 'power3.inOut' }, 8.1);
+  });
+
+  // 8.7 its name, then a calm hold
+  ft('#tag i', { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: E }, 8.7);
+  ft('#tagname', { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.8 }, 8.85);
+  tl.to({}, { duration: 0.01 }, 9.8);
+
+  // the face and the breathing are functions of time (blinks, the happy eyes in the hop)
+  var BLINK = [[2.75, 2.88], [5.6, 5.72], [10.2, 10.32]];
+  var baseHands = S.hands.map(function (h) { return h.pos.y; });
+  MP.onSeek(function (t) {
+    var m = 'open';
+    BLINK.forEach(function (b) { if (t >= b[0] && t < b[1]) m = 'closed'; });
+    if (t >= 7.42 && t < 8.55) m = 'happy';
+    face.mode = m; face.mouth = t >= 7.5 && t < 8.3 ? 'open-mouth' : 'mouth';
+    var breath = 1 + 0.008 * Math.sin(t * Math.PI * 2 / 2.6), sy = S.body.scl.y;
+    S.body.scl.y = sy * breath;
+    var r = render(t);
+    S.body.scl.y = sy;
+    // the name sits by the character's right hand
+    var anc = r.toScreen(r.toView(xf(S.body.M, [1.55, 0.95, 0.1])));
+    $('tag').style.transform = 'translate(' + Math.round(anc[0] / SS) + 'px,' + Math.round(anc[1] / SS - 15) + 'px)';
+  });
+  MP.ready({ timeline: tl, hold: 1.4, stills: [{ t: 99, name: 'poster' }] });
+}
+
+// every photo must be loaded before the first frame
+Promise.all(Object.keys(imgs).map(function (k) { return imgs[k].decode().catch(function () { MP.problems.push('a photo did not load: ' + k); }); })).then(start);
+</script>
+</body>
+</html>

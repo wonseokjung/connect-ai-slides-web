@@ -21,14 +21,15 @@ You need [Node.js](https://nodejs.org) 18.18 or newer, Chrome and a coding agent
 
 ## 0.7: motion graphics, beyond video (lesson 8)
 
-Motion graphics are not only for video. The same motion makes an Instagram carousel, an email banner, the menu on a shop TV, a YouTube dashboard, a button, a landing page and a PowerPoint file. So the agent has a new name: the AI Motion Design Agent.
+Motion graphics are not only for video. The same motion makes an Instagram carousel, an email banner, the menu on a shop TV, a YouTube dashboard, a button, a landing page, a PowerPoint file and a small game, from your own photos and your own character. So the agent has a new name: the AI Motion Design Agent.
 
-[![19 recipes, recorded as they play](docs/showcase/v07/hero.webp)](docs/showcase/v07/hero.mp4)
+[![26 recipes, recorded as they play](docs/showcase/v07/hero.webp)](docs/showcase/v07/hero.mp4)
 
-- 19 recipes plus the PowerPoint deck from before. Cards: milestone, quote (4 text animations), customer review, shop carousel, before and after, Instagram story countdown. Email banner GIF. UI micro-interactions. Docs: diagram, timeline, AI company org chart. Data: YouTube channel dashboard, bar chart race. Signs: shop menu, seminar waiting screen. Pages: store product detail page, product launch page, course page. Decks: a boring slide that wakes up
+- 26 recipes plus the PowerPoint deck from before. Cards: milestone, quote (4 text animations), customer review, shop carousel, before and after, Instagram story countdown. Email banner GIF. UI micro-interactions. Docs: diagram, timeline, AI company org chart. Data: YouTube channel dashboard, bar chart race. Signs: shop menu, seminar waiting screen. Pages: store product detail page, product launch page, course page. Decks: a boring slide that wakes up. Your photos: in a laptop and a phone, a vertical photo reel, a cut-out with a big word behind it, a low-poly figure dressed in crops of your photos. A brand character that walks in, talks and points (a drawn sample, or your own png). Games: a quiz and a catch game, playable on a phone, recorded as a demo
+- `one my-shop`: one `content.js` (your words, photos, character, numbers, quiz) becomes a vertical video, a character video, a landing page, a PowerPoint deck and a game. `pack` makes the game one html file you can send
 - One folder each: `index.html` (the motion) and `data.js` (your words and numbers). It opens by double click and can go on any web host as it is
 - `shot` records it frame by frame at its real size to mp4, png and gif. `check` measures the real screen: words cut off, words on top of words, sideways scroll
-- A library of 117 community works comes with it: 88 posts that took off on X and Threads from 2026-11-20 to 12-04 and 29 repos I collected. Each one says who made it, its licence, and whether we can adapt the code (reuse), only learn from the idea (idea), or the author shared the prompt (prompt)
+- A library of 141 community works comes with it: 112 posts that took off on X and Threads from 2026-11-20 to 12-04 and 29 repos I collected. Each one says who made it, its licence, and whether we can adapt the code (reuse), only learn from the idea (idea), or the author shared the prompt (prompt)
 - `find "what you want"` picks the recipe and the works that fit. Fresh finds come from your own browser (ELDO or Ego Lite), read only: no likes, follows or replies
 
 See them all: [the motion catalog](https://wonseokjung.github.io/connect-ai-slides-web/motion/)
